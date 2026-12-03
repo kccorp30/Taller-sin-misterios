@@ -1,0 +1,37 @@
+# Taller sin Misterios / Bench Explained — fábrica de videos
+
+Plantilla y reglas para producir cada día un Short vertical (1080×1920) en español
+(**Taller sin Misterios**) y en inglés (**Bench Explained**).
+
+## Carpetas
+
+- `template/anim.html` — motor de animación: fondo de plano técnico, encabezado con logo y
+  contador de pasos, textos animados, barra de progreso y cierre con el logo. También trae las
+  primitivas de dibujo (cautín, placa, pad, terminal, filete de soldadura, humo, flux, hilo, etiquetas…).
+- `template/*.png` — logo en capas (completo, signo de interrogación, cautín).
+- `episodes/<EP>/episode.json` — textos por escena y por idioma + ruta del MP3 de cada escena.
+- `episodes/<EP>/scenes.js` — la animación de cada escena: `window.SC = [ (p, t, d) => {...}, ... ]`.
+  `p` = progreso 0–1 de la escena, `t` = segundos desde que empezó, `d` = duración.
+- `scripts/render.py` — `python3 scripts/render.py E02 es` y `... E02 en`. Cada escena dura lo
+  que dura su MP3 (+0,35 s). Con `--stills 2,10,30` saca fotogramas de prueba.
+
+Requisitos: `pip install playwright && playwright install chromium`, ffmpeg.
+
+## Reglas de contenido
+
+1. Un Short = una pregunta resuelta. Gancho visual y verbal en el primer segundo.
+2. Estructura: problema reconocible → por qué pasa (animación de lo que no se ve) → solución → resultado.
+3. Ciclo de 3 días por tema: Día 1 problema + solución rápida (sale el tutorial 16:9 ese día),
+   Día 2 mecanismo, Día 3 error común / comparación / prueba repetible.
+4. Todo dato técnico se verifica con fuentes de fabricantes o normas antes de escribirlo.
+5. Español natural para Colombia y Latinoamérica. Inglés escrito para EE. UU.
+   (soldering iron, flux, copper pad, component lead).
+6. Entre 8 y 12 escenas, 45–90 s. Frases cortas, una por escena.
+7. Ganchos: dato sorprendente, error que casi todos cometen, "¿por qué…?", antes/después, reto.
+8. Nunca publicar, comprar ni tocar cuentas: eso lo aprueba Alejo.
+
+## Voces (ElevenLabs)
+
+- Español: Gustavo, `7VFd9FBQdbWuk8tIOYz4`
+- Inglés: Ryan — Conversational Educator, `k4y7oH3fGzflgF9qzAPE`
+- Modelo `eleven_v4`, una toma por frase (`generations_count: 1`). Archivos: `audio/ES_01.mp3` … `audio/EN_12.mp3`.

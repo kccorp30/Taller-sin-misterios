@@ -1,0 +1,228 @@
+{
+ "es": {
+  "ep": "EP. 01",
+  "outro": [
+   "¿TE SIRVIÓ?",
+   "Síguenos para más trucos de taller"
+  ],
+  "scenes": [
+   {
+    "kicker": "PUNTA OXIDADA",
+    "title": "¿El estaño se hace bolita?",
+    "body": "En una punta sana, la soldadura se extiende.",
+    "labels": [
+     "OXIDADA",
+     "ESTAÑADA"
+    ],
+    "audio": "audio/ES_01.mp3",
+    "seconds": 2.78
+   },
+   {
+    "kicker": "QUÉ ESTÁ PASANDO",
+    "title": "Calor + aire",
+    "body": "Con el calor, el metal expuesto se oxida. La soldadura deja de cubrir la punta.",
+    "labels": [
+     "CAPA DE ÓXIDO"
+    ],
+    "audio": "audio/ES_02.mp3",
+    "seconds": 4.77
+   },
+   {
+    "kicker": "RECUPERA LA PUNTA",
+    "title": "Limpia y estaña",
+    "body": "Pásala por un limpiador de latón. Aplica soldadura fresca con flux. Evita lijar la punta.",
+    "labels": [
+     "LIMPIADOR DE LATÓN"
+    ],
+    "audio": "audio/ES_03.mp3",
+    "seconds": 4.51
+   },
+   {
+    "kicker": "DEL CAUTÍN A LA PLACA",
+    "title": "¿Qué es el flux?",
+    "body": "Es un fundente. Al calentarse, ayuda a retirar óxidos y a que la soldadura se extienda.",
+    "labels": [
+     "ÓXIDOS",
+     "FUNDENTE"
+    ],
+    "audio": "audio/ES_04.mp3",
+    "seconds": 4.45
+   },
+   {
+    "kicker": "APLICACIÓN DEL FLUX",
+    "title": "Una película fina",
+    "body": "Si necesitas flux adicional, pon un poco en el pad de cobre y en el terminal que vas a unir.",
+    "labels": [
+     "PAD DE COBRE",
+     "TERMINAL"
+    ],
+    "audio": "audio/ES_05.mp3",
+    "seconds": 4.42
+   },
+   {
+    "kicker": "CÓMO SOLDAR",
+    "title": "Calienta la unión",
+    "body": "Toca el pad y el terminal a la vez. Acerca el hilo de soldadura al otro lado de la unión caliente.",
+    "labels": [
+     "PAD + TERMINAL"
+    ],
+    "audio": "audio/ES_06.mp3",
+    "seconds": 4.74
+   },
+   {
+    "kicker": "EL RESULTADO",
+    "title": "Mira cómo fluye",
+    "body": "La soldadura se extiende sobre el cobre y alrededor del terminal. Déjala enfriar sin mover la pieza.",
+    "labels": [
+     "COBRE CUBIERTO"
+    ],
+    "audio": "audio/ES_07.mp3",
+    "seconds": 5.17
+   },
+   {
+    "kicker": "HILO EN CORTE",
+    "title": "Flux por dentro",
+    "body": "Muchos hilos ya traen flux en un núcleo. Empieza con ese y añade más solo si hace falta.",
+    "labels": [
+     "NÚCLEO DE FLUX"
+    ],
+    "audio": "audio/ES_08.mp3",
+    "seconds": 5.02
+   },
+   {
+    "kicker": "SI SIGUE EN BOLITA",
+    "title": "Revisa el calor",
+    "body": "Con una punta limpia, verifica que estés calentando tanto el pad como el terminal.",
+    "labels": [
+     "PAD",
+     "TERMINAL"
+    ],
+    "audio": "audio/ES_09.mp3",
+    "seconds": 4.91
+   },
+   {
+    "kicker": "ANTES DE APAGAR",
+    "title": "Protege la punta",
+    "body": "Déjala con una capa fina de soldadura fresca. Esa capa reduce el contacto con el aire.",
+    "labels": [
+     "CAPA FINA"
+    ],
+    "audio": "audio/ES_10.mp3",
+    "seconds": 4.58
+   }
+  ]
+ },
+ "en": {
+  "ep": "EP. 01",
+  "outro": [
+   "WAS THIS HELPFUL?",
+   "Follow for more workshop tips"
+  ],
+  "scenes": [
+   {
+    "kicker": "OXIDIZED TIP",
+    "title": "Solder balling up?",
+    "body": "On a healthy tip, solder spreads out.",
+    "labels": [
+     "OXIDIZED",
+     "TINNED"
+    ],
+    "audio": "audio/EN_01.mp3",
+    "seconds": 2.97
+   },
+   {
+    "kicker": "WHAT'S HAPPENING",
+    "title": "Heat + air",
+    "body": "With heat, exposed metal oxidizes. Solder stops coating the tip.",
+    "labels": [
+     "OXIDE LAYER"
+    ],
+    "audio": "audio/EN_02.mp3",
+    "seconds": 4.33
+   },
+   {
+    "kicker": "RECOVER THE TIP",
+    "title": "Clean and tin",
+    "body": "Wipe it on a brass cleaner. Apply fresh solder with flux. Don't sand the tip.",
+    "labels": [
+     "BRASS CLEANER"
+    ],
+    "audio": "audio/EN_03.mp3",
+    "seconds": 4.37
+   },
+   {
+    "kicker": "FROM IRON TO BOARD",
+    "title": "What is flux?",
+    "body": "It's a cleaning agent. When heated, it helps remove oxides and lets the solder spread.",
+    "labels": [
+     "OXIDES",
+     "FLUX"
+    ],
+    "audio": "audio/EN_04.mp3",
+    "seconds": 4.36
+   },
+   {
+    "kicker": "APPLYING FLUX",
+    "title": "A thin film",
+    "body": "If you need extra flux, add a little to the copper pad and to the lead you're joining.",
+    "labels": [
+     "COPPER PAD",
+     "LEAD"
+    ],
+    "audio": "audio/EN_05.mp3",
+    "seconds": 4.41
+   },
+   {
+    "kicker": "HOW TO SOLDER",
+    "title": "Heat the joint",
+    "body": "Touch the pad and the lead at the same time. Feed the solder from the other side of the hot joint.",
+    "labels": [
+     "PAD + LEAD"
+    ],
+    "audio": "audio/EN_06.mp3",
+    "seconds": 5.42
+   },
+   {
+    "kicker": "THE RESULT",
+    "title": "Watch it flow",
+    "body": "The solder spreads over the copper and around the lead. Let it cool without moving the part.",
+    "labels": [
+     "COPPER COVERED"
+    ],
+    "audio": "audio/EN_07.mp3",
+    "seconds": 4.89
+   },
+   {
+    "kicker": "CORED WIRE",
+    "title": "Flux inside",
+    "body": "Many solder wires already have a flux core. Start with that and add more only if needed.",
+    "labels": [
+     "FLUX CORE"
+    ],
+    "audio": "audio/EN_08.mp3",
+    "seconds": 5.19
+   },
+   {
+    "kicker": "STILL BALLING UP?",
+    "title": "Check your heat",
+    "body": "With a clean tip, make sure you're heating both the pad and the lead.",
+    "labels": [
+     "PAD",
+     "LEAD"
+    ],
+    "audio": "audio/EN_09.mp3",
+    "seconds": 4.59
+   },
+   {
+    "kicker": "BEFORE SWITCHING OFF",
+    "title": "Protect the tip",
+    "body": "Leave a thin coat of fresh solder on it. That coat keeps air away.",
+    "labels": [
+     "THIN COAT"
+    ],
+    "audio": "audio/EN_10.mp3",
+    "seconds": 4.32
+   }
+  ]
+ }
+}
