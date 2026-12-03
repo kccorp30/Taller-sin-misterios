@@ -65,7 +65,7 @@ def main():
         for i, (a0, a1) in enumerate(segs):
             fn = os.path.join(out, f"scene{i:02d}.mp4"); tmp = fn + ".tmp.mp4"
             ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "image2pipe", "-framerate", "30", "-c:v", "mjpeg",
-                                   "-i", "-", "-c:v", "libx264", "-crf", "18", "-preset", "veryfast", "-pix_fmt", "yuv420p",
+                                   "-i", "-", "-c:v", "libx264", "-crf", "23", "-preset", "veryfast", "-pix_fmt", "yuv420p",
                                    "-r", "30", tmp], stdin=subprocess.PIPE)
             for f in range(round(a0 * 30), round(a1 * 30)):
                 d = pg.evaluate(f"frame({f / 30})"); ff.stdin.write(base64.b64decode(d.split(",")[1]))
