@@ -1,0 +1,589 @@
+{
+ "scenes": [
+  {
+   "img": "01.png",
+   "cam": {
+    "from": [
+     0.5,
+     0.55,
+     1
+    ],
+    "to": [
+     0.44,
+     0.74,
+     1.5
+    ]
+   },
+   "shake": {
+    "at": 1.2
+   },
+   "fx": [
+    {
+     "t": "spin",
+     "x": 0.42,
+     "y": 0.8,
+     "r": 0.11,
+     "sy": 0.4,
+     "speed": 9,
+     "at": 0.3
+    },
+    {
+     "t": "sweep",
+     "rx": 0.4,
+     "ry": 0.55,
+     "rw": 0.6,
+     "rh": 0.3,
+     "at": 0,
+     "period": 2.2,
+     "a": 0.3
+    },
+    {
+     "t": "xmark",
+     "x": 0.62,
+     "y": 0.7,
+     "at": 2.2
+    }
+   ],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_01.mp3",
+    "caption": "¿El destornillador *gira*… y el tornillo *no se mueve*?"
+   },
+   "en": {
+    "audio": "audio/EN_01.mp3",
+    "caption": "Your screwdriver *spins*… but the screw *won't budge*?"
+   }
+  },
+  {
+   "img": "02.png",
+   "cam": {
+    "from": [
+     0.5,
+     0.6,
+     1
+    ],
+    "to": [
+     0.5,
+     0.69,
+     1.4
+    ]
+   },
+   "fx": [
+    {
+     "t": "hud",
+     "x": 0.5,
+     "y": 0.69,
+     "r": 0.3,
+     "sy": 0.98,
+     "at": 0.2
+    },
+    {
+     "t": "ring",
+     "x": 0.5,
+     "y": 0.69,
+     "r": 0.12,
+     "at": 0.6
+    },
+    {
+     "t": "label",
+     "x": 0.6,
+     "y": 0.64,
+     "lx": 0.74,
+     "ly": 0.47,
+     "text": {
+      "es": "BARRIDO",
+      "en": "STRIPPED"
+     },
+     "at": 1.2,
+     "col": "#ff6a5a"
+    }
+   ],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_02.mp3",
+    "caption": "La cruz se *redondeó*. Se *barrió*."
+   },
+   "en": {
+    "audio": "audio/EN_02.mp3",
+    "caption": "The cross is *rounded out*. It's *stripped*."
+   }
+  },
+  {
+   "img": "03.png",
+   "cam": {
+    "from": [
+     0.5,
+     0.5,
+     1
+    ],
+    "to": [
+     0.5,
+     0.56,
+     1.2
+    ]
+   },
+   "fx": [
+    {
+     "t": "glow",
+     "x": 0.5,
+     "y": 0.56,
+     "r": 0.08,
+     "at": 0.4,
+     "col": [
+      255,
+      90,
+      70
+     ]
+    }
+   ],
+   "screen": [
+    {
+     "t": "lupa",
+     "draw": "camout",
+     "ax": 0.42,
+     "ay": 0.55,
+     "cx": 760,
+     "cy": 1300,
+     "r": 250,
+     "at": 0.8,
+     "text": {
+      "es": "PAREDES INCLINADAS",
+      "en": "SLANTED WALLS"
+     }
+    }
+   ],
+   "es": {
+    "audio": "audio/ES_03.mp3",
+    "caption": "Las paredes de la cruz son *inclinadas*. Cuando aprietas fuerte, *empujan la punta* hacia afuera."
+   },
+   "en": {
+    "audio": "audio/EN_03.mp3",
+    "caption": "The walls of the cross are *slanted*. When you crank hard, they *push the bit* right back out."
+   }
+  },
+  {
+   "img": "04.png",
+   "cam": {
+    "from": [
+     0.5,
+     0.6,
+     1
+    ],
+    "to": [
+     0.52,
+     0.72,
+     1.35
+    ]
+   },
+   "fx": [
+    {
+     "t": "spin",
+     "x": 0.51,
+     "y": 0.76,
+     "r": 0.05,
+     "sy": 0.4,
+     "speed": 10,
+     "at": 0.3
+    },
+    {
+     "t": "glow",
+     "x": 0.51,
+     "y": 0.79,
+     "r": 0.06,
+     "at": 0.3
+    },
+    {
+     "t": "sweep",
+     "rx": 0.55,
+     "ry": 0.6,
+     "rw": 0.45,
+     "rh": 0.35,
+     "at": 0,
+     "period": 2.8,
+     "a": 0.25
+    },
+    {
+     "t": "label",
+     "x": 0.51,
+     "y": 0.8,
+     "lx": 0.34,
+     "ly": 0.62,
+     "text": {
+      "es": "PROTECCIÓN",
+      "en": "BUILT-IN SAFETY"
+     },
+     "at": 3.8
+    }
+   ],
+   "screen": [
+    {
+     "t": "chip",
+     "text": "CAM-OUT",
+     "at": 0.5,
+     "y": 520
+    }
+   ],
+   "es": {
+    "audio": "audio/ES_04.mp3",
+    "caption": "Y tiene nombre: se llama *cam-out*. En las fábricas de antes, eso *protegía* el tornillo de las máquinas."
+   },
+   "en": {
+    "audio": "audio/EN_04.mp3",
+    "caption": "It even has a name: *cam-out*. In old factories, it actually *protected* screws from the power tools."
+   }
+  },
+  {
+   "img": "05.png",
+   "cam": {
+    "from": [
+     0.5,
+     0.6,
+     1
+    ],
+    "to": [
+     0.45,
+     0.68,
+     1.3
+    ]
+   },
+   "fx": [
+    {
+     "t": "ring",
+     "x": 0.2,
+     "y": 0.66,
+     "r": 0.08,
+     "at": 0.2
+    },
+    {
+     "t": "sparkle",
+     "x": 0.53,
+     "y": 0.62,
+     "r": 0.12,
+     "at": 1.0
+    },
+    {
+     "t": "label",
+     "x": 0.6,
+     "y": 0.58,
+     "lx": 0.62,
+     "ly": 0.45,
+     "text": {
+      "es": "LIGA ANCHA",
+      "en": "WIDE RUBBER BAND"
+     },
+     "at": 1.0
+    }
+   ],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_05.mp3",
+    "caption": "La solución está en tu cajón: una *liga ancha*."
+   },
+   "en": {
+    "audio": "audio/EN_05.mp3",
+    "caption": "The fix is in your junk drawer: a *wide rubber band*."
+   }
+  },
+  {
+   "img": "06.png",
+   "cam": {
+    "from": [
+     0.5,
+     0.55,
+     1
+    ],
+    "to": [
+     0.49,
+     0.72,
+     1.35
+    ]
+   },
+   "fx": [
+    {
+     "t": "push",
+     "x": 0.14,
+     "y0": 0.55,
+     "y1": 0.67,
+     "at": 2.2
+    },
+    {
+     "t": "glow",
+     "x": 0.49,
+     "y": 0.82,
+     "r": 0.06,
+     "at": 2.6
+    },
+    {
+     "t": "label",
+     "x": 0.7,
+     "y": 0.78,
+     "lx": 0.8,
+     "ly": 0.9,
+     "text": {
+      "es": "LIGA",
+      "en": "BAND"
+     },
+     "at": 1.0,
+     "col": "#ff8a7a"
+    }
+   ],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_06.mp3",
+    "caption": "Ponla *plana* sobre el tornillo, y mete la punta *a través* de ella."
+   },
+   "en": {
+    "audio": "audio/EN_06.mp3",
+    "caption": "Lay it *flat* over the screw, and push the bit *right through* it."
+   }
+  },
+  {
+   "img": "07.png",
+   "cam": {
+    "from": [
+     0.5,
+     0.55,
+     1
+    ],
+    "to": [
+     0.5,
+     0.64,
+     1.25
+    ]
+   },
+   "fx": [
+    {
+     "t": "glow",
+     "x": 0.5,
+     "y": 0.66,
+     "r": 0.12,
+     "at": 0.4,
+     "col": [
+      255,
+      80,
+      60
+     ]
+    },
+    {
+     "t": "sparkle",
+     "x": 0.5,
+     "y": 0.64,
+     "r": 0.15,
+     "at": 0.5
+    }
+   ],
+   "screen": [
+    {
+     "t": "lupa",
+     "draw": "rubber",
+     "ax": 0.62,
+     "ay": 0.62,
+     "cx": 760,
+     "cy": 1450,
+     "r": 230,
+     "at": 0.9,
+     "text": {
+      "es": "AGARRE",
+      "en": "GRIP"
+     }
+    }
+   ],
+   "es": {
+    "audio": "audio/ES_07.mp3",
+    "caption": "La goma *rellena los huecos*, y le devuelve el *agarre* a la punta."
+   },
+   "en": {
+    "audio": "audio/EN_07.mp3",
+    "caption": "The rubber *fills the gaps*, and gives the bit its *grip* back."
+   }
+  },
+  {
+   "img": "08.png",
+   "cam": {
+    "from": [
+     0.5,
+     0.55,
+     1
+    ],
+    "to": [
+     0.42,
+     0.68,
+     1.3
+    ]
+   },
+   "fx": [
+    {
+     "t": "push",
+     "x": 0.14,
+     "y0": 0.48,
+     "y1": 0.6,
+     "at": 0.2
+    },
+    {
+     "t": "spin",
+     "x": 0.39,
+     "y": 0.8,
+     "r": 0.08,
+     "sy": 0.4,
+     "dir": -1,
+     "speed": 2.5,
+     "at": 2.2,
+     "col": "#5be37a"
+    }
+   ],
+   "screen": [
+    {
+     "t": "chip",
+     "text": {
+      "es": "↺  HACIA LA IZQUIERDA",
+      "en": "↺  COUNTERCLOCKWISE"
+     },
+     "at": 2.2
+    }
+   ],
+   "es": {
+    "audio": "audio/ES_08.mp3",
+    "caption": "*Empuja fuerte* hacia abajo… y gira *despacio*, hacia la *izquierda*."
+   },
+   "en": {
+    "audio": "audio/EN_08.mp3",
+    "caption": "*Push down hard*… and turn *slowly*, *counterclockwise*."
+   }
+  },
+  {
+   "img": "09.png",
+   "cam": {
+    "from": [
+     0.5,
+     0.55,
+     1
+    ],
+    "to": [
+     0.3,
+     0.6,
+     1.35
+    ]
+   },
+   "fx": [
+    {
+     "t": "sparkle",
+     "x": 0.23,
+     "y": 0.47,
+     "r": 0.1,
+     "at": 0.2
+    },
+    {
+     "t": "glow",
+     "x": 0.23,
+     "y": 0.48,
+     "r": 0.08,
+     "at": 0.2
+    },
+    {
+     "t": "check",
+     "x": 0.45,
+     "y": 0.4,
+     "at": 0.6
+    }
+   ],
+   "screen": [
+    {
+     "t": "chip",
+     "text": {
+      "es": "MEJOR SI ESTÁ MEDIO BARRIDO",
+      "en": "BEST WHEN PARTLY STRIPPED"
+     },
+     "at": 1.6
+    }
+   ],
+   "es": {
+    "audio": "audio/ES_09.mp3",
+    "caption": "Y *sale*. Funciona mejor cuando el tornillo está *medio barrido*."
+   },
+   "en": {
+    "audio": "audio/EN_09.mp3",
+    "caption": "And out it *comes*. It works best when the screw is only *partly stripped*."
+   }
+  },
+  {
+   "img": "10.png",
+   "cam": {
+    "from": [
+     0.5,
+     0.58,
+     1
+    ],
+    "to": [
+     0.45,
+     0.66,
+     1.2
+    ]
+   },
+   "fx": [
+    {
+     "t": "label",
+     "x": 0.12,
+     "y": 0.62,
+     "lx": 0.12,
+     "ly": 0.47,
+     "text": "PH1",
+     "at": 0.8
+    },
+    {
+     "t": "label",
+     "x": 0.32,
+     "y": 0.62,
+     "lx": 0.32,
+     "ly": 0.47,
+     "text": "PH2",
+     "at": 1.1
+    },
+    {
+     "t": "label",
+     "x": 0.54,
+     "y": 0.62,
+     "lx": 0.54,
+     "ly": 0.47,
+     "text": "PH3",
+     "at": 1.4
+    },
+    {
+     "t": "ring",
+     "x": 0.79,
+     "y": 0.64,
+     "r": 0.07,
+     "at": 1.8,
+     "col": "#5be37a"
+    }
+   ],
+   "screen": [
+    {
+     "t": "chip",
+     "text": {
+      "es": "EMPUJA  >  GIRA",
+      "en": "PUSH  >  TURN"
+     },
+     "at": 3.2
+    }
+   ],
+   "es": {
+    "audio": "audio/ES_10.mp3",
+    "caption": "Y la próxima vez: usa la punta del *tamaño correcto*… y *empuja más* de lo que giras."
+   },
+   "en": {
+    "audio": "audio/EN_10.mp3",
+    "caption": "And next time: use the *right-size bit*… and *push more* than you turn."
+   }
+  }
+ ],
+ "outro": {
+  "es": [
+   "¿TE SIRVIÓ?",
+   "Síguenos para más trucos de taller"
+  ],
+  "en": [
+   "WAS THIS HELPFUL?",
+   "Follow for more bench tips"
+  ]
+ }
+}

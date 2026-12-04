@@ -168,3 +168,74 @@ Object.assign(SCREEN, {
     ctx.restore();
   },
 });
+
+// ---------- tornillo (E03) ----------
+function screwSection(worn, R) { // corte del tornillo con el hueco en V (worn 0–1 = qué tan redondeado)
+  ctx.fillStyle = cylGrad(-40, 200, [[0, '#9aa3ad'], [.5, '#c8cfd6'], [1, '#5d646c']]);
+  ctx.beginPath(); ctx.moveTo(-220, -10); ctx.lineTo(220, -10); ctx.lineTo(220, 200); ctx.lineTo(-220, 200); ctx.closePath(); ctx.fill();
+  // hueco en V con paredes inclinadas; con desgaste el borde se redondea
+  ctx.fillStyle = '#0d1a2a'; ctx.beginPath();
+  const w = 110 + worn * 40, r = worn * 50;
+  ctx.moveTo(-w - r, -10); ctx.quadraticCurveTo(-w, -10, -w + r * .6, 20 + r * .2); ctx.lineTo(0, 150); ctx.lineTo(w - r * .6, 20 + r * .2); ctx.quadraticCurveTo(w, -10, w + r, -10); ctx.closePath(); ctx.fill();
+  // madera
+  ctx.fillStyle = 'rgba(150,100,55,.9)'; ctx.fillRect(-300, 200, 600, 120);
+}
+function bitShape(y, col) { // punta del destornillador en V
+  ctx.fillStyle = cylGrad(y - 260, y, [[0, '#4a5058'], [.5, '#e6ebf0'], [1, '#6d747c']]);
+  ctx.beginPath(); ctx.moveTo(-60, y - 260); ctx.lineTo(60, y - 260); ctx.lineTo(60, y - 120); ctx.lineTo(0, y + 20); ctx.lineTo(-60, y - 120); ctx.closePath(); ctx.fill();
+  if (col) { ctx.strokeStyle = col; ctx.lineWidth = 6; ctx.stroke(); }
+}
+function arrow(x0, y0, x1, y1, col, w = 10) {
+  ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = w; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke(); const a = Math.atan2(y1 - y0, x1 - x0);
+  ctx.beginPath(); ctx.moveTo(x1 + Math.cos(a) * 18, y1 + Math.sin(a) * 18); ctx.lineTo(x1 + Math.cos(a + 2.4) * 30, y1 + Math.sin(a + 2.4) * 30); ctx.lineTo(x1 + Math.cos(a - 2.4) * 30, y1 + Math.sin(a - 2.4) * 30); ctx.fill();
+}
+LUPA.camout = (t, R) => { // la pared inclinada empuja la punta hacia arriba
+  const sc = R / 240; ctx.save(); ctx.scale(sc, sc); ctx.translate(0, -40);
+  const lift = t < 1.2 ? 0 : Math.min(1, (t - 1.2) / .8) * (0.5 + 0.5 * Math.sin((t - 1.2) * 6)) * 60;
+  const worn = clamp((t - 3) / 2.5);
+  screwSection(worn, R); bitShape(150 - 20 - lift + 20, null);
+  if (t > .5) { const k = clamp((t - .5) / .5); ctx.globalAlpha = k; arrow(-170, 60, -90, 60, '#F5B342'); arrow(170, 100, 90, 100, '#F5B342'); ctx.globalAlpha = 1; }
+  if (t > 1.2) { const k = clamp((t - 1.2) / .4); ctx.globalAlpha = k; arrow(150, 40, 150, -90, '#ff6b5a', 14); arrow(-150, 40, -150, -90, '#ff6b5a', 14); ctx.globalAlpha = 1; }
+  ctx.restore();
+};
+LUPA.rubber = (t, R) => { // la goma rellena el hueco redondeado y la punta agarra
+  const sc = R / 240; ctx.save(); ctx.scale(sc, sc); ctx.translate(0, -40);
+  screwSection(1, R);
+  const press = ease(clamp(t / 1.4));
+  // goma: banda roja que se hunde y llena los huecos
+  ctx.fillStyle = '#d93a32'; ctx.beginPath();
+  const d = press * 1;
+  ctx.moveTo(-260, -30); ctx.lineTo(-190, -30); ctx.quadraticCurveTo(-150 + d * 20, -30 + d * 30, -110 + d * 30, 20 + d * 30);
+  ctx.lineTo(0, -10 + d * 150); ctx.lineTo(110 - d * 30, 20 + d * 30); ctx.quadraticCurveTo(150 - d * 20, -30 + d * 30, 190, -30); ctx.lineTo(260, -30);
+  ctx.lineTo(260, -10); ctx.lineTo(190, -10); ctx.quadraticCurveTo(150 - d * 20, -10 + d * 30, 110 - d * 30, 40 + d * 30); ctx.lineTo(0, 10 + d * 150);
+  ctx.lineTo(-110 + d * 30, 40 + d * 30); ctx.quadraticCurveTo(-150 + d * 20, -10 + d * 30, -190, -10); ctx.lineTo(-260, -10); ctx.closePath(); ctx.fill();
+  bitShape(lerp(-40, 150, press), null);
+  if (t > 1.6) { const k = clamp((t - 1.6) / .4); ctx.globalAlpha = k; ctx.strokeStyle = '#5be37a'; ctx.lineWidth = 12; ctx.beginPath(); ctx.arc(0, 40, 200, -Math.PI * .85, -Math.PI * .15); ctx.stroke();
+    arrow(Math.cos(-Math.PI * .85) * 200, 40 + Math.sin(-Math.PI * .85) * 200, Math.cos(-Math.PI * .9) * 200, 40 + Math.sin(-Math.PI * .9) * 200, '#5be37a', 12); ctx.globalAlpha = 1; }
+  ctx.restore();
+};
+Object.assign(FX, {
+  spin(f, t, d, iw, ih, s) { // flechas girando alrededor de un punto (en vacío)
+    const a = clamp((t - (f.at || 0)) / .3); if (a <= 0) return; const r = f.r * iw;
+    ctx.save(); ctx.globalAlpha = a; ctx.translate(f.x * iw, f.y * ih); ctx.scale(1, f.sy || .45); ctx.rotate((f.dir || 1) * t * (f.speed || 6));
+    ctx.strokeStyle = f.col || '#F5B342'; ctx.lineWidth = 8 / s; ctx.lineCap = 'round';
+    for (let k = 0; k < 2; k++) { ctx.rotate(Math.PI); ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * .7); ctx.stroke();
+      const ex = Math.cos(Math.PI * .7) * r, ey = Math.sin(Math.PI * .7) * r; ctx.beginPath(); ctx.arc(ex, ey, 10 / s, 0, 7); ctx.fillStyle = f.col || '#F5B342'; ctx.fill(); }
+    ctx.restore();
+  },
+  push(f, t, d, iw, ih, s) { // flecha que empuja hacia abajo, latiendo
+    const a = clamp((t - (f.at || 0)) / .3); if (a <= 0) return; const b = Math.sin(t * 6) * 12 / s;
+    ctx.save(); ctx.globalAlpha = a; ctx.translate(0, b); ctx.lineWidth = 1;
+    const x = f.x * iw, y0 = f.y0 * ih, y1 = f.y1 * ih; ctx.scale(1, 1);
+    ctx.strokeStyle = f.col || '#F5B342'; ctx.fillStyle = f.col || '#F5B342'; ctx.lineWidth = 12 / s; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(x, y1); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x, y1 + 26 / s); ctx.lineTo(x - 22 / s, y1 - 6 / s); ctx.lineTo(x + 22 / s, y1 - 6 / s); ctx.fill(); ctx.restore();
+  },
+  check(f, t, d, iw, ih, s) {
+    const a = clamp((t - f.at) / .3); if (a <= 0) return; const sc = eBack(a) / s;
+    ctx.save(); ctx.translate(f.x * iw, f.y * ih); ctx.scale(sc, sc);
+    ctx.fillStyle = 'rgba(60,180,110,.95)'; ctx.beginPath(); ctx.arc(0, 0, 46, 0, 7); ctx.fill();
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 10; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-18, 2); ctx.lineTo(-5, 16); ctx.lineTo(20, -14); ctx.stroke(); ctx.restore();
+  },
+});
