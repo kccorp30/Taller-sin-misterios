@@ -17,6 +17,7 @@ function withCam(img, cam, fn) {
   // no dejar ver bordes
   const hw = W / 2 / s0, hh = H / 2 / s0;
   cx = clamp(cx, hw, img.width - hw); cy = clamp(cy, hh, img.height - hh);
+  withCam.last = (x, y) => [W / 2 + (x * img.width - cx) * s0, H / 2 + (y * img.height - cy) * s0];
   ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(s0, s0); ctx.translate(-cx, -cy);
   fn(img.width, img.height, s0); ctx.restore();
 }
@@ -30,6 +31,7 @@ function drawScene(i, lt, alpha, shake) {
     ctx.drawImage(img, 0, 0);
     (sc.fx || []).forEach(f => FX[f.t] && FX[f.t](f, lt, d, iw, ih, s));
   });
+  sc._map = withCam.last;
   ctx.restore();
 }
 
@@ -125,7 +127,7 @@ const SCREEN = {
   chip(f, t) { // "1 · EXTRUSIÓN"
     const a = clamp((t - (f.at || 0)) / .35); if (a <= 0) return;
     ctx.save(); ctx.globalAlpha = a; ctx.font = '800 36px "Inter Display"'; const tw = ctx.measureText(f.text).width;
-    const x = 540 - tw / 2 - 30, y = 1640 + (1 - eOut(a)) * 30;
+    const x = 540 - tw / 2 - 30, y = (f.y || 1640) + (1 - eOut(a)) * 30;
     ctx.fillStyle = AMBER; roundRect(x, y, tw + 60, 70, 35); ctx.fill();
     ctx.fillStyle = '#141008'; ctx.textBaseline = 'middle'; ctx.fillText(f.text, x + 30, y + 37); ctx.restore();
   },
@@ -198,7 +200,7 @@ function render(t) {
   if (i > 0 && lt < X) { const pv = S[i - 1]; drawScene(i - 1, pv.e - pv.s + lt, 1, 0); drawScene(i, lt, ease(lt / X), shake); }
   else drawScene(i, lt, 1, shake);
   vignette();
-  (sc.screen || []).forEach(f => SCREEN[f.t] && SCREEN[f.t](f, lt));
+  (sc.screen || []).forEach(f => SCREEN[f.t] && SCREEN[f.t](f, lt, sc));
   header(t); captions(sc, lt); progress(t);
 }
 window.setup = async (cfg, imgs) => {
