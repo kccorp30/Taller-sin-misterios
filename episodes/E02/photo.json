@@ -1,0 +1,596 @@
+{
+ "scenes": [
+  {
+   "img": "01.png",
+   "cam": {
+    "from": [
+     0.5,
+     0.55,
+     1.0
+    ],
+    "to": [
+     0.56,
+     0.78,
+     1.55
+    ]
+   },
+   "shake": {
+    "at": 1.0
+   },
+   "fx": [
+    {
+     "t": "glow",
+     "x": 0.55,
+     "y": 0.8,
+     "r": 0.06,
+     "at": 1.0
+    }
+   ],
+   "screen": [
+    {
+     "t": "flash",
+     "at": 1.0
+    }
+   ],
+   "es": {
+    "audio": "audio/ES_01.mp3",
+    "caption": "Corta un hilo de *estaño*… y mira el *centro*."
+   },
+   "en": {
+    "audio": "audio/EN_01.mp3",
+    "caption": "Snip a piece of *solder*… and look at the *center*."
+   }
+  },
+  {
+   "img": "02.png",
+   "cam": {
+    "from": [
+     0.5,
+     0.55,
+     1.0
+    ],
+    "to": [
+     0.505,
+     0.63,
+     1.45
+    ]
+   },
+   "fx": [
+    {
+     "t": "glow",
+     "x": 0.505,
+     "y": 0.635,
+     "r": 0.13,
+     "at": 0.6
+    },
+    {
+     "t": "label",
+     "x": 0.505,
+     "y": 0.635,
+     "lx": 0.74,
+     "ly": 0.47,
+     "text": "FLUX",
+     "at": 1.1
+    },
+    {
+     "t": "label",
+     "x": 0.33,
+     "y": 0.72,
+     "lx": 0.27,
+     "ly": 0.87,
+     "text": {
+      "es": "ALEACIÓN",
+      "en": "ALLOY"
+     },
+     "at": 2.6,
+     "col": "#9fd3ff"
+    }
+   ],
+   "es": {
+    "audio": "audio/ES_02.mp3",
+    "caption": "Ese punto es *flux*: resina con activadores, guardada *dentro del metal*."
+   },
+   "en": {
+    "audio": "audio/EN_02.mp3",
+    "caption": "That dot is *flux*: rosin with activators, packed *inside the metal*."
+   }
+  },
+  {
+   "img": "03.png",
+   "cam": {
+    "from": [
+     0.5,
+     0.62,
+     1.05
+    ],
+    "to": [
+     0.49,
+     0.76,
+     1.6
+    ]
+   },
+   "fx": [
+    {
+     "t": "smoke",
+     "x": 0.5,
+     "y": 0.76
+    },
+    {
+     "t": "glow",
+     "x": 0.49,
+     "y": 0.79,
+     "r": 0.1,
+     "at": 0.4
+    },
+    {
+     "t": "label",
+     "x": 0.47,
+     "y": 0.8,
+     "lx": 0.24,
+     "ly": 0.9,
+     "text": "FLUX",
+     "at": 1.8
+    }
+   ],
+   "es": {
+    "audio": "audio/ES_03.mp3",
+    "caption": "Al fundirse, el flux sale *primero*, limpia el *óxido* y deja que el estaño *moje* la unión."
+   },
+   "en": {
+    "audio": "audio/EN_03.mp3",
+    "caption": "As it melts, the flux flows out *first*, cleans off the *oxide*, and lets the solder *wet* the joint."
+   }
+  },
+  {
+   "img": "04.png",
+   "cam": {
+    "from": [
+     0.5,
+     0.55,
+     1.15
+    ],
+    "to": [
+     0.5,
+     0.57,
+     1.0
+    ]
+   },
+   "fx": [
+    {
+     "t": "glow",
+     "x": 0.5,
+     "y": 0.53,
+     "r": 0.3,
+     "a": 0.3,
+     "at": 0.2
+    }
+   ],
+   "screen": [
+    {
+     "t": "bars",
+     "at": 0.6,
+     "rows": [
+      {
+       "label": {
+        "es": "PESO",
+        "en": "BY WEIGHT"
+       },
+       "value": "≈ 3 %",
+       "frac": 0.03
+      },
+      {
+       "label": {
+        "es": "VOLUMEN",
+        "en": "BY VOLUME"
+       },
+       "value": "≈ 20 %",
+       "frac": 0.2
+      }
+     ],
+     "note": {
+      "es": "* Cálculo aproximado para un hilo con 3 % de flux",
+      "en": "* Approximate, for a wire with 3% flux"
+     }
+    }
+   ],
+   "es": {
+    "audio": "audio/ES_04.mp3",
+    "caption": "En peso es *poquito*, de 1 a 3,5 %. Pero el flux es tan liviano que, en un hilo de 3 %, ocupa casi *una quinta parte*."
+   },
+   "en": {
+    "audio": "audio/EN_04.mp3",
+    "caption": "By weight, it's *tiny*: 1 to 3.5 percent. But flux is so light that in a 3% wire, it fills almost *a fifth* of it."
+   }
+  },
+  {
+   "img": "05.png",
+   "cam": {
+    "from": [
+     0.66,
+     0.56,
+     2.0
+    ],
+    "to": [
+     0.5,
+     0.62,
+     1.0
+    ]
+   },
+   "es": {
+    "audio": "audio/ES_05.mp3",
+    "caption": "¿Y cómo lo meten *ahí adentro*?"
+   },
+   "en": {
+    "audio": "audio/EN_05.mp3",
+    "caption": "So how does it get *in there*?"
+   }
+  },
+  {
+   "img": "05.png",
+   "cam": {
+    "from": [
+     0.45,
+     0.66,
+     1.05
+    ],
+    "to": [
+     0.63,
+     0.58,
+     1.45
+    ]
+   },
+   "fx": [
+    {
+     "t": "flow",
+     "path": [
+      [
+       0.66,
+       0.46
+      ],
+      [
+       0.66,
+       0.52
+      ],
+      [
+       0.645,
+       0.56
+      ],
+      [
+       0.66,
+       0.61
+      ],
+      [
+       0.7,
+       0.635
+      ],
+      [
+       0.97,
+       0.665
+      ]
+     ],
+     "at": 2.5
+    },
+    {
+     "t": "label",
+     "x": 0.42,
+     "y": 0.67,
+     "lx": 0.27,
+     "ly": 0.8,
+     "text": {
+      "es": "LINGOTE",
+      "en": "BILLET"
+     },
+     "at": 0.6,
+     "col": "#9fd3ff"
+    },
+    {
+     "t": "label",
+     "x": 0.66,
+     "y": 0.47,
+     "lx": 0.42,
+     "ly": 0.4,
+     "text": {
+      "es": "BOQUILLA DE FLUX",
+      "en": "FLUX NOZZLE"
+     },
+     "at": 3.2
+    }
+   ],
+   "screen": [
+    {
+     "t": "chip",
+     "text": {
+      "es": "1 · EXTRUSIÓN",
+      "en": "1 · EXTRUSION"
+     },
+     "at": 0.3
+    }
+   ],
+   "es": {
+    "audio": "audio/ES_06.mp3",
+    "caption": "Se parte de un *lingote* de aleación. Una prensa lo empuja por un dado, mientras una *boquilla* le inyecta flux fundido al centro."
+   },
+   "en": {
+    "audio": "audio/EN_06.mp3",
+    "caption": "It starts as a *billet* of solder alloy. A press forces it through a die, while a *nozzle* feeds molten flux into the center."
+   }
+  },
+  {
+   "img": "06.png",
+   "cam": {
+    "from": [
+     0.5,
+     0.6,
+     1.0
+    ],
+    "to": [
+     0.6,
+     0.72,
+     1.25
+    ]
+   },
+   "fx": [
+    {
+     "t": "glow",
+     "x": 0.62,
+     "y": 0.775,
+     "r": 0.06,
+     "at": 0.4
+    },
+    {
+     "t": "dim",
+     "x0": 0.43,
+     "x1": 0.81,
+     "y": 0.655,
+     "text": {
+      "es": "≈ 15 mm",
+      "en": "≈ 15 mm (0.6 in)"
+     },
+     "at": 1.0
+    }
+   ],
+   "es": {
+    "audio": "audio/ES_07.mp3",
+    "caption": "Sale un alambre *grueso*, de unos *15 milímetros*."
+   },
+   "en": {
+    "audio": "audio/EN_07.mp3",
+    "caption": "Out comes a *thick rod*, about *half an inch* across."
+   }
+  },
+  {
+   "img": "07.png",
+   "cam": {
+    "from": [
+     0.25,
+     0.58,
+     1.35
+    ],
+    "to": [
+     0.72,
+     0.57,
+     1.35
+    ]
+   },
+   "fx": [
+    {
+     "t": "ticks",
+     "pts": [
+      [
+       0.2,
+       0.6
+      ],
+      [
+       0.42,
+       0.59
+      ],
+      [
+       0.555,
+       0.58
+      ],
+      [
+       0.67,
+       0.572
+      ]
+     ],
+     "at": 0.6,
+     "gap": 1.3,
+     "r": 0.08
+    },
+    {
+     "t": "label",
+     "x": 0.8,
+     "y": 0.565,
+     "lx": 0.78,
+     "ly": 0.47,
+     "text": "< 1 mm",
+     "at": 6.0
+    }
+   ],
+   "screen": [
+    {
+     "t": "chip",
+     "text": {
+      "es": "2 · TREFILADO",
+      "en": "2 · WIRE DRAWING"
+     },
+     "at": 0.3
+    }
+   ],
+   "es": {
+    "audio": "audio/ES_08.mp3",
+    "caption": "Después lo estiran por *dados* cada vez más pequeños. El núcleo se encoge con él, hasta quedar en un hilo de *menos de un milímetro*."
+   },
+   "en": {
+    "audio": "audio/EN_08.mp3",
+    "caption": "Then it's drawn through smaller and smaller *dies*. The core shrinks right along with it, down to wire *under a millimeter* thick."
+   }
+  },
+  {
+   "img": "qc.png",
+   "cam": {
+    "from": [
+     0.3,
+     0.62,
+     1.4
+    ],
+    "to": [
+     0.62,
+     0.48,
+     1.15
+    ]
+   },
+   "fx": [
+    {
+     "t": "glow",
+     "x": 0.38,
+     "y": 0.57,
+     "r": 0.1,
+     "at": 0.3
+    },
+    {
+     "t": "label",
+     "x": 0.36,
+     "y": 0.58,
+     "lx": 0.3,
+     "ly": 0.46,
+     "text": {
+      "es": "MUESTRA",
+      "en": "SAMPLE"
+     },
+     "at": 0.5
+    },
+    {
+     "t": "label",
+     "x": 0.68,
+     "y": 0.42,
+     "lx": 0.72,
+     "ly": 0.29,
+     "text": {
+      "es": "CARRETES",
+      "en": "SPOOLS"
+     },
+     "at": 2.8,
+     "col": "#9fd3ff"
+    }
+   ],
+   "screen": [
+    {
+     "t": "chip",
+     "text": {
+      "es": "3 · CONTROL",
+      "en": "3 · QUALITY CHECK"
+     },
+     "at": 0.3
+    }
+   ],
+   "es": {
+    "audio": "audio/ES_09.mp3",
+    "caption": "Funden *muestras* para pesar cuánto flux lleva, y lo enrollan en *carretes*."
+   },
+   "en": {
+    "audio": "audio/EN_09.mp3",
+    "caption": "They melt *samples* to weigh how much flux is inside, then wind it onto *spools*."
+   }
+  },
+  {
+   "img": "08.png",
+   "cam": {
+    "from": [
+     0.5,
+     0.62,
+     1.1
+    ],
+    "to": [
+     0.45,
+     0.6,
+     1.35
+    ]
+   },
+   "fx": [
+    {
+     "t": "ring",
+     "x": 0.385,
+     "y": 0.585,
+     "r": 0.05,
+     "at": 0.6
+    },
+    {
+     "t": "label",
+     "x": 0.72,
+     "y": 0.66,
+     "lx": 0.72,
+     "ly": 0.82,
+     "text": {
+      "es": "SIN FLUX",
+      "en": "NO FLUX"
+     },
+     "at": 1.4,
+     "col": "#ff6b5a"
+    },
+    {
+     "t": "xmark",
+     "x": 0.47,
+     "y": 0.52,
+     "at": 4.0
+    }
+   ],
+   "es": {
+    "audio": "audio/ES_10.mp3",
+    "caption": "Si queda una *burbuja*, sale un tramo *sin flux*, y el estaño vuelve a hacer *bolita*. Desenrolla un par de metros y sigue."
+   },
+   "en": {
+    "audio": "audio/EN_10.mp3",
+    "caption": "If a *bubble* gets in, you get a stretch with *no flux*, and the solder *beads up* again. Unroll a few yards and keep going."
+   }
+  },
+  {
+   "img": "09.png",
+   "cam": {
+    "from": [
+     0.5,
+     0.64,
+     1.3
+    ],
+    "to": [
+     0.5,
+     0.6,
+     1.0
+    ]
+   },
+   "fx": [
+    {
+     "t": "glow",
+     "x": 0.5,
+     "y": 0.66,
+     "r": 0.42,
+     "a": 0.3,
+     "col": [
+      255,
+      170,
+      60
+     ],
+     "at": 0.3
+    }
+   ],
+   "es": {
+    "audio": "audio/ES_11.mp3",
+    "caption": "Así que, si tu estaño falla de repente, a veces no eres tú… *es el núcleo*."
+   },
+   "en": {
+    "audio": "audio/EN_11.mp3",
+    "caption": "So if your solder suddenly acts up, sometimes it's not you… *it's the core*."
+   }
+  }
+ ],
+ "outro": {
+  "es": [
+   "¿TE SIRVIÓ?",
+   "Síguenos para más trucos de taller"
+  ],
+  "en": [
+   "WAS THIS HELPFUL?",
+   "Follow for more bench tips"
+  ]
+ }
+}

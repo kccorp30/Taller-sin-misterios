@@ -33,5 +33,11 @@ Requisitos: `pip install playwright && playwright install chromium`, ffmpeg.
 ## Voces (ElevenLabs)
 
 - Español: Gustavo, `7VFd9FBQdbWuk8tIOYz4`
-- Inglés: Ryan — Conversational Educator, `k4y7oH3fGzflgF9qzAPE`
+- Inglés: Hani Pro, `KhXm3t0AcUyHJfQaP72B` (si un voice_id no resuelve, llama primero a creative_list_voices)
 - Modelo `eleven_v4`, una toma por frase (`generations_count: 1`). Archivos: `audio/ES_01.mp3` … `audio/EN_12.mp3`.
+
+## Estilo con imágenes (desde EP02)
+
+- Alejo genera las imágenes con los prompts que le damos (estilo realista suave, banco de madera sobre tapete azul con cuadrícula, 9:16, sin texto, espacio libre arriba).
+- `episodes/<EP>/img/*.png` + `episodes/<EP>/photo.json` (cámara, efectos y subtítulos por escena; `*palabra*` sale en ámbar).
+- Render: `python3 scripts/render_photo.py E02 es` y `... en`. Motor: `template/photo.html` (`shared.js` + `photo_core.js`).
