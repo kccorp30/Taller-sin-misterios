@@ -32,8 +32,8 @@ Requisitos: `pip install playwright && playwright install chromium`, ffmpeg.
 
 ## Voces (ElevenLabs)
 
-- Español: Gustavo, `7VFd9FBQdbWuk8tIOYz4`
-- Inglés: Hani Pro, `KhXm3t0AcUyHJfQaP72B` (si un voice_id no resuelve, llama primero a creative_list_voices)
+- Español: Francisco - Friendly, Clean, Natural, `EK54is7sa3aPFLD9BwCC` (elegida por Alejo, EP01)
+- Inglés: Brian - Deep, Resonant and Comforting, `Gubgw9l4dtIoQA9YZHgx` (elegida por Alejo, EP01) (si un voice_id no resuelve, llama primero a creative_list_voices)
 - Modelo `eleven_v4`, una toma por frase (`generations_count: 1`). Archivos: `audio/ES_01.mp3` … `audio/EN_12.mp3`.
 
 ## Estilo con imágenes (desde EP02)
