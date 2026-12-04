@@ -41,3 +41,9 @@ Requisitos: `pip install playwright && playwright install chromium`, ffmpeg.
 - Alejo genera las imágenes con los prompts que le damos (estilo realista suave, banco de madera sobre tapete azul con cuadrícula, 9:16, sin texto, espacio libre arriba).
 - `episodes/<EP>/img/*.png` + `episodes/<EP>/photo.json` (cámara, efectos y subtítulos por escena; `*palabra*` sale en ámbar).
 - Render: `python3 scripts/render_photo.py E02 es` y `... en`. Motor: `template/photo.html` (`shared.js` + `photo_core.js`).
+
+## Mezcla desde el EP04: 6 imágenes + escenas de código
+
+- Alejo genera **6 imágenes** por video (01.png … 06.png). Úsalas en las escenas que más se benefician de algo real: gancho, el problema visible, el paso clave de la solución, el resultado.
+- Las demás escenas son **100 % código** sobre el plano técnico, al estilo del EP01: en `photo.json` van **sin `img`** y con `"code": "<nombre>"`. La función se escribe en `template/code_scenes.js` como `CODE.nombre = (t, d, sc) => {...}` (pantalla 1080×1920; deja libre y < 520 para subtítulos). Hay utilidades (`bpText`, `bpLine`, `recess`, `checkFx`) y un ejemplo: `CODE.phillipsVsPozi`. También puedes copiar primitivas de `template/anim.html` (cautín, PCB, pines, soldadura, humo, etiquetas).
+- Cualquier campo de la escena con forma `{"es": …, "en": …}` se traduce solo; en las escenas de código, `fx` usa coordenadas 0–1 de la pantalla.

@@ -17,6 +17,8 @@ t = 0.0; scenes = []; parts = []; imgs = {}
 for sc in spec["scenes"]:
     L = sc[lang]; a = os.path.join(epdir, L["audio"]); sp = dur(a); d = sp + PAD + sc.get("hold", 0)
     s = dict(sc); s.pop("es", None); s.pop("en", None); s.update(s=t, e=t + d, caption=L["caption"], speech=sp)
+    for k, v in list(s.items()):   # cualquier campo {es,en} de la escena (p. ej. textos de escenas de código)
+        if isinstance(v, dict) and set(v) == {"es", "en"}: s[k] = v[lang]
     for f in s.get("fx", []) + s.get("screen", []):   # textos por idioma
         for k in ("text", "label", "value", "note"):
             if isinstance(f.get(k), dict): f[k] = f[k][lang]
@@ -24,7 +26,7 @@ for sc in spec["scenes"]:
             for k in ("label", "value"):
                 if isinstance(r.get(k), dict): r[k] = r[k][lang]
     scenes.append(s); parts.append((a, d)); t += d
-    imgs[sc["img"]] = b64(os.path.join(epdir, "img", sc["img"]), "image/png")
+    if sc.get("img"): imgs[sc["img"]] = b64(os.path.join(epdir, "img", sc["img"]), "image/png")
 cfg = dict(brand=BRAND[lang][0], brand2=BRAND[lang][1], outro=spec["outro"][lang], scenes=scenes, dur=t + OUTRO)
 with sync_playwright() as p:
     b = p.chromium.launch(args=["--disable-gpu"]); pg = b.new_page(viewport={"width":1080,"height":1920})
