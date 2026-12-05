@@ -1,0 +1,114 @@
+{
+ "scenes": [
+  {
+   "code": "spectrum",
+   "vis": {
+    "es": "LUZ VISIBLE",
+    "en": "VISIBLE LIGHT"
+   },
+   "ir": {
+    "es": "INFRARROJO",
+    "en": "INFRARED"
+   },
+   "fx": [],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_03.mp3",
+    "caption": "El control habla con *luz infrarroja*: justo después del *rojo*, y el ojo *no la ve*."
+   },
+   "en": {
+    "audio": "audio/EN_03.mp3",
+    "caption": "Remotes talk with *infrared light*: just past *red*, where eyes *can't see*."
+   }
+  },
+  {
+   "code": "irCode",
+   "label": {
+    "es": "POWER = 1011 0010 …",
+    "en": "POWER = 1011 0010 …"
+   },
+   "fx": [],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_04.mp3",
+    "caption": "Cada botón manda su propio *código de parpadeos*."
+   },
+   "en": {
+    "audio": "audio/EN_04.mp3",
+    "caption": "Every button sends its own *code of flashes*."
+   }
+  },
+  {
+   "code": "sensor",
+   "eye": {
+    "es": "TU OJO",
+    "en": "YOUR EYE"
+   },
+   "nothing": {
+    "es": "nada",
+    "en": "nothing"
+   },
+   "cam": {
+    "es": "LA CÁMARA",
+    "en": "THE CAMERA"
+   },
+   "flash": {
+    "es": "¡destello!",
+    "en": "flash!"
+   },
+   "fx": [],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_06.mp3",
+    "caption": "El *sensor* de la cámara sí capta esa luz, y la muestra como un *destello*."
+   },
+   "en": {
+    "audio": "audio/EN_06.mp3",
+    "caption": "The camera *sensor* picks up that light, and shows it as a *flash*."
+   }
+  },
+  {
+   "code": "decision",
+   "t": {
+    "es": {
+     "q": "¿SE VE EL DESTELLO?",
+     "yes": "SÍ",
+     "no": "NO",
+     "ok1": "Control OK",
+     "ok2": "revisa el TV",
+     "bat1": "Cambia",
+     "bat2": "las pilas"
+    },
+    "en": {
+     "q": "DO YOU SEE A FLASH?",
+     "yes": "YES",
+     "no": "NO",
+     "ok1": "Remote OK",
+     "ok2": "check the TV",
+     "bat1": "Swap",
+     "bat2": "the batteries"
+    }
+   },
+   "fx": [],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_08.mp3",
+    "caption": "Si parpadea, el control está *bien*: revisa el TV. Si no, *cambia las pilas*."
+   },
+   "en": {
+    "audio": "audio/EN_08.mp3",
+    "caption": "If it flashes, the remote is *fine*: check the TV. If not, *swap the batteries*."
+   }
+  }
+ ],
+ "outro": {
+  "es": [
+   "¿TE SIRVIÓ?",
+   "Síguenos para más trucos de taller"
+  ],
+  "en": [
+   "WAS THIS HELPFUL?",
+   "Follow for more bench tips"
+  ]
+ }
+}

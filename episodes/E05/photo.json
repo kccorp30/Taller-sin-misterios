@@ -1,103 +1,115 @@
 {
  "scenes": [
   {
-   "code": "spectrum",
-   "vis": {
-    "es": "LUZ VISIBLE",
-    "en": "VISIBLE LIGHT"
+   "code": "dropTest",
+   "newL": {
+    "es": "NUEVA",
+    "en": "NEW"
    },
-   "ir": {
-    "es": "INFRARROJO",
-    "en": "INFRARED"
+   "usedL": {
+    "es": "USADA",
+    "en": "USED"
+   },
+   "thud": {
+    "es": "¡toc!",
+    "en": "thud!"
+   },
+   "boing": {
+    "es": "¡boing!",
+    "en": "boing!"
    },
    "fx": [],
    "screen": [],
    "es": {
     "audio": "audio/ES_03.mp3",
-    "caption": "El control habla con *luz infrarroja*: justo después del *rojo*, y el ojo *no la ve*."
+    "caption": "Si cae *seca*, está nueva. Si *rebota*… ya la usaron."
    },
    "en": {
     "audio": "audio/EN_03.mp3",
-    "caption": "Remotes talk with *infrared light*: just past *red*, where eyes *can't see*."
+    "caption": "If it lands with a *thud*, it's new. If it *bounces*… it's been used."
    }
   },
   {
-   "code": "irCode",
-   "label": {
-    "es": "POWER = 1011 0010 …",
-    "en": "POWER = 1011 0010 …"
+   "code": "zincCut",
+   "zinc": {
+    "es": "ZINC",
+    "en": "ZINC"
+   },
+   "brass": {
+    "es": "LATÓN",
+    "en": "BRASS"
+   },
+   "oxide": {
+    "es": "ÓXIDO DE ZINC",
+    "en": "ZINC OXIDE"
+   },
+   "bounce": {
+    "es": "REBOTE",
+    "en": "BOUNCE"
    },
    "fx": [],
    "screen": [],
    "es": {
     "audio": "audio/ES_04.mp3",
-    "caption": "Cada botón manda su propio *código de parpadeos*."
+    "caption": "Por dentro hay *zinc*. Al gastarse se vuelve *óxido de zinc*, y la pila *rebota más*."
    },
    "en": {
     "audio": "audio/EN_04.mp3",
-    "caption": "Every button sends its own *code of flashes*."
+    "caption": "Inside there's *zinc*. As it drains it turns into *zinc oxide*, and it gets *bouncier*."
    }
   },
   {
-   "code": "sensor",
-   "eye": {
-    "es": "TU OJO",
-    "en": "YOUR EYE"
+   "code": "bounceCurve",
+   "y": {
+    "es": "REBOTE",
+    "en": "BOUNCE"
    },
-   "nothing": {
-    "es": "nada",
-    "en": "nothing"
+   "x": {
+    "es": "CARGA",
+    "en": "CHARGE"
    },
-   "cam": {
-    "es": "LA CÁMARA",
-    "en": "THE CAMERA"
+   "still": {
+    "es": "aún tiene carga",
+    "en": "still has charge"
    },
-   "flash": {
-    "es": "¡destello!",
-    "en": "flash!"
+   "same": {
+    "es": "rebota igual",
+    "en": "bounces the same"
    },
    "fx": [],
    "screen": [],
    "es": {
     "audio": "audio/ES_06.mp3",
-    "caption": "El *sensor* de la cámara sí capta esa luz, y la muestra como un *destello*."
+    "caption": "Pero *ojo*: el rebote sube rápido… y luego *se estanca*."
    },
    "en": {
     "audio": "audio/EN_06.mp3",
-    "caption": "The camera *sensor* picks up that light, and shows it as a *flash*."
+    "caption": "But here's the *catch*: the bounce rises fast… then *levels off*."
    }
   },
   {
-   "code": "decision",
-   "t": {
-    "es": {
-     "q": "¿SE VE EL DESTELLO?",
-     "yes": "SÍ",
-     "no": "NO",
-     "ok1": "Control OK",
-     "ok2": "revisa el TV",
-     "bat1": "Cambia",
-     "bat2": "las pilas"
-    },
-    "en": {
-     "q": "DO YOU SEE A FLASH?",
-     "yes": "YES",
-     "no": "NO",
-     "ok1": "Remote OK",
-     "ok2": "check the TV",
-     "bat1": "Swap",
-     "bat2": "the batteries"
-    }
+   "code": "voltmeter",
+   "dec": {
+    "es": ",",
+    "en": "."
+   },
+   "fresh": {
+    "es": "NUEVA",
+    "en": "FRESH"
+   },
+   "weak": {
+    "es": "GASTADA",
+    "en": "WEAK"
    },
    "fx": [],
    "screen": [],
    "es": {
-    "audio": "audio/ES_08.mp3",
-    "caption": "Si parpadea, el control está *bien*: revisa el TV. Si no, *cambia las pilas*."
+    "audio": "audio/ES_09.mp3",
+    "caption": "Una nueva marca cerca de *1,5 voltios*. Si marca mucho menos, ya está *débil*."
    },
    "en": {
-    "audio": "audio/EN_08.mp3",
-    "caption": "If it flashes, the remote is *fine*: check the TV. If not, *swap the batteries*."
+    "audio": "audio/EN_09.mp3",
+    "caption": "A fresh one reads about *1.5 volts*. Much lower, and it's getting *weak*."
    }
   }
  ],

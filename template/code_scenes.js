@@ -248,3 +248,103 @@ CODE.decision = (t, d, sc) => {
     for (let i = 0; i < 2; i++) { const bx = 745 + i * 70, by = 1050; roundRect(bx, by, 50, 150, 10); ctx.fillStyle = i ? '#3c3c3c' : '#F5B342'; ctx.fill(); ctx.fillStyle = '#ddd'; ctx.fillRect(bx + 15, by - 10, 20, 10); }
     ctx.restore(); bpText(T.bat1 || 'Cambia', 810, 1250, 36, '#ff8a7a', 'center', a2); bpText(T.bat2 || 'las pilas', 810, 1295, 32, '#cfe6ff', 'center', a2); }
 };
+
+// ===================== EP05 · la pila que rebota =====================
+function aaBattery(x, y, s = 1, rot = 0, a = 1) { // pila AA de pie, centro (x,y), alto 300*s
+  ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s);
+  const g = ctx.createLinearGradient(-45, 0, 45, 0); g.addColorStop(0, '#1b1b1b'); g.addColorStop(.45, '#4a4a4a'); g.addColorStop(1, '#141414');
+  roundRect(-45, -150, 90, 300, 12); ctx.fillStyle = g; ctx.fill();
+  const g2 = ctx.createLinearGradient(-45, 0, 45, 0); g2.addColorStop(0, '#9a6a12'); g2.addColorStop(.45, '#F5B342'); g2.addColorStop(1, '#8a5a08');
+  ctx.fillStyle = g2; ctx.fillRect(-45, -150, 90, 95);
+  ctx.fillStyle = '#c9ced4'; roundRect(-16, -166, 32, 18, 5); ctx.fill(); roundRect(-40, 146, 80, 8, 3); ctx.fill();
+  ctx.fillStyle = '#1b1b1b'; ctx.font = '700 34px Inter, Arial'; ctx.textAlign = 'center'; ctx.fillText('+', 0, -92);
+  ctx.restore();
+}
+function floorLine(y) { ctx.save(); ctx.strokeStyle = 'rgba(160,215,255,.6)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(120, y); ctx.lineTo(960, y); ctx.stroke();
+  for (let x = 140; x < 960; x += 40) { ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 20, y + 22); ctx.stroke(); } ctx.restore(); }
+
+// 1) Dos pilas caen: la nueva cae seca, la usada rebota
+CODE.dropTest = (t, d, sc) => {
+  const fy = 1350, top = 760, T0 = .4, tf = .45; // tiempo de caída
+  floorLine(fy);
+  const fall = k => lerp(top, fy - 150, k * k);
+  // nueva (izquierda)
+  let k1 = clamp((t - T0) / tf); let y1 = fall(k1); aaBattery(330, y1, 1, 0);
+  // usada (derecha): rebotes que se amortiguan
+  const t2 = t - T0; let y2 = fall(clamp(t2 / tf)), rot = 0;
+  if (t2 > tf) { const tb = t2 - tf; const bounces = [[.42, 150], [.26, 55], [.14, 15]]; let acc = 0, h = 0;
+    for (const [dur, H] of bounces) { if (tb < acc + dur) { const u = (tb - acc) / dur; h = 4 * H * u * (1 - u); rot = Math.sin(u * Math.PI) * .12 * (H / 150); break; } acc += dur; }
+    y2 = fy - 150 - h; }
+  aaBattery(750, y2, 1, rot);
+  // impactos
+  if (k1 >= 1) { const a = clamp(1 - (t - T0 - tf) / .5); ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = '#cfe6ff'; ctx.lineWidth = 4; for (let i = -1; i <= 1; i += 2) { ctx.beginPath(); ctx.moveTo(330 + i * 60, fy - 10); ctx.lineTo(330 + i * 110, fy - 40); ctx.stroke(); } ctx.restore(); }
+  const ka = clamp((t - T0 - tf - .5) / .4);
+  bpText(sc.newL || 'NUEVA', 330, fy + 90, 50, '#5be37a', 'center', ka); bpText(sc.usedL || 'USADA', 750, fy + 90, 50, '#ff8a7a', 'center', ka);
+  bpText(sc.thud || '¡toc!', 330, fy + 150, 34, '#9fb6c9', 'center', ka); bpText(sc.boing || '¡boing!', 750, fy + 150, 34, '#9fb6c9', 'center', ka);
+};
+
+// 2) Corte de la pila: el anillo de zinc se vuelve óxido de fuera hacia dentro
+CODE.zincCut = (t, d, sc) => {
+  const cx = 540, cy = 1060, k = ease(clamp((t - .6) / (d * .7)));
+  // carcasa vista desde arriba (corte transversal)
+  ctx.save(); ctx.fillStyle = '#2b2f36'; ctx.beginPath(); ctx.arc(cx, cy, 330, 0, 7); ctx.fill(); ctx.strokeStyle = 'rgba(160,215,255,.9)'; ctx.lineWidth = 5; ctx.stroke();
+  // cátodo (MnO2) anillo externo + separador
+  ctx.fillStyle = '#3a3f47'; ctx.beginPath(); ctx.arc(cx, cy, 310, 0, 7); ctx.fill();
+  ctx.fillStyle = '#d9d2b8'; ctx.beginPath(); ctx.arc(cx, cy, 226, 0, 7); ctx.fill();
+  // ánodo: óxido de zinc (blanco) que avanza desde fuera; zinc (gris) adentro
+  const rOut = 218, rIn = 40, rOx = lerp(rOut, rIn, k);
+  ctx.fillStyle = '#f2f0e8'; ctx.beginPath(); ctx.arc(cx, cy, rOut, 0, 7); ctx.fill();
+  for (let i = 0; i < 70 && k > 0; i++) { const an = rnd(i) * 7, r = lerp(rOx, rOut, rnd(i + 5)); ctx.fillStyle = 'rgba(190,188,175,.8)'; ctx.beginPath(); ctx.arc(cx + Math.cos(an) * r, cy + Math.sin(an) * r, 3 + rnd(i + 2) * 4, 0, 7); ctx.fill(); }
+  ctx.fillStyle = '#6e7884'; ctx.beginPath(); ctx.arc(cx, cy, rOx, 0, 7); ctx.fill();
+  // núcleo de latón
+  const gb = ctx.createRadialGradient(cx - 10, cy - 10, 4, cx, cy, 40); gb.addColorStop(0, '#ffe08a'); gb.addColorStop(1, '#b8860b'); ctx.fillStyle = gb; ctx.beginPath(); ctx.arc(cx, cy, 38, 0, 7); ctx.fill(); ctx.restore();
+  // etiquetas
+  const la = clamp((t - .2) / .4);
+  bpText(sc.zinc || 'ZINC', cx, cy - 80, 40, '#ffffff', 'center', la * clamp((1 - k) * 2));
+  bpText(sc.brass || 'LATÓN', cx, cy + 90, 30, '#ffe08a', 'center', la);
+  bpText(sc.oxide || 'ÓXIDO DE ZINC', cx, cy - 400, 46, '#f2f0e8', 'center', clamp(k * 3));
+  // barra de "rebote"
+  const bw = 600 * k; roundRect(240, 1500, 600, 40, 20); ctx.fillStyle = 'rgba(160,215,255,.15)'; ctx.fill();
+  if (bw > 10) { roundRect(240, 1500, bw, 40, 20); ctx.fillStyle = '#F5B342'; ctx.fill(); }
+  bpText(sc.bounce || 'REBOTE', 540, 1470, 34, '#F5B342', 'center', la);
+};
+
+// 3) Gráfica: el rebote sube rápido y luego se estanca
+CODE.bounceCurve = (t, d, sc) => {
+  const x0 = 170, x1 = 930, y0 = 1400, y1 = 780, k = ease(clamp((t - .3) / (d * .6)));
+  ctx.save(); ctx.strokeStyle = 'rgba(160,215,255,.8)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(x0, y1 - 40); ctx.lineTo(x0, y0); ctx.lineTo(x1 + 30, y0); ctx.stroke(); ctx.restore();
+  bpText(sc.y || 'REBOTE', x0, y1 - 80, 34, '#cfe6ff', 'left');
+  bpText(sc.x || 'CARGA', (x0 + x1) / 2, y0 + 60, 32, '#cfe6ff', 'center');
+  bpText(sc.full || '100 %', x0, y0 + 60, 28, '#9fb6c9', 'center'); bpText(sc.empty || '0 %', x1, y0 + 60, 28, '#9fb6c9', 'center');
+  const f = u => 1 - Math.exp(-u * 6); // sube rápido y se aplana
+  const pts = []; for (let i = 0; i <= 60; i++) { const u = i / 60; pts.push([lerp(x0, x1, u), lerp(y0, y1, f(u))]); }
+  bpLine(pts, '#F5B342', 10, k);
+  // zona plana: "ya rebota igual… pero todavía tiene carga"
+  const a = clamp((t - d * .6) / .4);
+  if (a > 0) { ctx.save(); ctx.globalAlpha = a * .25; ctx.fillStyle = '#5be37a'; ctx.fillRect(lerp(x0, x1, .45), y1 - 20, lerp(x0, x1, .75) - lerp(x0, x1, .45), y0 - y1 + 20); ctx.restore();
+    bpText(sc.still || 'aún tiene carga', lerp(x0, x1, .6), y1 + 120, 36, '#5be37a', 'center', a);
+    bpText(sc.same || 'rebota igual', lerp(x0, x1, .6), y1 + 170, 32, '#cfe6ff', 'center', a); }
+};
+
+// 4) Voltímetro de aguja: nueva ≈ 1,5 V vs. gastada
+CODE.voltmeter = (t, d, sc) => {
+  const cx = 540, cy = 1180, R = 330, vmax = 2;
+  ctx.save(); ctx.strokeStyle = 'rgba(160,215,255,.9)'; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(cx, cy, R, Math.PI, 0); ctx.stroke();
+  // zonas de color
+  const arc = (v0, v1, col) => { ctx.strokeStyle = col; ctx.lineWidth = 28; ctx.beginPath(); ctx.arc(cx, cy, R - 40, Math.PI + v0 / vmax * Math.PI, Math.PI + v1 / vmax * Math.PI); ctx.stroke(); };
+  arc(0, 1.1, 'rgba(255,106,90,.8)'); arc(1.1, 1.35, 'rgba(245,179,66,.8)'); arc(1.35, 1.7, 'rgba(91,227,122,.85)');
+  for (let v = 0; v <= vmax + 1e-6; v += .25) { const an = Math.PI + v / vmax * Math.PI, big = Math.abs(v * 2 - Math.round(v * 2)) < .01;
+    ctx.strokeStyle = '#cfe6ff'; ctx.lineWidth = big ? 5 : 3; ctx.beginPath(); ctx.moveTo(cx + Math.cos(an) * (R - 70), cy + Math.sin(an) * (R - 70)); ctx.lineTo(cx + Math.cos(an) * (R - (big ? 110 : 90)), cy + Math.sin(an) * (R - (big ? 110 : 90))); ctx.stroke();
+    if (big) bpText(v.toFixed(1).replace('.', sc.dec || ','), cx + Math.cos(an) * (R - 150), cy + Math.sin(an) * (R - 150), 30, '#cfe6ff'); }
+  ctx.restore();
+  // la aguja: primero pila nueva (1,55 V), luego gastada (~1,0 V)
+  const phase2 = t > d * .55; const target = phase2 ? 1.0 : 1.55;
+  const k = phase2 ? ease(clamp((t - d * .55) / .6)) : ease(clamp(t / .8));
+  const v = phase2 ? lerp(1.55, target, k) : lerp(0, target, k) + Math.sin(t * 20) * .01 * (1 - k);
+  const an = Math.PI + v / vmax * Math.PI;
+  ctx.save(); ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 8; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(an) * (R - 60), cy + Math.sin(an) * (R - 60)); ctx.stroke();
+  ctx.fillStyle = '#F5B342'; ctx.beginPath(); ctx.arc(cx, cy, 22, 0, 7); ctx.fill(); ctx.restore();
+  bpText(v.toFixed(2).replace('.', sc.dec || ',') + ' V', cx, cy + 110, 80, phase2 ? '#ff8a7a' : '#5be37a');
+  bpText(phase2 ? (sc.weak || 'GASTADA') : (sc.fresh || 'NUEVA'), cx, cy + 200, 46, phase2 ? '#ff8a7a' : '#5be37a');
+  aaBattery(cx, cy + 420, .7, Math.PI / 2, 1);
+};
