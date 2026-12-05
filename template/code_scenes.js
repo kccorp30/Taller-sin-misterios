@@ -161,3 +161,90 @@ CODE.riceDinner = (t, d, sc) => {
   const k2 = clamp((t - .8) / .4); if (k2 > 0) { ctx.save(); ctx.translate(cx, 1500); ctx.scale(eBack(k2), eBack(k2)); roundRect(-260, -55, 520, 110, 55); ctx.fillStyle = '#F5B342'; ctx.fill(); ctx.restore();
     bpText(sc.chip || 'PARA LA CENA', cx, 1500, 50, '#1a1206'); }
 };
+
+// ===================== EP05 · control remoto e infrarrojo =====================
+function remoteShape(x, y, s = 1, rot = 0, led = 0) { // control visto de frente, LED arriba
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s);
+  roundRect(-60, -200, 120, 400, 50); ctx.fillStyle = '#23272e'; ctx.fill(); ctx.strokeStyle = 'rgba(160,215,255,.8)'; ctx.lineWidth = 4; ctx.stroke();
+  ctx.fillStyle = '#c0392b'; ctx.beginPath(); ctx.arc(0, -130, 18, 0, 7); ctx.fill();
+  for (let r = 0; r < 4; r++) for (let c = -1; c <= 1; c++) { ctx.fillStyle = '#4a5260'; ctx.beginPath(); ctx.arc(c * 32, -60 + r * 45, 11, 0, 7); ctx.fill(); }
+  ctx.fillStyle = '#111'; roundRect(-22, -206, 44, 16, 8); ctx.fill();
+  if (led > 0) glow(0, -200, 90 * led, [200, 120, 255], .9 * led);
+  ctx.restore();
+}
+function eyeIcon(x, y, a = 1) { ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.strokeStyle = '#cfe6ff'; ctx.lineWidth = 6;
+  ctx.beginPath(); ctx.moveTo(-60, 0); ctx.quadraticCurveTo(0, -50, 60, 0); ctx.quadraticCurveTo(0, 50, -60, 0); ctx.stroke(); ctx.fillStyle = '#cfe6ff'; ctx.beginPath(); ctx.arc(0, 0, 18, 0, 7); ctx.fill(); ctx.restore(); }
+function camIcon(x, y, a = 1) { ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.fillStyle = '#cfe6ff'; roundRect(-60, -38, 120, 80, 14); ctx.fill(); ctx.fillRect(-25, -52, 50, 16);
+  ctx.fillStyle = '#10202e'; ctx.beginPath(); ctx.arc(0, 2, 26, 0, 7); ctx.fill(); ctx.fillStyle = '#cfe6ff'; ctx.beginPath(); ctx.arc(0, 2, 12, 0, 7); ctx.fill(); ctx.restore(); }
+
+// 1) Espectro: visible 400–700 nm y, justo después del rojo, el infrarrojo del control (~940 nm)
+CODE.spectrum = (t, d, sc) => {
+  const x0 = 110, x1 = 970, y = 930, h = 110, k = ease(clamp(t / .9));
+  const xv = lerp(x0, x1, .62); // fin del visible
+  const g = ctx.createLinearGradient(x0, 0, xv, 0);
+  ['#7b2ff7', '#2f5bff', '#22c4ff', '#2fe07a', '#f5e63b', '#ff9a2f', '#ff2f2f'].forEach((c, i, a) => g.addColorStop(i / (a.length - 1), c));
+  ctx.save(); ctx.beginPath(); ctx.rect(x0, y - h / 2, (x1 - x0) * k, h); ctx.clip();
+  roundRect(x0, y - h / 2, xv - x0, h, 10); ctx.fillStyle = g; ctx.fill();
+  const g2 = ctx.createLinearGradient(xv, 0, x1, 0); g2.addColorStop(0, 'rgba(120,20,20,.9)'); g2.addColorStop(1, 'rgba(40,10,20,.6)');
+  roundRect(xv, y - h / 2, x1 - xv, h, 10); ctx.fillStyle = g2; ctx.fill();
+  ctx.setLineDash([12, 10]); ctx.strokeStyle = 'rgba(255,140,140,.8)'; ctx.lineWidth = 3; roundRect(xv, y - h / 2, x1 - xv, h, 10); ctx.stroke(); ctx.restore();
+  bpText('400 nm', x0, y + 100, 30, '#9fb6c9', 'left', k); bpText('700 nm', xv, y + 100, 30, '#9fb6c9', 'center', k); bpText('~940 nm', lerp(xv, x1, .62), y + 100, 30, '#ff9a9a', 'center', k);
+  bpText(sc.vis || 'LUZ VISIBLE', (x0 + xv) / 2, y - 110, 40, '#cfe6ff', 'center', k);
+  // ojo: ve solo lo visible
+  const a2 = clamp((t - d * .35) / .4); eyeIcon(330, 1230, a2); bpLine([[330, 1180], [330, y + 60]], 'rgba(160,215,255,.7)', 4, a2);
+  // IR: el control, con destello invisible para el ojo
+  const a3 = clamp((t - d * .55) / .4); const ir = lerp(xv, x1, .62);
+  if (a3 > 0) { bpText(sc.ir || 'INFRARROJO', ir, y - 110, 40, '#ff8a8a', 'center', a3); glow(ir, y, 120, [255, 90, 90], .5 * a3 * (0.7 + .3 * Math.sin(t * 10)));
+    eyeIcon(ir, 1230, a3); xStamp(ir + 60, 1190, .9, clamp((t - d * .7) / .3)); }
+};
+
+// 2) Cada botón = un código de parpadeos que viaja al televisor
+CODE.irCode = (t, d, sc) => {
+  const bits = sc.bits || [1, 0, 1, 1, 0, 0, 1, 0, 1, 1, 1, 0, 1, 0, 0, 1];
+  remoteShape(220, 1180, 1, -Math.PI / 2 * .0, 0);
+  // televisor
+  ctx.save(); roundRect(640, 760, 330, 230, 16); ctx.fillStyle = '#1a2129'; ctx.fill(); ctx.strokeStyle = 'rgba(160,215,255,.8)'; ctx.lineWidth = 4; ctx.stroke();
+  ctx.fillRect(790, 990, 30, 50); ctx.fillRect(740, 1040, 130, 10); ctx.restore();
+  ctx.fillStyle = '#c0392b'; ctx.beginPath(); ctx.arc(655, 975, 9, 0, 7); ctx.fill(); // receptor
+  // tren de pulsos que viaja del LED del control (220,980) al receptor del TV (940,975)
+  const xa = 250, xb = 640, yl = 975, w = 26, off = (t * 300) % (w * bits.length);
+  ctx.save(); ctx.beginPath(); ctx.rect(xa, yl - 60, xb - xa, 120); ctx.clip();
+  for (let r = -1; r < Math.ceil((xb - xa) / (w * bits.length)) + 1; r++) bits.forEach((b, i) => { const x = xa + off + (r * bits.length + i) * w;
+    if (b) { ctx.fillStyle = '#c58bff'; ctx.fillRect(x, yl - 28, w * .7, 40); glow(x + w * .35, yl - 8, 30, [200, 120, 255], .3); } else { ctx.fillStyle = 'rgba(160,215,255,.35)'; ctx.fillRect(x, yl + 8, w * .7, 4); } });
+  ctx.restore();
+  // LED del control parpadea siguiendo el código
+  const on = bits[Math.floor(t * 8) % bits.length]; ctx.save(); ctx.translate(220, 1180); if (on) glow(0, -200, 70, [200, 120, 255], .9); ctx.restore();
+  bpText(sc.label || 'POWER = 1011 0010 …', 540, 1460, 40, '#c58bff');
+  const tvOn = clamp((t - d * .7) / .3); if (tvOn > 0) { ctx.save(); ctx.globalAlpha = tvOn; const g = ctx.createLinearGradient(650, 770, 960, 980); g.addColorStop(0, '#2f5bff'); g.addColorStop(1, '#2fe07a'); ctx.fillStyle = g; roundRect(652, 772, 306, 206, 10); ctx.fill(); ctx.restore(); }
+};
+
+// 3) Ojo vs. sensor: el ojo no ve nada, la cámara ve el destello
+CODE.sensor = (t, d, sc) => {
+  const blink = (Math.floor(t * 6) % 3) !== 2 ? 1 : 0;
+  // izquierda: ojo
+  remoteShape(270, 1150, .8, 0, 0); eyeIcon(270, 760, 1); bpText(sc.eye || 'TU OJO', 270, 1440, 44, '#cfe6ff');
+  bpText(sc.nothing || 'nada', 270, 1500, 34, '#9fb6c9');
+  // derecha: pantalla de cámara
+  const a = clamp((t - .5) / .4);
+  ctx.save(); ctx.globalAlpha = a; phoneShape(810, 1080, 260, 470, 1, '#0b0f14'); ctx.restore();
+  if (a > 0) { ctx.save(); ctx.globalAlpha = a; ctx.beginPath(); roundRect(690, 855, 240, 450, 26); ctx.clip(); remoteShape(810, 1150, .62, 0, blink); ctx.restore();
+    camIcon(810, 760, a); bpText(sc.cam || 'LA CÁMARA', 810, 1440, 44, '#F5B342', 'center', a); bpText(sc.flash || '¡destello!', 810, 1500, 34, '#c58bff', 'center', a); }
+  bpLine([[540, 700], [540, 1520]], 'rgba(160,215,255,.4)', 3, clamp(t / .6));
+};
+
+// 4) Diagrama de decisión
+CODE.decision = (t, d, sc) => {
+  const T = sc.t || {};
+  const a0 = clamp(t / .4), a1 = clamp((t - d * .2) / .4), a2 = clamp((t - d * .55) / .4);
+  ctx.save(); ctx.globalAlpha = a0; roundRect(290, 680, 500, 130, 24); ctx.fillStyle = 'rgba(160,215,255,.12)'; ctx.fill(); ctx.strokeStyle = '#cfe6ff'; ctx.lineWidth = 4; ctx.stroke(); ctx.restore();
+  bpText(T.q || '¿SE VE EL DESTELLO?', 540, 745, 44, '#ffffff', 'center', a0);
+  bpLine([[440, 810], [270, 990]], '#5be37a', 6, a1); bpLine([[640, 810], [810, 990]], '#ff6a5a', 6, a2);
+  bpText(T.yes || 'SÍ', 330, 880, 40, '#5be37a', 'center', a1); bpText(T.no || 'NO', 750, 880, 40, '#ff6a5a', 'center', a2);
+  if (a1 > 0) { ctx.save(); ctx.globalAlpha = a1; roundRect(90, 1000, 360, 330, 24); ctx.fillStyle = 'rgba(91,227,122,.12)'; ctx.fill(); ctx.strokeStyle = '#5be37a'; ctx.lineWidth = 4; ctx.stroke(); ctx.restore();
+    remoteShape(170, 1180, .45, 0, (Math.floor(t * 6) % 2) * a1); checkFx(170, 1060, a1);
+    bpText(T.ok1 || 'Control OK', 330, 1110, 36, '#5be37a', 'center', a1); bpText(T.ok2 || 'revisa el TV', 330, 1170, 32, '#cfe6ff', 'center', a1); }
+  if (a2 > 0) { ctx.save(); ctx.globalAlpha = a2; roundRect(630, 1000, 360, 330, 24); ctx.fillStyle = 'rgba(255,106,90,.12)'; ctx.fill(); ctx.strokeStyle = '#ff6a5a'; ctx.lineWidth = 4; ctx.stroke();
+    // pilas
+    for (let i = 0; i < 2; i++) { const bx = 745 + i * 70, by = 1050; roundRect(bx, by, 50, 150, 10); ctx.fillStyle = i ? '#3c3c3c' : '#F5B342'; ctx.fill(); ctx.fillStyle = '#ddd'; ctx.fillRect(bx + 15, by - 10, 20, 10); }
+    ctx.restore(); bpText(T.bat1 || 'Cambia', 810, 1250, 36, '#ff8a7a', 'center', a2); bpText(T.bat2 || 'las pilas', 810, 1295, 32, '#cfe6ff', 'center', a2); }
+};

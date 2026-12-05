@@ -26,7 +26,12 @@ for sc in spec["scenes"]:
             for k in ("label", "value"):
                 if isinstance(r.get(k), dict): r[k] = r[k][lang]
     scenes.append(s); parts.append((a, d)); t += d
-    if sc.get("img"): imgs[sc["img"]] = b64(os.path.join(epdir, "img", sc["img"]), "image/png")
+    if sc.get("clip"):   # clip de video (p. ej. Kling): se pasan sus fotogramas JPG
+        import glob as _g
+        fr = sorted(_g.glob(os.path.join(epdir, "clip", sc["clip"], "*.jpg")))
+        s["frames"] = [f"{sc['clip']}/{os.path.basename(f)}" for f in fr]; s["img"] = s["frames"][0]
+        for f, n in zip(fr, s["frames"]): imgs[n] = b64(f, "image/jpeg")
+    elif sc.get("img"): imgs[sc["img"]] = b64(os.path.join(epdir, "img", sc["img"]), "image/png")
 cfg = dict(brand=BRAND[lang][0], brand2=BRAND[lang][1], outro=spec["outro"][lang], scenes=scenes, dur=t + OUTRO)
 with sync_playwright() as p:
     b = p.chromium.launch(args=["--disable-gpu"]); pg = b.new_page(viewport={"width":1080,"height":1920})

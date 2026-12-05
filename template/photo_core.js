@@ -22,10 +22,11 @@ function withCam(img, cam, fn) {
   fn(img.width, img.height, s0); ctx.restore();
 }
 function drawScene(i, lt, alpha, shake) {
-  const sc = CFG.scenes[i], img = IMGS[sc.img], d = sc.e - sc.s, p = clamp(lt / d);
+  const sc = CFG.scenes[i], d = sc.e - sc.s, p = clamp(lt / d);
+  const img = sc.frames ? IMGS[sc.frames[Math.min(sc.frames.length - 1, Math.floor(lt * (sc.fps || 24)))]] : IMGS[sc.img];
   ctx.save(); ctx.globalAlpha = alpha;
   if (shake) ctx.translate((rnd(Math.floor(lt * 60)) - .5) * shake, (rnd(Math.floor(lt * 60) + 7) - .5) * shake);
-  if (!sc.img) { // escena 100 % código sobre plano técnico (estilo EP01)
+  if (!sc.img && !sc.frames) { // escena 100 % código sobre plano técnico (estilo EP01)
     bgPlano(lt);
     if (sc.code && window.CODE && CODE[sc.code]) { ctx.save(); CODE[sc.code](lt, d, sc); ctx.restore(); }
     (sc.fx || []).forEach(f => FX[f.t] && FX[f.t](f, lt, d, W, H, 1));
