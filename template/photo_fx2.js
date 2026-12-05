@@ -43,7 +43,7 @@ Object.assign(FX, {
     for (let i = 0; i < 4; i++) {
       const k = ((t * 1.1 + i / 4) % 1), x = lerp(f.x0, f.x1, k) * iw, y = f.y * ih, h = 34 / s;
       ctx.strokeStyle = `rgba(245,179,66,${Math.sin(Math.PI * k)})`;
-      ctx.beginPath(); ctx.moveTo(x - h * .6, y - h); ctx.lineTo(x + h * .3, y); ctx.lineTo(x - h * .6, y + h); ctx.stroke();
+      const dr = f.x1 < f.x0 ? -1 : 1; if (f.col) ctx.strokeStyle = f.col.replace('A', Math.sin(Math.PI * k).toFixed(2)); ctx.beginPath(); ctx.moveTo(x - dr * h * .6, y - h); ctx.lineTo(x + dr * h * .3, y); ctx.lineTo(x - dr * h * .6, y + h); ctx.stroke();
     }
     ctx.restore();
   },
@@ -52,7 +52,7 @@ Object.assign(FX, {
     for (let i = 0; i < 18; i++) {
       const per = 1.2 + rnd(i) * 1.3, k = ((t + rnd(i + 9) * per) % per) / per;
       const x = (f.x + (rnd(i + 2) - .5) * f.w) * iw, y = f.y * ih - k * (f.h || .05) * ih, r = (3 + rnd(i + 4) * 6) / s * (1 - k * .4);
-      ctx.globalAlpha = Math.sin(Math.PI * k) * .9; ctx.fillStyle = 'rgba(255,190,80,.9)'; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+      ctx.globalAlpha = Math.sin(Math.PI * k) * .9; ctx.fillStyle = f.col || 'rgba(255,190,80,.9)'; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
       ctx.fillStyle = 'rgba(255,255,255,.8)'; ctx.beginPath(); ctx.arc(x - r * .3, y - r * .3, r * .3, 0, 7); ctx.fill();
     }
     ctx.restore();
