@@ -348,3 +348,83 @@ CODE.voltmeter = (t, d, sc) => {
   bpText(phase2 ? (sc.weak || 'GASTADA') : (sc.fresh || 'NUEVA'), cx, cy + 200, 46, phase2 ? '#ff8a7a' : '#5be37a');
   aaBattery(cx, cy + 420, .7, Math.PI / 2, 1);
 };
+
+// ===================== EP06 · el enchufe polarizado =====================
+function plugFace(x, y, s = 1, rot = 0, ground = false, a = 1) { // enchufe visto desde las patas
+  ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s);
+  roundRect(-130, -150, 260, 300, 40); ctx.fillStyle = '#1f2329'; ctx.fill(); ctx.strokeStyle = 'rgba(160,215,255,.8)'; ctx.lineWidth = 4; ctx.stroke();
+  const blade = (bx, w, col) => { const g = ctx.createLinearGradient(bx - w / 2, 0, bx + w / 2, 0); g.addColorStop(0, '#9aa3ad'); g.addColorStop(.5, '#eef2f5'); g.addColorStop(1, '#8a939d'); ctx.fillStyle = g; roundRect(bx - w / 2, -70, w, 110, 6); ctx.fill(); if (col) { ctx.strokeStyle = col; ctx.lineWidth = 5; ctx.stroke(); } };
+  blade(-55, 30, null); blade(55, 46, null);
+  if (ground) { ctx.fillStyle = '#c9ced4'; ctx.beginPath(); ctx.arc(0, 95, 22, 0, 7); ctx.fill(); }
+  ctx.restore();
+}
+function outletFace(x, y, s = 1, a = 1) {
+  ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.scale(s, s);
+  roundRect(-150, -190, 300, 380, 30); ctx.fillStyle = '#e9e6dd'; ctx.fill(); ctx.strokeStyle = 'rgba(160,215,255,.8)'; ctx.lineWidth = 4; ctx.stroke();
+  ctx.fillStyle = '#2a2a2a'; roundRect(-70, -70, 26, 90, 5); ctx.fill(); roundRect(36, -70, 40, 90, 5); ctx.fill();
+  ctx.beginPath(); ctx.arc(0, 90, 24, Math.PI, 0); ctx.lineTo(24, 110); ctx.lineTo(-24, 110); ctx.fill();
+  ctx.restore();
+}
+
+// 1) Vivo y neutro: la corriente entra por la pata angosta y vuelve por la ancha
+CODE.hotNeutral = (t, d, sc) => {
+  plugFace(540, 1060, 1.5, 0, false);
+  const a = clamp((t - .4) / .4);
+  bpText(sc.hot || 'VIVO', 300, 760, 54, '#ff6a5a', 'center', a); bpText(sc.neu || 'NEUTRO', 790, 760, 54, '#9fd3ff', 'center', a);
+  bpText(sc.hot2 || 'angosta · trae la corriente', 300, 820, 30, '#cfe6ff', 'center', a); bpText(sc.neu2 || 'ancha · la regresa', 790, 820, 30, '#cfe6ff', 'center', a);
+  bpLine([[300, 850], [458, 980]], '#ff6a5a', 4, a); bpLine([[790, 850], [622, 980]], '#9fd3ff', 4, a);
+  // corriente: entra por la izquierda (vivo), sale por la derecha (neutro)
+  if (t > 1) { ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    for (let j = 0; j < 10; j++) { const k = ((t - 1) * .7 + j / 10) % 1;
+      const p = k < .45 ? [458, lerp(1500, 1000, k / .45)] : k < .55 ? [lerp(458, 622, (k - .45) / .1), 990] : [622, lerp(1000, 1500, (k - .55) / .45)];
+      glow(p[0], p[1], 30, k < .5 ? [255, 120, 90] : [140, 200, 255], .8); }
+    ctx.restore(); }
+  ctx.strokeStyle = 'rgba(255,106,90,.6)'; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(458, 1500); ctx.lineTo(458, 1220); ctx.stroke();
+  ctx.strokeStyle = 'rgba(160,215,255,.6)'; ctx.beginPath(); ctx.moveTo(622, 1220); ctx.lineTo(622, 1500); ctx.stroke();
+};
+
+// 2) Solo entra de una forma: al revés choca (X), al derecho entra (check)
+CODE.plugFit = (t, d, sc) => {
+  outletFace(540, 1150, 1.3);
+  const p1 = clamp(t / (d * .45)), p2 = clamp((t - d * .5) / (d * .4));
+  if (t < d * .5) { // al revés: la pata ancha a la izquierda, no entra
+    const y = lerp(700, 1000, ease(Math.min(p1 * 1.3, 1))) + (p1 > .78 ? Math.sin(t * 40) * 6 : 0);
+    ctx.save(); ctx.translate(540, y); ctx.scale(-1, 1); plugFace(0, 0, 1.3 * .82, 0, false, .95); ctx.restore();
+    if (p1 > .78) xStamp(800, 900, 1.2, clamp((p1 - .78) / .15));
+  } else { const y = lerp(700, 1090, ease(p2)); plugFace(540, y, 1.3 * .82, 0, false, .95); if (p2 > .95) { checkFx(800, 900, clamp((p2 - .95) / .05 + (t - d * .9) * 3)); } }
+  bpText(sc.lab || 'SOLO ENTRA DE UNA FORMA', 540, 1500, 40, '#F5B342');
+};
+
+// 3) Corte del socket de la lámpara: vivo al botón del fondo, neutro a la rosca
+CODE.lampSocket = (t, d, sc) => {
+  const cx = 540, top = 700, k = clamp((t - .3) / .6);
+  // bombillo
+  ctx.save(); ctx.globalAlpha = .9; const gb = ctx.createRadialGradient(cx, top + 120, 20, cx, top + 120, 200); gb.addColorStop(0, '#fff6d8'); gb.addColorStop(1, 'rgba(255,230,160,.15)');
+  ctx.fillStyle = gb; ctx.beginPath(); ctx.ellipse(cx, top + 140, 170, 190, 0, 0, 7); ctx.fill(); ctx.restore();
+  // rosca (shell) en corte
+  for (let i = 0; i < 6; i++) { const y = top + 330 + i * 34; ctx.fillStyle = i % 2 ? '#b9c0c8' : '#e4e8ec'; roundRect(cx - 120, y, 240, 30, 10); ctx.fill(); }
+  // botón central del fondo
+  ctx.fillStyle = '#F5B342'; ctx.beginPath(); ctx.arc(cx, top + 560, 26, 0, 7); ctx.fill();
+  // cables
+  bpLine([[cx, top + 586], [cx, 1500]], '#ff6a5a', 10, k);
+  bpLine([[cx + 120, top + 420], [cx + 260, top + 420], [cx + 260, 1500]], '#9fd3ff', 10, k);
+  const a = clamp((t - 1) / .4);
+  bpText(sc.btn || 'BOTÓN = VIVO', cx - 40, top + 640, 38, '#ff8a7a', 'right', a);
+  bpText(sc.shell || 'ROSCA = NEUTRO', cx + 230, top + 300, 38, '#9fd3ff', 'center', a);
+  // dedo cerca de la rosca: seguro (verde)
+  const a2 = clamp((t - d * .55) / .4);
+  if (a2 > 0) { ctx.save(); ctx.globalAlpha = a2; ctx.fillStyle = '#e0a985'; roundRect(cx - 330, top + 380, 170, 60, 30); ctx.fill(); ctx.restore(); checkFx(cx - 250, top + 320, a2); }
+};
+
+// 4) Lo que nunca hay que hacer: limar la pata ancha / quitar la tercera
+CODE.nevers = (t, d, sc) => {
+  const a1 = clamp(t / .4), a2 = clamp((t - d * .45) / .4);
+  // 1: lima sobre la pata ancha
+  ctx.save(); ctx.globalAlpha = a1; plugFace(330, 900, .9, 0, false);
+  const fx = 330 + 50 + Math.sin(t * 14) * 30; ctx.translate(fx, 870); ctx.rotate(-.5); ctx.fillStyle = '#7d858f'; ctx.fillRect(-10, -150, 20, 200); ctx.fillStyle = '#5a3d22'; ctx.fillRect(-14, 50, 28, 90); ctx.restore();
+  xStamp(560, 780, 1.4, clamp((t - .6) / .3)); bpText(sc.n1 || 'NO LIMES LA ANCHA', 330, 1140, 36, '#ff8a7a', 'center', a1);
+  // 2: tercera pata cortada
+  if (a2 > 0) { ctx.save(); ctx.globalAlpha = a2; plugFace(750, 1300, .9, 0, false); ctx.fillStyle = '#c9ced4'; ctx.fillRect(732, 1360, 36, 14); ctx.restore();
+    ctx.save(); ctx.globalAlpha = a2; ctx.strokeStyle = '#ff6a5a'; ctx.setLineDash([10, 8]); ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(750, 1385, 24, 0, 7); ctx.stroke(); ctx.restore();
+    xStamp(960, 1180, 1.4, clamp((t - d * .45 - .3) / .3)); bpText(sc.n2 || 'NO QUITES LA TIERRA', 750, 1540, 36, '#ff8a7a', 'center', a2); }
+};

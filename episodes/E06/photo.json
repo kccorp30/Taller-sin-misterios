@@ -1,0 +1,102 @@
+{
+ "scenes": [
+  {
+   "code": "hotNeutral",
+   "hot": {
+    "es": "VIVO",
+    "en": "HOT"
+   },
+   "neu": {
+    "es": "NEUTRO",
+    "en": "NEUTRAL"
+   },
+   "hot2": {
+    "es": "angosta · trae la corriente",
+    "en": "narrow · brings power in"
+   },
+   "neu2": {
+    "es": "ancha · la regresa",
+    "en": "wide · carries it back"
+   },
+   "fx": [],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_03.mp3",
+    "caption": "La angosta va al *vivo*, que trae la corriente. La ancha al *neutro*, que la regresa."
+   },
+   "en": {
+    "audio": "audio/EN_03.mp3",
+    "caption": "The narrow prong goes to *hot*, bringing power in. The wide one to *neutral*, carrying it back."
+   }
+  },
+  {
+   "code": "plugFit",
+   "lab": {
+    "es": "SOLO ENTRA DE UNA FORMA",
+    "en": "ONLY FITS ONE WAY"
+   },
+   "fx": [],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_04.mp3",
+    "caption": "Así el enchufe solo entra de *una forma*, y la corriente llega por el *lado correcto*."
+   },
+   "en": {
+    "audio": "audio/EN_04.mp3",
+    "caption": "So the plug only fits *one way*, and power arrives on the *right side*."
+   }
+  },
+  {
+   "code": "lampSocket",
+   "btn": {
+    "es": "BOTÓN = VIVO",
+    "en": "BUTTON = HOT"
+   },
+   "shell": {
+    "es": "ROSCA = NEUTRO",
+    "en": "THREADS = NEUTRAL"
+   },
+   "fx": [],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_05.mp3",
+    "caption": "En una lámpara, el *vivo* llega al *botón del fondo*, y el *neutro* a la *rosca*."
+   },
+   "en": {
+    "audio": "audio/EN_05.mp3",
+    "caption": "In a lamp, *hot* goes to the *button at the bottom*, and *neutral* to the *threads*."
+   }
+  },
+  {
+   "code": "nevers",
+   "n1": {
+    "es": "NO LIMES LA ANCHA",
+    "en": "DON'T FILE THE WIDE ONE"
+   },
+   "n2": {
+    "es": "NO QUITES LA TIERRA",
+    "en": "DON'T REMOVE GROUND"
+   },
+   "fx": [],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_09.mp3",
+    "caption": "Así que *nunca limes* la pata ancha, ni le *quites la tercera*."
+   },
+   "en": {
+    "audio": "audio/EN_09.mp3",
+    "caption": "So *never file down* the wide prong, and *never cut off* the third one."
+   }
+  }
+ ],
+ "outro": {
+  "es": [
+   "¿TE SIRVIÓ?",
+   "Síguenos para más trucos de taller"
+  ],
+  "en": [
+   "WAS THIS HELPFUL?",
+   "Follow for more bench tips"
+  ]
+ }
+}
