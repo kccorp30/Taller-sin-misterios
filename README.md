@@ -47,3 +47,9 @@ Requisitos: `pip install playwright && playwright install chromium`, ffmpeg.
 - Alejo genera **6 imágenes** por video (01.png … 06.png). Úsalas en las escenas que más se benefician de algo real: gancho, el problema visible, el paso clave de la solución, el resultado.
 - Las demás escenas son **100 % código** sobre el plano técnico, al estilo del EP01: en `photo.json` van **sin `img`** y con `"code": "<nombre>"`. La función se escribe en `template/code_scenes.js` como `CODE.nombre = (t, d, sc) => {...}` (pantalla 1080×1920; deja libre y < 520 para subtítulos). Hay utilidades (`bpText`, `bpLine`, `recess`, `checkFx`) y un ejemplo: `CODE.phillipsVsPozi`. También puedes copiar primitivas de `template/anim.html` (cautín, PCB, pines, soldadura, humo, etiquetas).
 - Cualquier campo de la escena con forma `{"es": …, "en": …}` se traduce solo; en las escenas de código, `fx` usa coordenadas 0–1 de la pantalla.
+
+## Clips animados con IA (desde el EP05)
+
+- Alejo aprobó animar con IA las imágenes **estratégicas** (gancho, momento wow a mitad, cierre), unas 3 por video: Kling 2.5 Turbo en ElevenLabs, ~2.100 créditos por clip de 5 s. Revisa créditos con account_get_usage antes.
+- Flujo: sube la imagen al repo (enlace raw) → creative_attach_reference_file (flow del episodio) → creative_generate_video model kling-2.5-turbo, connect_from = ese nodo, prompt corto: escena, una acción con final ("then settles"), cámara fija con push-in suave, "no morphing".
+- Descarga el MP4, extrae fotogramas: `ffmpeg -i NN.mp4 -vf fps=24 -q:v 3 episodes/<EP>/clip/NN/f%03d.jpg`, y en fx_img.json pon `"clip":"NN","fps":24` y una cámara casi quieta (`from [.5,.55,1] → to [.5,.56,1.05]`).
