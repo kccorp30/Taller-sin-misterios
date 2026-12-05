@@ -1,0 +1,135 @@
+{
+ "scenes": [
+  {
+   "code": "dryTest",
+   "labels": {
+    "es": [
+     "AL AIRE LIBRE",
+     "GEL DE SÍLICE",
+     "ARROZ CRUDO"
+    ],
+    "en": [
+     "OPEN AIR",
+     "SILICA GEL",
+     "UNCOOKED RICE"
+    ]
+   },
+   "worst": {
+    "es": "EL PEOR",
+    "en": "THE WORST"
+   },
+   "src": {
+    "es": "Prueba de Gazelle, 2014 · agua retirada en 24 h",
+    "en": "Gazelle test, 2014 · water removed in 24 h"
+   },
+   "fx": [],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_03.mp3",
+    "caption": "En una prueba de *24 horas*, el arroz crudo sacó *menos agua* que dejarlo al *aire libre*."
+   },
+   "en": {
+    "audio": "audio/EN_03.mp3",
+    "caption": "In a *24-hour* test, uncooked rice pulled out *less water* than just leaving it in *open air*."
+   }
+  },
+  {
+   "code": "corrosion",
+   "current": {
+    "es": "CORRIENTE",
+    "en": "CURRENT"
+   },
+   "corr": {
+    "es": "CORROSIÓN",
+    "en": "CORROSION"
+   },
+   "fx": [],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_05.mp3",
+    "caption": "El verdadero peligro es la *corriente*: con agua adentro, los contactos se *corroen*."
+   },
+   "en": {
+    "audio": "audio/EN_05.mp3",
+    "caption": "The real danger is *current*: with water inside, the contacts *corrode*."
+   }
+  },
+  {
+   "code": "donts",
+   "labels": {
+    "es": [
+     "SECADOR",
+     "AIRE COMPRIMIDO",
+     "HISOPOS"
+    ],
+    "en": [
+     "HAIR DRYER",
+     "COMPRESSED AIR",
+     "COTTON SWABS"
+    ]
+   },
+   "fx": [],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_08.mp3",
+    "caption": "Nada de *secador*, ni *aire comprimido*, ni *hisopos* en el puerto."
+   },
+   "en": {
+    "audio": "audio/EN_08.mp3",
+    "caption": "No *hair dryer*, no *compressed air*, no *cotton swabs* in the port."
+   }
+  },
+  {
+   "code": "waitTimer",
+   "short": {
+    "es": "30 MIN",
+    "en": "30 MIN"
+   },
+   "long": {
+    "es": "HASTA 24 H",
+    "en": "UP TO 24 H"
+   },
+   "note": {
+    "es": "si sigue el aviso de líquido",
+    "en": "if the liquid warning stays"
+   },
+   "fx": [],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_10.mp3",
+    "caption": "Espera al menos *30 minutos* antes de cargarlo. Si sigue el aviso, *hasta un día*."
+   },
+   "en": {
+    "audio": "audio/EN_10.mp3",
+    "caption": "Wait at least *30 minutes* before charging. If the warning stays, *up to a day*."
+   }
+  },
+  {
+   "code": "riceDinner",
+   "chip": {
+    "es": "PARA LA CENA",
+    "en": "FOR DINNER"
+   },
+   "fx": [],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_11.mp3",
+    "caption": "¿Y el arroz? Mejor *para la cena*."
+   },
+   "en": {
+    "audio": "audio/EN_11.mp3",
+    "caption": "And the rice? Save it *for dinner*."
+   }
+  }
+ ],
+ "outro": {
+  "es": [
+   "¿TE SIRVIÓ?",
+   "Síguenos para más trucos de taller"
+  ],
+  "en": [
+   "WAS THIS HELPFUL?",
+   "Follow for more bench tips"
+  ]
+ }
+}
