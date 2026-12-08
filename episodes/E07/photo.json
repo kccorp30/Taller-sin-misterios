@@ -1,6 +1,91 @@
 {
  "scenes": [
   {
+   "img": "01.png",
+   "clip": "01",
+   "fps": 24,
+   "cam": {
+    "from": [
+     0.5,
+     0.55,
+     1.0
+    ],
+    "to": [
+     0.5,
+     0.56,
+     1.05
+    ]
+   },
+   "screen": [
+    {
+     "t": "flash",
+     "at": 0.0
+    }
+   ],
+   "fx": [
+    {
+     "t": "xmark",
+     "x": 0.36,
+     "y": 0.52,
+     "at": 2.4
+    }
+   ],
+   "es": {
+    "audio": "audio/ES_01.mp3",
+    "caption": "¿Tu celular *ya no carga*… o solo carga si *mueves el cable*?"
+   },
+   "en": {
+    "audio": "audio/EN_01.mp3",
+    "caption": "Phone *won't charge*… or only charges if you *wiggle the cable*?"
+   }
+  },
+  {
+   "img": "02.png",
+   "cam": {
+    "from": [
+     0.5,
+     0.6,
+     1.0
+    ],
+    "to": [
+     0.55,
+     0.62,
+     1.25
+    ]
+   },
+   "fx": [
+    {
+     "t": "ring",
+     "x": 0.56,
+     "y": 0.62,
+     "r": 0.13,
+     "at": 0.5,
+     "col": "#F5B342"
+    },
+    {
+     "t": "label",
+     "x": 0.66,
+     "y": 0.61,
+     "lx": 0.3,
+     "ly": 0.44,
+     "text": {
+      "es": "¡PELUSA!",
+      "en": "LINT!"
+     },
+     "at": 1.0
+    }
+   ],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_02.mp3",
+    "caption": "Antes de comprar otro cargador, *alumbra* adentro del *puerto*."
+   },
+   "en": {
+    "audio": "audio/EN_02.mp3",
+    "caption": "Before you buy a new charger, *shine a light* into the *port*."
+   }
+  },
+  {
    "code": "lintCompress",
    "count": {
     "es": "conexión #",
@@ -72,6 +157,89 @@
    }
   },
   {
+   "img": "03.png",
+   "cam": {
+    "from": [
+     0.5,
+     0.6,
+     1.0
+    ],
+    "to": [
+     0.45,
+     0.66,
+     1.25
+    ]
+   },
+   "fx": [
+    {
+     "t": "ring",
+     "x": 0.37,
+     "y": 0.685,
+     "r": 0.07,
+     "at": 0.4,
+     "col": "#F5B342"
+    },
+    {
+     "t": "label",
+     "x": 0.62,
+     "y": 0.71,
+     "lx": 0.32,
+     "ly": 0.5,
+     "text": {
+      "es": "PALILLO DE MADERA",
+      "en": "WOODEN TOOTHPICK"
+     },
+     "at": 0.8,
+     "col": "#5be37a"
+    }
+   ],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_06.mp3",
+    "caption": "Raspa *suave* desde el fondo, y saca la pelusa *hacia afuera*."
+   },
+   "en": {
+    "audio": "audio/EN_06.mp3",
+    "caption": "Scrape *gently* from the bottom, and pull the lint *out*."
+   }
+  },
+  {
+   "img": "04.png",
+   "clip": "04",
+   "fps": 24,
+   "cam": {
+    "from": [
+     0.5,
+     0.55,
+     1.0
+    ],
+    "to": [
+     0.5,
+     0.56,
+     1.05
+    ]
+   },
+   "screen": [
+    {
+     "t": "chip",
+     "text": {
+      "es": "¡TODO ESTO ESTABA ADENTRO!",
+      "en": "ALL THIS WAS IN THERE!"
+     },
+     "at": 0.8
+    }
+   ],
+   "fx": [],
+   "es": {
+    "audio": "audio/ES_07.mp3",
+    "caption": "Mira *todo* lo que había *adentro*."
+   },
+   "en": {
+    "audio": "audio/EN_07.mp3",
+    "caption": "Look at *everything* that was *in there*."
+   }
+  },
+  {
    "code": "plugSeated",
    "full": {
     "es": "HASTA EL FONDO",
@@ -86,6 +254,99 @@
    "en": {
     "audio": "audio/EN_08.mp3",
     "caption": "Now the plug goes *all the way in*… and it *charges again*."
+   }
+  },
+  {
+   "img": "05.png",
+   "cam": {
+    "from": [
+     0.5,
+     0.58,
+     1.0
+    ],
+    "to": [
+     0.6,
+     0.56,
+     1.2
+    ]
+   },
+   "fx": [
+    {
+     "t": "ring",
+     "x": 0.48,
+     "y": 0.575,
+     "r": 0.06,
+     "at": 0.5,
+     "col": "#F5B342"
+    },
+    {
+     "t": "label",
+     "x": 0.45,
+     "y": 0.56,
+     "lx": 0.24,
+     "ly": 0.42,
+     "text": {
+      "es": "CABLE",
+      "en": "CABLE"
+     },
+     "at": 0.8
+    },
+    {
+     "t": "ring",
+     "x": 0.81,
+     "y": 0.52,
+     "r": 0.07,
+     "at": 1.6,
+     "col": "#F5B342"
+    },
+    {
+     "t": "label",
+     "x": 0.82,
+     "y": 0.47,
+     "lx": 0.66,
+     "ly": 0.36,
+     "text": {
+      "es": "CARGADOR",
+      "en": "CHARGER"
+     },
+     "at": 1.9
+    }
+   ],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_09.mp3",
+    "caption": "Si aun así no carga, ahí sí revisa el *cable* o el *cargador*."
+   },
+   "en": {
+    "audio": "audio/EN_09.mp3",
+    "caption": "Still not charging? Then check the *cable* or the *charger*."
+   }
+  },
+  {
+   "img": "06.png",
+   "clip": "06",
+   "fps": 24,
+   "cam": {
+    "from": [
+     0.5,
+     0.55,
+     1.0
+    ],
+    "to": [
+     0.5,
+     0.56,
+     1.05
+    ]
+   },
+   "fx": [],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_10.mp3",
+    "caption": "Tu bolsillo es una *fábrica de pelusa*: revisa el puerto *de vez en cuando*."
+   },
+   "en": {
+    "audio": "audio/EN_10.mp3",
+    "caption": "Your pocket is a *lint factory*: check that port *once in a while*."
    }
   }
  ],
