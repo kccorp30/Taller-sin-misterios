@@ -428,3 +428,91 @@ CODE.nevers = (t, d, sc) => {
     ctx.save(); ctx.globalAlpha = a2; ctx.strokeStyle = '#ff6a5a'; ctx.setLineDash([10, 8]); ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(750, 1385, 24, 0, 7); ctx.stroke(); ctx.restore();
     xStamp(960, 1180, 1.4, clamp((t - d * .45 - .3) / .3)); bpText(sc.n2 || 'NO QUITES LA TIERRA', 750, 1540, 36, '#ff8a7a', 'center', a2); }
 };
+
+// ===================== EP07 · pelusa en el puerto USB-C =====================
+// Corte lateral del puerto: boca a la izquierda (x0), fondo a la derecha (x1)
+function portCut(x0, x1, y, h) {
+  ctx.save(); ctx.fillStyle = '#2b3038'; roundRect(x0 - 40, y - h / 2 - 40, x1 - x0 + 80, h + 80, 18); ctx.fill();
+  ctx.fillStyle = '#0d1116'; ctx.fillRect(x0 - 40, y - h / 2, x1 - x0 + 40, h);
+  ctx.fillStyle = '#c9a24a'; ctx.fillRect(x0 + 20, y - 12, x1 - x0 - 30, 24); // lengüeta con contactos
+  for (let i = 0; i < 8; i++) { ctx.fillStyle = '#F5B342'; ctx.fillRect(x0 + 40 + i * (x1 - x0 - 70) / 8, y - 16, 14, 32); }
+  ctx.strokeStyle = 'rgba(160,215,255,.7)'; ctx.lineWidth = 4; roundRect(x0 - 40, y - h / 2 - 40, x1 - x0 + 80, h + 80, 18); ctx.stroke(); ctx.restore();
+}
+function lintBlob(x1, y, h, w, a = 1) { // pelusa compacta pegada al fondo, ancho w hacia la boca
+  if (w <= 2) return; ctx.save(); ctx.globalAlpha *= a;
+  for (let i = 0; i < 160; i++) { const px = x1 - rnd(i) * w, py = y + (rnd(i + 3) - .5) * h * .95, r = 4 + rnd(i + 7) * 9;
+    ctx.fillStyle = i % 3 ? 'rgba(170,170,175,.9)' : 'rgba(120,120,130,.9)'; ctx.beginPath(); ctx.arc(px, py, r, 0, 7); ctx.fill(); }
+  ctx.strokeStyle = 'rgba(200,200,205,.6)'; ctx.lineWidth = 2;
+  for (let i = 0; i < 25; i++) { const px = x1 - rnd(i + 40) * w, py = y + (rnd(i + 50) - .5) * h; ctx.beginPath(); ctx.moveTo(px, py); ctx.quadraticCurveTo(px + 20, py - 15, px + 40 * rnd(i + 60), py + 10); ctx.stroke(); }
+  ctx.restore();
+}
+function usbPlug(xTip, y, h, col = '#c9ced4') { // conector entrando desde la izquierda; xTip = punta
+  ctx.save(); ctx.globalAlpha *= .92; ctx.fillStyle = '#23272e'; roundRect(xTip - 520, y - h / 2 - 25, 330, h + 50, 16); ctx.fill();
+  ctx.fillStyle = col; roundRect(xTip - 200, y - h / 2 + 8, 200, h - 16, 10); ctx.fill();
+  ctx.fillStyle = '#1a1d22'; ctx.fillRect(xTip - 190, y - 10, 180, 20); ctx.restore();
+}
+
+// 1) Cada conexión aplasta la pelusa más al fondo
+CODE.lintCompress = (t, d, sc) => {
+  const x0 = 200, x1 = 960, y = 1050, h = 210;
+  portCut(x0, x1, y, h);
+  const cyc = 1.2, n = Math.floor(t / cyc), u = (t % cyc) / cyc;
+  const w = Math.min(70 + n * 45, 260); // la capa crece con cada conexión
+  // pelusa nueva entrando por la boca
+  const inK = ease(clamp(u / .4));
+  if (u < .5) lintBlob(lerp(x0 - 60, x1 - w, inK), y, h * .7, 50, 1 - u);
+  lintBlob(x1, y, h * .9, w);
+  // el conector empuja
+  const push = u < .5 ? 0 : Math.sin((u - .5) / .5 * Math.PI);
+  usbPlug(lerp(x0 - 120, x1 - w - 10, push), y, h * .9);
+  bpText((sc.count || 'conexión #') + (n + 1), 580, 800, 44, '#F5B342');
+  bpText(sc.lab || 'PELUSA APLASTADA', x1 - 120, 1250, 36, '#cfe6ff', 'center');
+};
+
+// 2) La capa dura impide que entre completo: contactos sin tocarse
+CODE.plugGap = (t, d, sc) => {
+  const x0 = 200, x1 = 960, y = 1050, h = 210, w = 280;
+  portCut(x0, x1, y, h); lintBlob(x1, y, h * .95, w);
+  const k = ease(clamp(t / 1.2)), tip = lerp(x0 - 120, x1 - w - 8, k) + (t > 1.2 ? Math.sin(t * 30) * 3 : 0);
+  usbPlug(tip, y, h * .9);
+  if (t > 1.3) { const gx0 = tip, gx1 = x1 - 10; ctx.save(); ctx.strokeStyle = '#ff6a5a'; ctx.lineWidth = 4; ctx.setLineDash([10, 8]);
+      ctx.beginPath(); ctx.moveTo(gx0, y + 120); ctx.lineTo(gx1, y + 120); ctx.stroke(); ctx.restore();
+    bpText(sc.gap || 'NO ENTRA COMPLETO', (gx0 + gx1) / 2, y + 170, 38, '#ff8a7a', 'center', clamp((t - 1.3) / .3));
+    xStamp(540, 780, 1.1, clamp((t - 1.6) / .3));
+    bpText(sc.bad || 'contactos sin tocarse', 540, 1380, 34, '#cfe6ff', 'center', clamp((t - 1.8) / .3)); }
+  // batería parpadeando
+  const on = Math.floor(t * 3) % 2; ctx.save(); ctx.globalAlpha = .5 + .5 * on; roundRect(470, 1460, 140, 60, 10); ctx.strokeStyle = '#ff6a5a'; ctx.lineWidth = 5; ctx.stroke();
+  ctx.fillStyle = '#ff6a5a'; ctx.fillRect(610, 1478, 10, 24); ctx.fillRect(480, 1470, 25, 40); ctx.restore();
+};
+
+// 3) Palillo de madera ✅ vs. alfiler de metal ❌ (y apagar primero)
+CODE.woodVsMetal = (t, d, sc) => {
+  const a0 = clamp(t / .4);
+  // power off
+  ctx.save(); ctx.globalAlpha = a0; ctx.strokeStyle = '#cfe6ff'; ctx.lineWidth = 10; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(540, 760, 60, -Math.PI / 2 + .6, Math.PI * 1.5 - .6); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(540, 680); ctx.lineTo(540, 760); ctx.stroke(); ctx.restore();
+  bpText(sc.off || 'APÁGALO', 540, 870, 40, '#cfe6ff', 'center', a0);
+  const a1 = clamp((t - d * .2) / .4), a2 = clamp((t - d * .45) / .4);
+  // palillo
+  if (a1 > 0) { ctx.save(); ctx.globalAlpha = a1; ctx.translate(300, 1180); ctx.rotate(-.9); const g = ctx.createLinearGradient(-200, 0, 200, 0); g.addColorStop(0, '#c89b5c'); g.addColorStop(1, '#e8c58a');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(-220, -9); ctx.lineTo(200, -6); ctx.lineTo(240, 0); ctx.lineTo(200, 6); ctx.lineTo(-220, 9); ctx.closePath(); ctx.fill(); ctx.restore();
+    checkFx(300, 950, a1); bpText(sc.wood || 'MADERA', 300, 1440, 44, '#5be37a', 'center', a1); }
+  // alfiler + chispa
+  if (a2 > 0) { ctx.save(); ctx.globalAlpha = a2; ctx.translate(780, 1180); ctx.rotate(-.9); ctx.fillStyle = '#d7dde3'; ctx.fillRect(-200, -4, 420, 8); ctx.fillStyle = '#ff6a5a'; ctx.beginPath(); ctx.arc(-210, 0, 22, 0, 7); ctx.fill(); ctx.restore();
+    if (Math.floor(t * 10) % 3 === 0) glow(930, 1000, 60, [255, 220, 120], .9 * a2);
+    xStamp(780, 950, 1, a2); bpText(sc.metal || 'METAL', 780, 1440, 44, '#ff8a7a', 'center', a2);
+    bpText(sc.why || 'raya · hace corto', 780, 1500, 32, '#cfe6ff', 'center', a2); }
+};
+
+// 4) Limpio: el conector entra hasta el fondo y la batería se llena
+CODE.plugSeated = (t, d, sc) => {
+  const x0 = 200, x1 = 960, y = 1000, h = 210;
+  portCut(x0, x1, y, h);
+  const k = ease(clamp(t / 1)), tip = lerp(x0 - 120, x1 - 12, k); usbPlug(tip, y, h * .9);
+  if (k >= 1) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; for (let j = 0; j < 8; j++) { const u = ((t - 1) * .8 + j / 8) % 1; glow(lerp(x1 - 180, x1 - 20, u), y, 28, [91, 227, 122], .7); } ctx.restore();
+    checkFx(800, 780, clamp((t - 1) / .3)); bpText(sc.full || 'HASTA EL FONDO', 540, 780, 40, '#5be37a', 'center', clamp((t - 1) / .3)); }
+  // batería que se llena
+  const fill = clamp((t - 1.1) / (d - 1.3)); ctx.save(); roundRect(400, 1350, 260, 110, 16); ctx.strokeStyle = '#5be37a'; ctx.lineWidth = 6; ctx.stroke(); ctx.fillStyle = '#5be37a'; ctx.fillRect(660, 1385, 16, 40);
+  if (fill > 0) { roundRect(412, 1362, 236 * fill, 86, 10); ctx.fill(); } ctx.restore();
+  bpText(Math.round(fill * 100) + ' %', 540, 1530, 46, '#5be37a');
+};

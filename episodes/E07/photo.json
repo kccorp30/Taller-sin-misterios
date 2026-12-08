@@ -1,0 +1,102 @@
+{
+ "scenes": [
+  {
+   "code": "lintCompress",
+   "count": {
+    "es": "conexión #",
+    "en": "plug-in #"
+   },
+   "lab": {
+    "es": "PELUSA APLASTADA",
+    "en": "PACKED LINT"
+   },
+   "fx": [],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_03.mp3",
+    "caption": "En el bolsillo entra *pelusa*, y cada vez que conectas, la *aplastas* más al fondo."
+   },
+   "en": {
+    "audio": "audio/EN_03.mp3",
+    "caption": "Pocket *lint* gets in, and every time you plug in, you *pack it* deeper."
+   }
+  },
+  {
+   "code": "plugGap",
+   "gap": {
+    "es": "NO ENTRA COMPLETO",
+    "en": "CAN'T GO ALL THE WAY"
+   },
+   "bad": {
+    "es": "contactos sin tocarse",
+    "en": "contacts not touching"
+   },
+   "fx": [],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_04.mp3",
+    "caption": "Con los meses se forma una *capa dura*, y el conector *ya no entra completo*."
+   },
+   "en": {
+    "audio": "audio/EN_04.mp3",
+    "caption": "Over the months it turns into a *hard layer*, and the plug *can't go all the way in*."
+   }
+  },
+  {
+   "code": "woodVsMetal",
+   "off": {
+    "es": "APÁGALO",
+    "en": "POWER OFF"
+   },
+   "wood": {
+    "es": "MADERA",
+    "en": "WOOD"
+   },
+   "metal": {
+    "es": "METAL",
+    "en": "METAL"
+   },
+   "why": {
+    "es": "raya · hace corto",
+    "en": "scratches · shorts"
+   },
+   "fx": [],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_05.mp3",
+    "caption": "*Apágalo* y usa un *palillo de madera*. Nunca *metal*: raya o hace *corto*."
+   },
+   "en": {
+    "audio": "audio/EN_05.mp3",
+    "caption": "*Power it off* and use a *wooden toothpick*. Never *metal*: it scratches or *shorts*."
+   }
+  },
+  {
+   "code": "plugSeated",
+   "full": {
+    "es": "HASTA EL FONDO",
+    "en": "ALL THE WAY IN"
+   },
+   "fx": [],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_08.mp3",
+    "caption": "Ahora el conector entra *hasta el fondo*… y *vuelve a cargar*."
+   },
+   "en": {
+    "audio": "audio/EN_08.mp3",
+    "caption": "Now the plug goes *all the way in*… and it *charges again*."
+   }
+  }
+ ],
+ "outro": {
+  "es": [
+   "¿TE SIRVIÓ?",
+   "Síguenos para más trucos de taller"
+  ],
+  "en": [
+   "WAS THIS HELPFUL?",
+   "Follow for more bench tips"
+  ]
+ }
+}
