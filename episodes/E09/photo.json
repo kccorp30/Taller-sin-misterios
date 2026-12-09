@@ -1,6 +1,84 @@
 {
  "scenes": [
   {
+   "img": "01.png",
+   "clip": "01",
+   "fps": 24,
+   "cam": {
+    "from": [
+     0.5,
+     0.55,
+     1.0
+    ],
+    "to": [
+     0.5,
+     0.56,
+     1.05
+    ]
+   },
+   "screen": [
+    {
+     "t": "flash",
+     "at": 0.0
+    }
+   ],
+   "fx": [],
+   "es": {
+    "audio": "audio/ES_01.mp3",
+    "caption": "¿Tu cremallera se *abre sola*… justo *detrás del cierre*?"
+   },
+   "en": {
+    "audio": "audio/EN_01.mp3",
+    "caption": "Does your zipper *split open*… right *behind the slider*?"
+   }
+  },
+  {
+   "img": "02.png",
+   "cam": {
+    "from": [
+     0.5,
+     0.5,
+     1.0
+    ],
+    "to": [
+     0.55,
+     0.45,
+     1.2
+    ]
+   },
+   "fx": [
+    {
+     "t": "ring",
+     "x": 0.55,
+     "y": 0.43,
+     "r": 0.13,
+     "at": 0.5,
+     "col": "#F5B342"
+    },
+    {
+     "t": "label",
+     "x": 0.42,
+     "y": 0.5,
+     "lx": 0.25,
+     "ly": 0.66,
+     "text": {
+      "es": "EL CURSOR",
+      "en": "THE SLIDER"
+     },
+     "at": 0.9
+    }
+   ],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_02.mp3",
+    "caption": "No la botes: casi nunca son los *dientes*, es el *cursor*."
+   },
+   "en": {
+    "audio": "audio/EN_02.mp3",
+    "caption": "Don't toss it: it's rarely the *teeth*, it's the *slider*."
+   }
+  },
+  {
    "code": "sliderWedge",
    "wedge": {
     "es": "CUÑA",
@@ -43,6 +121,42 @@
    }
   },
   {
+   "img": "03.png",
+   "clip": "03",
+   "fps": 24,
+   "cam": {
+    "from": [
+     0.5,
+     0.55,
+     1.0
+    ],
+    "to": [
+     0.5,
+     0.56,
+     1.05
+    ]
+   },
+   "screen": [
+    {
+     "t": "chip",
+     "text": {
+      "es": "APRETÓN SUAVE",
+      "en": "GENTLE SQUEEZE"
+     },
+     "at": 0.6
+    }
+   ],
+   "fx": [],
+   "es": {
+    "audio": "audio/ES_05.mp3",
+    "caption": "Baja el cursor hasta el *inicio* y apriétalo *suave* con un *alicate*."
+   },
+   "en": {
+    "audio": "audio/EN_05.mp3",
+    "caption": "Slide it all the way *down* and squeeze it *gently* with *pliers*."
+   }
+  },
+  {
    "code": "squeezeSides",
    "side1": {
     "es": "LADO 1",
@@ -68,6 +182,51 @@
    }
   },
   {
+   "img": "04.png",
+   "cam": {
+    "from": [
+     0.5,
+     0.6,
+     1.0
+    ],
+    "to": [
+     0.45,
+     0.62,
+     1.2
+    ]
+   },
+   "fx": [
+    {
+     "t": "xmark",
+     "x": 0.62,
+     "y": 0.55,
+     "at": 0.6
+    },
+    {
+     "t": "label",
+     "x": 0.6,
+     "y": 0.62,
+     "lx": 0.3,
+     "ly": 0.82,
+     "text": {
+      "es": "¡DEMASIADO FUERTE!",
+      "en": "TOO HARD!"
+     },
+     "at": 0.9,
+     "col": "#ff8a7a"
+    }
+   ],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_07.mp3",
+    "caption": "¡Ojo! Si aprietas *mucho*, se *traba* o se *parte*."
+   },
+   "en": {
+    "audio": "audio/EN_07.mp3",
+    "caption": "Careful! Squeeze *too hard* and it *jams* or *cracks*."
+   }
+  },
+  {
    "code": "zipperLocked",
    "ok": {
     "es": "YA NO SE ABRE",
@@ -82,6 +241,79 @@
    "en": {
     "audio": "audio/EN_08.mp3",
     "caption": "Test it. If it still splits, give it *one more* tiny squeeze."
+   }
+  },
+  {
+   "img": "05.png",
+   "cam": {
+    "from": [
+     0.5,
+     0.5,
+     1.0
+    ],
+    "to": [
+     0.5,
+     0.45,
+     1.2
+    ]
+   },
+   "fx": [
+    {
+     "t": "label",
+     "x": 0.47,
+     "y": 0.44,
+     "lx": 0.25,
+     "ly": 0.62,
+     "text": {
+      "es": "GRAFITO = DESLIZA",
+      "en": "GRAPHITE = GLIDE"
+     },
+     "at": 0.6,
+     "col": "#5be37a"
+    }
+   ],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_09.mp3",
+    "caption": "Y si además *se pega*, pásale *grafito de lápiz* a los dientes."
+   },
+   "en": {
+    "audio": "audio/EN_09.mp3",
+    "caption": "And if it also *sticks*, rub some *pencil graphite* on the teeth."
+   }
+  },
+  {
+   "img": "06.png",
+   "clip": "06",
+   "fps": 24,
+   "cam": {
+    "from": [
+     0.5,
+     0.55,
+     1.0
+    ],
+    "to": [
+     0.5,
+     0.56,
+     1.05
+    ]
+   },
+   "fx": [
+    {
+     "t": "check",
+     "x": 0.25,
+     "y": 0.6,
+     "at": 2.4
+    }
+   ],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_10.mp3",
+    "caption": "Listo: tu chaqueta *revivió*… por *cero pesos*."
+   },
+   "en": {
+    "audio": "audio/EN_10.mp3",
+    "caption": "Done: your jacket is *back to life*… for *zero dollars*."
    }
   }
  ],
