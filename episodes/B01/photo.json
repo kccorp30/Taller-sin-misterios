@@ -1,6 +1,107 @@
 {
  "scenes": [
   {
+   "img": "01.png",
+   "clip": "01",
+   "fps": 24,
+   "cam": {
+    "from": [
+     0.5,
+     0.55,
+     1.0
+    ],
+    "to": [
+     0.5,
+     0.56,
+     1.05
+    ]
+   },
+   "screen": [
+    {
+     "t": "flash",
+     "at": 0.0
+    }
+   ],
+   "fx": [
+    {
+     "t": "label",
+     "x": 0.67,
+     "y": 0.8,
+     "lx": 0.3,
+     "ly": 0.62,
+     "text": {
+      "es": "*CLIC*",
+      "en": "*CLICK*"
+     },
+     "at": 1.2,
+     "col": "#ff8a7a"
+    }
+   ],
+   "es": {
+    "audio": "audio/ES_01.mp3",
+    "caption": "¿Tu lancha *no arranca*… y solo hace *clic*?"
+   },
+   "en": {
+    "audio": "audio/ES_01.mp3",
+    "caption": "¿Tu lancha *no arranca*… y solo hace *clic*?"
+   }
+  },
+  {
+   "img": "02.png",
+   "cam": {
+    "from": [
+     0.5,
+     0.55,
+     1.0
+    ],
+    "to": [
+     0.48,
+     0.6,
+     1.2
+    ]
+   },
+   "fx": [
+    {
+     "t": "ring",
+     "x": 0.46,
+     "y": 0.24,
+     "r": 0.09,
+     "at": 0.4,
+     "col": "#5ac8ff"
+    },
+    {
+     "t": "ring",
+     "x": 0.45,
+     "y": 0.67,
+     "r": 0.11,
+     "at": 0.8,
+     "col": "#5ac8ff"
+    },
+    {
+     "t": "label",
+     "x": 0.6,
+     "y": 0.68,
+     "lx": 0.62,
+     "ly": 0.84,
+     "text": {
+      "es": "SULFATO",
+      "en": "CORROSION"
+     },
+     "at": 1.1,
+     "col": "#F5B342"
+    }
+   ],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_02.mp3",
+    "caption": "Antes de llamar al mecánico, revisa los *bornes de la batería*."
+   },
+   "en": {
+    "audio": "audio/ES_02.mp3",
+    "caption": "Antes de llamar al mecánico, revisa los *bornes de la batería*."
+   }
+  },
+  {
    "code": "saltSulfate",
    "fx": [],
    "screen": [],
@@ -27,6 +128,124 @@
    }
   },
   {
+   "img": "03.png",
+   "cam": {
+    "from": [
+     0.5,
+     0.5,
+     1.0
+    ],
+    "to": [
+     0.5,
+     0.42,
+     1.2
+    ]
+   },
+   "fx": [
+    {
+     "t": "ring",
+     "x": 0.47,
+     "y": 0.34,
+     "r": 0.08,
+     "at": 0.4,
+     "col": "#F5B342"
+    },
+    {
+     "t": "label",
+     "x": 0.42,
+     "y": 0.36,
+     "lx": 0.3,
+     "ly": 0.58,
+     "text": {
+      "es": "1º NEGATIVO (−)",
+      "en": "NEGATIVE FIRST"
+     },
+     "at": 0.7
+    }
+   ],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_05.mp3",
+    "caption": "Primero *apaga todo*, y suelta *el negativo primero*."
+   },
+   "en": {
+    "audio": "audio/ES_05.mp3",
+    "caption": "Primero *apaga todo*, y suelta *el negativo primero*."
+   }
+  },
+  {
+   "img": "04.png",
+   "clip": "04",
+   "fps": 24,
+   "cam": {
+    "from": [
+     0.5,
+     0.55,
+     1.0
+    ],
+    "to": [
+     0.5,
+     0.56,
+     1.05
+    ]
+   },
+   "screen": [
+    {
+     "t": "chip",
+     "text": {
+      "es": "BICARBONATO + AGUA TIBIA",
+      "en": "BAKING SODA + WARM WATER"
+     },
+     "at": 0.5
+    }
+   ],
+   "fx": [],
+   "es": {
+    "audio": "audio/ES_06.mp3",
+    "caption": "Una cucharada de *bicarbonato* en agua tibia… y un *cepillo de alambre*."
+   },
+   "en": {
+    "audio": "audio/ES_06.mp3",
+    "caption": "Una cucharada de *bicarbonato* en agua tibia… y un *cepillo de alambre*."
+   }
+  },
+  {
+   "img": "05.png",
+   "clip": "05",
+   "fps": 24,
+   "cam": {
+    "from": [
+     0.5,
+     0.55,
+     1.0
+    ],
+    "to": [
+     0.5,
+     0.56,
+     1.05
+    ]
+   },
+   "screen": [
+    {
+     "t": "chip",
+     "text": {
+      "es": "POSITIVO (+) PRIMERO AL CONECTAR",
+      "en": "POSITIVE FIRST"
+     },
+     "at": 0.4
+    }
+   ],
+   "fx": [],
+   "es": {
+    "audio": "audio/ES_07.mp3",
+    "caption": "Enjuaga, *seca bien*, y conecta *el positivo primero*."
+   },
+   "en": {
+    "audio": "audio/ES_07.mp3",
+    "caption": "Enjuaga, *seca bien*, y conecta *el positivo primero*."
+   }
+  },
+  {
    "code": "greaseSeal",
    "fx": [],
    "screen": [],
@@ -50,6 +269,33 @@
    "en": {
     "audio": "audio/ES_09.mp3",
     "caption": "Con todo apagado, la batería debe marcar unos *12,6 voltios*. Si da *menos de 12,4*, cárgala."
+   }
+  },
+  {
+   "img": "06.png",
+   "clip": "06",
+   "fps": 24,
+   "cam": {
+    "from": [
+     0.5,
+     0.55,
+     1.0
+    ],
+    "to": [
+     0.5,
+     0.56,
+     1.05
+    ]
+   },
+   "fx": [],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_10.mp3",
+    "caption": "¿Sigue sin arrancar? Ahí sí, *escríbenos*: *KCC Marine Solutions*."
+   },
+   "en": {
+    "audio": "audio/ES_10.mp3",
+    "caption": "¿Sigue sin arrancar? Ahí sí, *escríbenos*: *KCC Marine Solutions*."
    }
   }
  ],
