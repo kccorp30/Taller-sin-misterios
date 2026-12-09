@@ -646,3 +646,77 @@ CODE.zipperLocked = (t, d, sc) => {
   const a = clamp((t - d * .7) / .3); checkFx(860, 1300, a);
   bpTag(sc.ok || 'YA NO SE ABRE', 540, 1720, 44, '#5be37a', a);
 };
+
+// ===================== EP10 · soldar SMD (QFP) con flux y arrastre =====================
+// Chip QFP visto desde arriba: centro (cx,cy), lado S, n pines por lado. soldered(i) → 0..1 por pin de la fila inferior.
+function qfpTop(cx, cy, S, n, opt = {}) {
+  const pitch = S / (n + 1), pl = 60, pw = pitch * .45;
+  ctx.save();
+  // pads de cobre
+  for (let side = 0; side < 4; side++) { ctx.save(); ctx.translate(cx, cy); ctx.rotate(side * Math.PI / 2);
+    for (let i = 0; i < n; i++) { const x = -S / 2 + pitch * (i + 1); ctx.fillStyle = '#c98a4b'; ctx.fillRect(x - pw * .7, S / 2 + 4, pw * 1.4, pl + 16);
+      const k = side === 0 && opt.sold ? opt.sold(i) : (opt.corner && side === 0 && i === 0 ? opt.corner : 0);
+      ctx.fillStyle = '#c9ced4'; ctx.fillRect(x - pw / 2, S / 2, pw, pl); // pin
+      if (k > 0) { ctx.globalAlpha = k; const g = ctx.createLinearGradient(x - pw, 0, x + pw, 0); g.addColorStop(0, '#9aa3ab'); g.addColorStop(.5, '#ffffff'); g.addColorStop(1, '#9aa3ab');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(x, S / 2 + pl * .7, pw * .8, pl * .45, 0, 0, 7); ctx.fill(); ctx.globalAlpha = 1; } }
+    ctx.restore(); }
+  // cuerpo
+  ctx.fillStyle = '#1b1f25'; roundRect(cx - S / 2, cy - S / 2, S, S, 12); ctx.fill(); ctx.strokeStyle = 'rgba(160,215,255,.6)'; ctx.lineWidth = 3; ctx.stroke();
+  ctx.fillStyle = '#3a414b'; ctx.beginPath(); ctx.arc(cx - S / 2 + 40, cy - S / 2 + 40, 14, 0, 7); ctx.fill();
+  ctx.restore();
+}
+function ironTip(x, y, ang = -.7, bead = 1, a = 1) {
+  ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.rotate(ang);
+  const g = ctx.createLinearGradient(0, -20, 0, 20); g.addColorStop(0, '#8d949c'); g.addColorStop(.5, '#e6eaee'); g.addColorStop(1, '#6d747c');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(0, -10); ctx.lineTo(300, -26); ctx.lineTo(300, 26); ctx.lineTo(0, 10); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#2a2f36'; ctx.fillRect(300, -34, 260, 68);
+  if (bead > 0) { const rg = ctx.createRadialGradient(-6, -6, 2, 0, 0, 26 * bead); rg.addColorStop(0, '#ffffff'); rg.addColorStop(1, '#9aa3ab'); ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(0, 0, 24 * bead, 0, 7); ctx.fill(); }
+  ctx.restore();
+}
+CODE.tackCorner = (t, d, sc) => {
+  const cx = 540, cy = 1060, S = 420, n = 10, drop = ease(clamp(t / .8));
+  ctx.save(); ctx.globalAlpha = 1; ctx.translate(0, (1 - drop) * -260); qfpTop(cx, cy, S, n, { corner: clamp((t - 1.6) / .5) }); ctx.restore();
+  // esquina inferior izquierda = pin 0 del lado 0 (rotado) → aprox
+  const px = cx - S / 2 + S / (n + 1), py = cy + S / 2 + 40;
+  if (t > 1) ironTip(px - 8, py + 4, -.7, 1, clamp((t - 1) / .3) * (t < 2.4 ? 1 : 1 - clamp((t - 2.4) / .3)));
+  if (t > 2.2) { const a = clamp((t - 2.2) / .3); ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = '#5be37a'; ctx.setLineDash([10, 8]); ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(cx - S / 2 - 90, cy + S / 2 + 4); ctx.lineTo(cx + S / 2 + 90, cy + S / 2 + 4); ctx.moveTo(cx - S / 2 - 4, cy - S / 2 - 90); ctx.lineTo(cx - S / 2 - 4, cy + S / 2 + 90); ctx.stroke(); ctx.restore();
+    checkFx(cx + S / 2 + 40, cy - S / 2 - 60, a); bpTag(sc.aligned || 'PINES ALINEADOS', cx, 640, 38, '#5be37a', a); }
+  bpTag(sc.corner || '1 ESQUINA', px, py + 150, 36, '#F5B342', clamp((t - 1.6) / .3));
+};
+CODE.fluxCoat = (t, d, sc) => {
+  const cx = 540, cy = 1000, S = 420, n = 10; qfpTop(cx, cy, S, n);
+  const y = cy + S / 2 + 30, x0 = cx - S / 2 - 20, x1 = cx + S / 2 + 20, k = ease(clamp(t / (d * .7))), xe = lerp(x0, x1, k);
+  ctx.save(); ctx.fillStyle = 'rgba(245,179,66,.38)'; roundRect(x0, y - 50, xe - x0, 110, 30); ctx.fill(); ctx.restore();
+  // jeringa
+  ctx.save(); ctx.translate(xe, y - 20); ctx.rotate(-.5); ctx.fillStyle = 'rgba(230,240,250,.85)'; roundRect(-22, -330, 44, 260, 10); ctx.fill();
+  ctx.fillStyle = 'rgba(245,179,66,.8)'; ctx.fillRect(-16, -200, 32, 130); ctx.fillStyle = '#c9ced4'; ctx.fillRect(-5, -70, 10, 70); ctx.restore();
+  bpTag(sc.flux || 'FLUX', cx, y + 150, 44, '#F5B342', clamp(t / .4));
+};
+CODE.surfaceTension = (t, d, sc) => {
+  // corte lateral de 3 pines; izquierda SIN flux (puente), derecha CON flux (filetes)
+  [[300, false], [780, true]].forEach(([cx, ok]) => {
+    const base = 1180; ctx.save(); ctx.fillStyle = '#1e5a3a'; ctx.fillRect(cx - 200, base, 400, 60); // pcb
+    for (let i = -1; i <= 1; i++) { const x = cx + i * 120; ctx.fillStyle = '#c98a4b'; ctx.fillRect(x - 40, base - 10, 80, 12); ctx.fillStyle = '#c9ced4'; ctx.fillRect(x - 14, base - 120, 28, 110); }
+    ctx.fillStyle = '#1b1f25'; ctx.fillRect(cx - 200, base - 200, 400, 80); ctx.restore();
+    const k = ease(clamp((t - .5) / 1.2));
+    ctx.save(); const g = ctx.createLinearGradient(0, base - 100, 0, base); g.addColorStop(0, '#ffffff'); g.addColorStop(1, '#9aa3ab'); ctx.fillStyle = g;
+    if (!ok) { ctx.beginPath(); ctx.ellipse(cx, base - 50, 60 + 140 * k, 55, 0, 0, 7); ctx.fill(); }
+    else for (let i = -1; i <= 1; i++) { const x = cx + i * 120; ctx.beginPath(); ctx.moveTo(x - 40, base - 8); ctx.quadraticCurveTo(x - 16, base - 20, x - 14, base - 20 - 70 * k); ctx.lineTo(x + 14, base - 20 - 70 * k); ctx.quadraticCurveTo(x + 16, base - 20, x + 40, base - 8); ctx.closePath(); ctx.fill(); }
+    if (ok) { ctx.fillStyle = 'rgba(245,179,66,.25)'; ctx.fillRect(cx - 200, base - 130, 400, 125); }
+    ctx.restore();
+    bpText(ok ? (sc.with || 'CON FLUX') : (sc.without || 'SIN FLUX'), cx, 860, 44, ok ? '#5be37a' : '#ff8a7a');
+    (ok ? (x, y, s, a) => checkFx(x, y, a) : xStamp)(cx, 1400, 1, clamp((t - 1.8) / .3));
+    bpText(ok ? (sc.okTxt || 'se pega al metal') : (sc.badTxt || 'puente entre pines'), cx, 1500, 32, '#cfe6ff', 'center', clamp((t - 1.8) / .3));
+  });
+};
+CODE.dragFlow = (t, d, sc) => {
+  const cx = 540, cy = 980, S = 420, n = 10, pitch = S / (n + 1), k = ease(clamp((t - .3) / (d - 1)));
+  const x0 = cx - S / 2 + pitch * .5, x1 = cx + S / 2 - pitch * .5, xt = lerp(x0, x1, k);
+  ctx.save(); ctx.fillStyle = 'rgba(245,179,66,.25)'; roundRect(cx - S / 2 - 20, cy + S / 2 - 20, S + 40, 110, 30); ctx.fill(); ctx.restore();
+  qfpTop(cx, cy, S, n, { sold: i => clamp((xt - (cx - S / 2 + pitch * (i + 1))) / 30) });
+  ironTip(xt, cy + S / 2 + 45, -.35, 1 - .35 * k);
+  const done = Math.max(0, Math.min(n, Math.floor((xt - (cx - S / 2)) / pitch)));
+  bpTag((sc.count || 'pines: ') + done + ' / ' + n, cx, 640, 42, '#5be37a', clamp(t / .4));
+  if (k >= 1) checkFx(cx + 220, 640, clamp((t - d + .7) / .3));
+};

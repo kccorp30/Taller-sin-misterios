@@ -1,0 +1,98 @@
+{
+ "scenes": [
+  {
+   "code": "tackCorner",
+   "corner": {
+    "es": "1 ESQUINA",
+    "en": "1 CORNER"
+   },
+   "aligned": {
+    "es": "PINES ALINEADOS",
+    "en": "PINS ALIGNED"
+   },
+   "fx": [],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_03.mp3",
+    "caption": "Primero fija el chip soldando *una esquina*, y revisa que los pines queden *alineados*."
+   },
+   "en": {
+    "audio": "audio/EN_03.mp3",
+    "caption": "First, tack down *one corner*, and check that every pin is *lined up*."
+   }
+  },
+  {
+   "code": "fluxCoat",
+   "flux": {
+    "es": "FLUX",
+    "en": "FLUX"
+   },
+   "fx": [],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_04.mp3",
+    "caption": "Ahora cubre los pines con *bastante flux*."
+   },
+   "en": {
+    "audio": "audio/EN_04.mp3",
+    "caption": "Now cover the pins with *plenty of flux*."
+   }
+  },
+  {
+   "code": "surfaceTension",
+   "without": {
+    "es": "SIN FLUX",
+    "en": "NO FLUX"
+   },
+   "with": {
+    "es": "CON FLUX",
+    "en": "WITH FLUX"
+   },
+   "badTxt": {
+    "es": "puente entre pines",
+    "en": "bridged pins"
+   },
+   "okTxt": {
+    "es": "se pega al metal",
+    "en": "sticks to metal"
+   },
+   "fx": [],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_06.mp3",
+    "caption": "El flux baja la *tensión superficial*: el estaño se pega al *metal*, no al plástico."
+   },
+   "en": {
+    "audio": "audio/EN_06.mp3",
+    "caption": "Flux lowers *surface tension*: solder sticks to the *metal*, not the plastic."
+   }
+  },
+  {
+   "code": "dragFlow",
+   "count": {
+    "es": "pines: ",
+    "en": "pins: "
+   },
+   "fx": [],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_07.mp3",
+    "caption": "Así cada pin se lleva *justo lo que necesita*, y el resto sigue con la punta."
+   },
+   "en": {
+    "audio": "audio/EN_07.mp3",
+    "caption": "So each pin takes *just what it needs*, and the rest rides along with the tip."
+   }
+  }
+ ],
+ "outro": {
+  "es": [
+   "¿TE SIRVIÓ?",
+   "Síguenos para más trucos de taller"
+  ],
+  "en": [
+   "WAS THIS HELPFUL?",
+   "Follow for more bench tips"
+  ]
+ }
+}
