@@ -1,6 +1,38 @@
 {
  "scenes": [
   {
+   "img": "01.png",
+   "clip": "01",
+   "fps": 24,
+   "cam": {
+    "from": [
+     0.5,
+     0.55,
+     1.0
+    ],
+    "to": [
+     0.5,
+     0.56,
+     1.05
+    ]
+   },
+   "screen": [
+    {
+     "t": "flash",
+     "at": 0.0
+    }
+   ],
+   "fx": [],
+   "es": {
+    "audio": "audio/ES_01.mp3",
+    "caption": "¿Tu nevera *no enfría bien*… y el motor *no para* de sonar?"
+   },
+   "en": {
+    "audio": "audio/EN_01.mp3",
+    "caption": "Fridge *not cooling* well… and the motor *never stops* running?"
+   }
+  },
+  {
    "code": "fridgeBill",
    "door": {
     "es": "PUERTA",
@@ -48,6 +80,42 @@
    "en": {
     "audio": "audio/EN_03.mp3",
     "caption": "Pull it. If it slides out *easily*, the gasket *isn't sealing*."
+   }
+  },
+  {
+   "img": "02.png",
+   "clip": "02",
+   "fps": 24,
+   "cam": {
+    "from": [
+     0.5,
+     0.55,
+     1.0
+    ],
+    "to": [
+     0.5,
+     0.56,
+     1.05
+    ]
+   },
+   "screen": [
+    {
+     "t": "chip",
+     "text": {
+      "es": "FUGA DE FRÍO",
+      "en": "COLD AIR LEAK"
+     },
+     "at": 0.5
+    }
+   ],
+   "fx": [],
+   "es": {
+    "audio": "audio/ES_04.mp3",
+    "caption": "Por esa rendija se escapa el *frío* todo el día."
+   },
+   "en": {
+    "audio": "audio/EN_04.mp3",
+    "caption": "That gap leaks *cold air* all day long."
    }
   },
   {
@@ -106,6 +174,172 @@
    "en": {
     "audio": "audio/EN_06.mp3",
     "caption": "Test *several spots*: top, bottom and both *sides*."
+   }
+  },
+  {
+   "img": "03.png",
+   "cam": {
+    "from": [
+     0.5,
+     0.6,
+     1.0
+    ],
+    "to": [
+     0.55,
+     0.58,
+     1.2
+    ]
+   },
+   "fx": [
+    {
+     "t": "label",
+     "x": 0.48,
+     "y": 0.62,
+     "lx": 0.3,
+     "ly": 0.42,
+     "text": {
+      "es": "AGUA TIBIA + JABÓN",
+      "en": "WARM SOAPY WATER"
+     },
+     "at": 0.6,
+     "col": "#5be37a"
+    }
+   ],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_07.mp3",
+    "caption": "Muchas veces solo está *sucio*: límpialo con *agua tibia y jabón*."
+   },
+   "en": {
+    "audio": "audio/EN_07.mp3",
+    "caption": "A lot of times it's just *dirty*: clean it with *warm soapy water*."
+   }
+  },
+  {
+   "img": "04.png",
+   "cam": {
+    "from": [
+     0.5,
+     0.55,
+     1.0
+    ],
+    "to": [
+     0.5,
+     0.48,
+     1.2
+    ]
+   },
+   "fx": [
+    {
+     "t": "ring",
+     "x": 0.44,
+     "y": 0.43,
+     "r": 0.1,
+     "at": 0.5,
+     "col": "#F5B342"
+    },
+    {
+     "t": "label",
+     "x": 0.42,
+     "y": 0.45,
+     "lx": 0.22,
+     "ly": 0.62,
+     "text": {
+      "es": "CALOR SUAVE",
+      "en": "GENTLE HEAT"
+     },
+     "at": 0.9
+    }
+   ],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_08.mp3",
+    "caption": "Si está *aplastado*, un poco de *calor* con el secador le devuelve la forma."
+   },
+   "en": {
+    "audio": "audio/EN_08.mp3",
+    "caption": "If it's *flattened*, a little *heat* from a hair dryer brings its *shape* back."
+   }
+  },
+  {
+   "img": "05.png",
+   "cam": {
+    "from": [
+     0.5,
+     0.5,
+     1.0
+    ],
+    "to": [
+     0.55,
+     0.45,
+     1.25
+    ]
+   },
+   "fx": [
+    {
+     "t": "ring",
+     "x": 0.55,
+     "y": 0.42,
+     "r": 0.09,
+     "at": 0.5,
+     "col": "#ff6a5a"
+    },
+    {
+     "t": "label",
+     "x": 0.52,
+     "y": 0.46,
+     "lx": 0.25,
+     "ly": 0.6,
+     "text": {
+      "es": "ROTO = CAMBIAR",
+      "en": "TORN = REPLACE"
+     },
+     "at": 0.9,
+     "col": "#ff8a7a"
+    }
+   ],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_09.mp3",
+    "caption": "Si está *roto o rajado*, toca *cambiarlo*: es un repuesto *barato*."
+   },
+   "en": {
+    "audio": "audio/EN_09.mp3",
+    "caption": "If it's *torn or cracked*, *replace it*: it's a *cheap* part."
+   }
+  },
+  {
+   "img": "06.png",
+   "clip": "06",
+   "fps": 24,
+   "cam": {
+    "from": [
+     0.5,
+     0.55,
+     1.0
+    ],
+    "to": [
+     0.5,
+     0.56,
+     1.05
+    ]
+   },
+   "fx": [
+    {
+     "t": "check",
+     "x": 0.3,
+     "y": 0.38,
+     "at": 2.0
+    }
+   ],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_10.mp3",
+    "caption": "Ahora el billete *no sale*… y tu nevera *vuelve a enfriar*."
+   },
+   "en": {
+    "audio": "audio/EN_10.mp3",
+    "caption": "Now the bill *won't budge*… and your fridge *cools again*."
    }
   }
  ],
