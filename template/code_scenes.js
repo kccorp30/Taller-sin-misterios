@@ -720,3 +720,66 @@ CODE.dragFlow = (t, d, sc) => {
   bpTag((sc.count || 'pines: ') + done + ' / ' + n, cx, 640, 42, '#5be37a', clamp(t / .4));
   if (k >= 1) checkFx(cx + 220, 640, clamp((t - d + .7) / .3));
 };
+
+// ===================== Botes B01 · bornes de batería sulfatados =====================
+function battTop(cx, cy, w = 620, h = 340, a = 1) { // batería vista de 3/4 simplificada, bornes en (cx±w*.3, cy-h/2)
+  ctx.save(); ctx.globalAlpha *= a; ctx.fillStyle = '#2a3440'; roundRect(cx - w / 2, cy - h / 2, w, h, 26); ctx.fill();
+  ctx.strokeStyle = 'rgba(160,215,255,.8)'; ctx.lineWidth = 4; ctx.stroke(); ctx.fillStyle = '#1d252e'; ctx.fillRect(cx - w / 2 + 20, cy - h / 2 + 20, w - 40, 60);
+  bpText('12V', cx, cy + 40, 70, 'rgba(207,230,255,.5)');
+  [[-1, '#ff5a4a', '+'], [1, '#3a3f46', '−']].forEach(([s, col, sym]) => { const x = cx + s * w * .3, y = cy - h / 2;
+    ctx.fillStyle = '#9aa3ab'; ctx.fillRect(x - 28, y - 50, 56, 52); ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y + 60, 24, 0, 7); ctx.fill(); bpText(sym, x, y + 60, 34, '#fff'); });
+  ctx.restore();
+}
+function crust(x, y, k, seed = 0) { if (k <= 0) return; ctx.save();
+  for (let i = 0; i < 70; i++) { const ang = rnd(i + seed) * 7, rr = (20 + rnd(i + 5 + seed) * 70) * k, px = x + Math.cos(ang) * rr, py = y + Math.sin(ang) * rr * .7, r = (6 + rnd(i + 9) * 14) * k;
+    ctx.fillStyle = i % 3 ? 'rgba(235,240,235,.9)' : 'rgba(120,200,170,.9)'; ctx.beginPath(); ctx.arc(px, py, r, 0, 7); ctx.fill(); } ctx.restore(); }
+CODE.saltSulfate = (t, d, sc) => {
+  const cx = 540, cy = 1150; battTop(cx, cy);
+  // brisa salina
+  for (let i = 0; i < 26; i++) { const u = (t * .35 + i / 26) % 1, x = lerp(60, 1020, u), y = 700 + (i % 7) * 40 + Math.sin(u * 9 + i) * 20;
+    ctx.fillStyle = `rgba(200,235,255,${.6 * Math.sin(u * Math.PI)})`; ctx.beginPath(); ctx.arc(x, y, 5, 0, 7); ctx.fill(); }
+  bpTag(sc.salt || 'AIRE SALINO + HUMEDAD', cx, 640, 36, '#a0d7ff', clamp(t / .4));
+  const k = ease(clamp((t - .8) / (d - 1.5)));
+  crust(cx - 186, cy - 190, k, 1); crust(cx + 186, cy - 190, k, 40);
+  bpTag(sc.sulf || 'SULFATO', cx, 1440, 44, '#F5B342', clamp((t - 1.5) / .3));
+};
+CODE.ampBlocked = (t, d, sc) => {
+  // circuito: batería → borne → motor de arranque; la corriente choca con el sulfato
+  battTop(300, 1250, 420, 260);
+  const bx = 300 + 126, by = 1250 - 130 - 50;
+  crust(bx, by + 20, .8, 3);
+  // cable al motor de arranque
+  bpLine([[bx, by - 10], [bx, 880], [820, 880], [820, 1060]], 'rgba(255,90,74,.9)', 12, 1);
+  ctx.save(); ctx.fillStyle = '#3a4350'; roundRect(720, 1060, 200, 150, 24); ctx.fill(); ctx.strokeStyle = 'rgba(160,215,255,.8)'; ctx.lineWidth = 4; ctx.stroke(); ctx.restore();
+  bpText(sc.starter || 'ARRANQUE', 820, 1250, 32, '#cfe6ff');
+  // pulsos de corriente que rebotan en el sulfato
+  for (let j = 0; j < 6; j++) { const u = (t * 1.2 + j / 6) % 1; const yy = lerp(by + 200, by + 40, u);
+    glow(bx - 60 + j * 4, yy, 22, [255, 200, 80], .8 * (1 - u)); }
+  if (Math.floor(t * 4) % 2) glow(bx, by + 20, 60, [255, 90, 60], .6);
+  const a = clamp((t - .8) / .3); xStamp(820, 960, 1, a);
+  bpTag(sc.amps || 'CIENTOS DE AMPERIOS', 540, 700, 40, '#F5B342', clamp(t / .4));
+  bpTag(sc.blocked || 'BLOQUEADOS POR EL SULFATO', 540, 1500, 34, '#ff8a7a', clamp((t - 1.2) / .3));
+};
+CODE.greaseSeal = (t, d, sc) => {
+  const cx = 540, cy = 1180; battTop(cx, cy);
+  const k = ease(clamp((t - .4) / 1.4));
+  [-1, 1].forEach(s => { const x = cx + s * 186, y = cy - 170 - 50;
+    ctx.save(); ctx.globalAlpha = .55 * k; ctx.fillStyle = '#7fd0ff'; ctx.beginPath(); ctx.ellipse(x, y + 26, 60 * k + 1, 46 * k + 1, 0, 0, 7); ctx.fill(); ctx.restore();
+    if (k > .9) checkFx(x, y - 90, clamp((t - 1.8) / .3)); });
+  // gotas de humedad que rebotan
+  for (let i = 0; i < 8; i++) { const u = (t * .7 + i / 8) % 1, x = cx - 300 + i * 85, y = lerp(620, 900, Math.min(1, u * 1.4));
+    drop(x, y, 12, (1 - u) * .8); }
+  bpTag(sc.grease || 'GRASA DIELÉCTRICA', cx, 1460, 42, '#5ac8ff', clamp(t / .4));
+  bpTag(sc.seal || 'SELLA CONTRA LA HUMEDAD', cx, 1530, 32, '#cfe6ff', clamp((t - 1) / .3));
+};
+CODE.battVolt = (t, d, sc) => {
+  battTop(540, 1300, 560, 300);
+  // multímetro
+  ctx.save(); ctx.fillStyle = '#F5B342'; roundRect(370, 620, 340, 420, 30); ctx.fill(); ctx.fillStyle = '#15202b'; roundRect(400, 650, 280, 130, 14); ctx.fill(); ctx.restore();
+  const v = t < d * .5 ? lerp(0, 12.6, ease(clamp(t / 1.2))) : lerp(12.6, 12.2, ease(clamp((t - d * .5) / 1.2)));
+  bpText(v.toFixed(1) + ' V', 540, 716, 70, v >= 12.4 ? '#5be37a' : '#ff8a7a');
+  bpLine([[470, 1040], [470, 1100], [540 - 168, 1150 - 40]], '#ff5a4a', 6, 1); bpLine([[610, 1040], [610, 1100], [540 + 168, 1150 - 40]], '#cfd6de', 6, 1);
+  const good = t < d * .5;
+  if (good) { checkFx(800, 716, clamp((t - 1.2) / .3)); bpTag(sc.full || 'CARGADA', 540, 1560, 40, '#5be37a', clamp((t - 1.2) / .3)); }
+  else { xStamp(800, 716, 1, clamp((t - d * .5 - 1.2) / .3)); bpTag(sc.low || 'MENOS DE 12,4 V → CÁRGALA', 540, 1560, 38, '#ff8a7a', clamp((t - d * .5 - 1) / .3)); }
+};

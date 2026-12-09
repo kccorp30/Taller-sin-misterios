@@ -179,7 +179,8 @@ function header(t) {
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, 620);
   ctx.save(); const lx = 96, ly = 138;
   ctx.fillStyle = 'rgba(32,28,25,.9)'; ctx.beginPath(); ctx.arc(lx, ly, 32, 0, 7); ctx.fill(); ctx.strokeStyle = 'rgba(245,179,66,.7)'; ctx.lineWidth = 2; ctx.stroke();
-  ctx.drawImage(IMG.full, lx - 24, ly - 25, 46, 48);
+  if (CFG.noLogo) { ctx.restore(); ctx.save(); ctx.fillStyle = 'rgba(8,20,36,.85)'; roundRect(64, 108, 64, 64, 14); ctx.fill(); ctx.strokeStyle = 'rgba(90,190,255,.8)'; ctx.lineWidth = 2; ctx.stroke(); anchorIcon(96, 140, 22); }
+  else ctx.drawImage(IMG.full, lx - 24, ly - 25, 46, 48);
   ctx.font = '800 30px "Inter Display"'; ctx.fillStyle = '#f3e6d0'; ctx.textBaseline = 'middle'; ctx.fillText(CFG.brand, 144, 140);
   ctx.restore();
 }
@@ -199,7 +200,7 @@ function render(t) {
     const lt = t - last.e; bgPlano(t);
     // la última imagen se va desvaneciendo
     if (lt < .6) drawScene(S.length - 1, last.e - last.s + lt, 1 - lt / .6, 0);
-    outro(lt); progress(t); return;
+    (CFG.kcc ? outroKCC : outro)(lt); progress(t); return;
   }
   let i = S.findIndex(s => t >= s.s && t < s.e); if (i < 0) i = 0;
   const sc = S[i], lt = t - sc.s, X = .35;
@@ -214,3 +215,23 @@ window.setup = async (cfg, imgs) => {
   CFG = cfg; await Promise.all(Object.entries(imgs).map(([k, src]) => new Promise(r => { const im = new Image(); im.onload = () => { IMGS[k] = im; r(); }; im.src = src; })));
 };
 window.frame = (t) => { render(t); return cv.toDataURL('image/jpeg', 0.9); };
+
+function anchorIcon(x, y, r, col = '#5ac8ff') { ctx.save(); ctx.translate(x, y); ctx.strokeStyle = col; ctx.lineWidth = r * .16; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.arc(0, -r * .7, r * .22, 0, 7); ctx.moveTo(0, -r * .48); ctx.lineTo(0, r * .9); ctx.moveTo(-r * .45, -r * .2); ctx.lineTo(r * .45, -r * .2);
+  ctx.moveTo(-r * .8, r * .25); ctx.quadraticCurveTo(-r * .6, r * .95, 0, r * .9); ctx.quadraticCurveTo(r * .6, r * .95, r * .8, r * .25); ctx.stroke(); ctx.restore(); }
+function outroKCC(lt) {
+  const cx = 540, cy = 860, a = clamp(lt / .5);
+  ctx.save(); ctx.globalAlpha = a;
+  for (let i = 0; i < 3; i++) { const k = ((lt * .5 + i / 3) % 1); ctx.strokeStyle = `rgba(90,200,255,${.5 * (1 - k)})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(cx, cy, 170 + k * 260, 0, 7); ctx.stroke(); }
+  const s = eBack(clamp(lt / .7)); ctx.translate(cx, cy); ctx.scale(s, s); ctx.fillStyle = 'rgba(8,20,36,.95)'; ctx.beginPath(); ctx.arc(0, 0, 160, 0, 7); ctx.fill();
+  ctx.strokeStyle = 'rgba(90,200,255,.9)'; ctx.lineWidth = 4; ctx.stroke(); ctx.restore();
+  ctx.save(); ctx.globalAlpha = a; anchorIcon(cx, cy, 95 * eBack(clamp(lt / .7))); ctx.restore();
+  const t1 = clamp((lt - .7) / .5); ctx.save(); ctx.globalAlpha = t1; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = '800 66px "Inter Display"'; ctx.fillStyle = '#ffffff'; ctx.fillText('KCC MARINE', cx, cy + 260 + (1 - t1) * 20);
+  ctx.font = '700 40px "Inter Display"'; ctx.fillStyle = '#5ac8ff'; ctx.fillText('SOLUTIONS', cx, cy + 320 + (1 - t1) * 20); ctx.restore();
+  const t2 = clamp((lt - 1.3) / .5); ctx.save(); ctx.globalAlpha = t2; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = '800 38px "Inter Display"'; ctx.fillStyle = AMBER; ctx.fillText(CFG.outro[0], cx, cy - 290);
+  ctx.font = '700 36px "Inter Display"'; const tx = CFG.contact || CFG.outro[1], tw = ctx.measureText(tx).width + 70;
+  ctx.fillStyle = 'rgba(90,200,255,.18)'; roundRect(cx - tw / 2, cy + 410, tw, 76, 38); ctx.fill(); ctx.strokeStyle = 'rgba(90,200,255,.8)'; ctx.lineWidth = 2; ctx.stroke();
+  ctx.fillStyle = '#eaf6ff'; ctx.fillText(tx, cx, cy + 448); ctx.restore();
+}

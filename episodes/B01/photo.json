@@ -1,0 +1,72 @@
+{
+ "scenes": [
+  {
+   "code": "saltSulfate",
+   "fx": [],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_03.mp3",
+    "caption": "El aire salino forma *sulfato*: ese polvo *blanco o verde* que bloquea la corriente."
+   },
+   "en": {
+    "audio": "audio/ES_03.mp3",
+    "caption": "El aire salino forma *sulfato*: ese polvo *blanco o verde* que bloquea la corriente."
+   }
+  },
+  {
+   "code": "ampBlocked",
+   "fx": [],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_04.mp3",
+    "caption": "El motor de arranque pide *cientos de amperios*… y el sulfato *no los deja pasar*."
+   },
+   "en": {
+    "audio": "audio/ES_04.mp3",
+    "caption": "El motor de arranque pide *cientos de amperios*… y el sulfato *no los deja pasar*."
+   }
+  },
+  {
+   "code": "greaseSeal",
+   "fx": [],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_08.mp3",
+    "caption": "Termina con *grasa dieléctrica*: sella el borne contra la *humedad*."
+   },
+   "en": {
+    "audio": "audio/ES_08.mp3",
+    "caption": "Termina con *grasa dieléctrica*: sella el borne contra la *humedad*."
+   }
+  },
+  {
+   "code": "battVolt",
+   "fx": [],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_09.mp3",
+    "caption": "Con todo apagado, la batería debe marcar unos *12,6 voltios*. Si da *menos de 12,4*, cárgala."
+   },
+   "en": {
+    "audio": "audio/ES_09.mp3",
+    "caption": "Con todo apagado, la batería debe marcar unos *12,6 voltios*. Si da *menos de 12,4*, cárgala."
+   }
+  }
+ ],
+ "brand": [
+  "KCC MARINE SOLUTIONS",
+  "KCC Marine Solutions"
+ ],
+ "outro_style": "kcc",
+ "contact": "",
+ "outro": {
+  "es": [
+   "¿TU BOTE TIENE UN PROBLEMA?",
+   "Escríbenos por mensaje"
+  ],
+  "en": [
+   "",
+   ""
+  ]
+ }
+}
