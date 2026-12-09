@@ -1,16 +1,209 @@
 {
- "01.png": {"clip":"01","fps":24,"cam":{"from":[0.5,0.55,1.0],"to":[0.5,0.56,1.05]},"screen":[{"t":"flash","at":0.0}],
-   "fx":[{"t":"label","x":0.67,"y":0.8,"lx":0.3,"ly":0.62,"text":{"es":"*CLIC*","en":"*CLICK*"},"at":1.2,"col":"#ff8a7a"}]},
- "02.png": {"cam":{"from":[0.5,0.55,1.0],"to":[0.48,0.6,1.2]},
-   "fx":[{"t":"ring","x":0.46,"y":0.24,"r":0.09,"at":0.4,"col":"#5ac8ff"},
-         {"t":"ring","x":0.45,"y":0.67,"r":0.11,"at":0.8,"col":"#5ac8ff"},
-         {"t":"label","x":0.6,"y":0.68,"lx":0.62,"ly":0.84,"text":{"es":"SULFATO","en":"CORROSION"},"at":1.1,"col":"#F5B342"}]},
- "03.png": {"cam":{"from":[0.5,0.5,1.0],"to":[0.5,0.42,1.2]},
-   "fx":[{"t":"ring","x":0.47,"y":0.34,"r":0.08,"at":0.4,"col":"#F5B342"},
-         {"t":"label","x":0.42,"y":0.36,"lx":0.3,"ly":0.58,"text":{"es":"1º NEGATIVO (−)","en":"NEGATIVE FIRST"},"at":0.7}]},
- "04.png": {"clip":"04","fps":24,"cam":{"from":[0.5,0.55,1.0],"to":[0.5,0.56,1.05]},
-   "screen":[{"t":"chip","text":{"es":"BICARBONATO + AGUA TIBIA","en":"BAKING SODA + WARM WATER"},"at":0.5}]},
- "05.png": {"clip":"05","fps":24,"cam":{"from":[0.5,0.55,1.0],"to":[0.5,0.56,1.05]},
-   "screen":[{"t":"chip","text":{"es":"POSITIVO (+) PRIMERO AL CONECTAR","en":"POSITIVE FIRST"},"at":0.4}]},
- "06.png": {"clip":"06","fps":24,"cam":{"from":[0.5,0.55,1.0],"to":[0.5,0.56,1.05]}}
+ "01.png": {
+  "clip": "01",
+  "fps": 24,
+  "cam": {
+   "from": [
+    0.5,
+    0.55,
+    1.0
+   ],
+   "to": [
+    0.5,
+    0.56,
+    1.05
+   ]
+  },
+  "screen": [
+   {
+    "t": "flash",
+    "at": 0.0
+   }
+  ],
+  "fx": [
+   {
+    "t": "label",
+    "x": 0.67,
+    "y": 0.8,
+    "lx": 0.3,
+    "ly": 0.62,
+    "text": {
+     "es": "*CLIC*",
+     "en": "*CLICK*"
+    },
+    "at": 1.2,
+    "col": "#ff8a7a"
+   }
+  ]
+ },
+ "02.png": {
+  "cam": {
+   "from": [
+    0.5,
+    0.55,
+    1.0
+   ],
+   "to": [
+    0.48,
+    0.6,
+    1.2
+   ]
+  },
+  "fx": [
+   {
+    "t": "ring",
+    "x": 0.46,
+    "y": 0.24,
+    "r": 0.09,
+    "at": 0.4,
+    "col": "#5ac8ff"
+   },
+   {
+    "t": "ring",
+    "x": 0.45,
+    "y": 0.67,
+    "r": 0.11,
+    "at": 0.8,
+    "col": "#5ac8ff"
+   },
+   {
+    "t": "label",
+    "x": 0.6,
+    "y": 0.68,
+    "lx": 0.62,
+    "ly": 0.84,
+    "text": {
+     "es": "SULFATO",
+     "en": "CORROSION"
+    },
+    "at": 1.1,
+    "col": "#F5B342"
+   }
+  ]
+ },
+ "03.png": {
+  "cam": {
+   "from": [
+    0.5,
+    0.5,
+    1.0
+   ],
+   "to": [
+    0.5,
+    0.42,
+    1.2
+   ]
+  },
+  "fx": [
+   {
+    "t": "ring",
+    "x": 0.47,
+    "y": 0.34,
+    "r": 0.08,
+    "at": 0.4,
+    "col": "#F5B342"
+   },
+   {
+    "t": "label",
+    "x": 0.42,
+    "y": 0.36,
+    "lx": 0.3,
+    "ly": 0.58,
+    "text": {
+     "es": "1º NEGATIVO (−)",
+     "en": "NEGATIVE FIRST"
+    },
+    "at": 0.7
+   }
+  ]
+ },
+ "04.png": {
+  "clip": "04",
+  "fps": 24,
+  "cam": {
+   "from": [
+    0.5,
+    0.55,
+    1.0
+   ],
+   "to": [
+    0.5,
+    0.56,
+    1.05
+   ]
+  },
+  "screen": [
+   {
+    "t": "chip",
+    "text": {
+     "es": "BICARBONATO + AGUA TIBIA",
+     "en": "BAKING SODA + WARM WATER"
+    },
+    "at": 0.5
+   }
+  ]
+ },
+ "05.png": {
+  "cam": {
+   "from": [
+    0.5,
+    0.6,
+    1.0
+   ],
+   "to": [
+    0.5,
+    0.62,
+    1.2
+   ]
+  },
+  "fx": [
+   {
+    "t": "ring",
+    "x": 0.54,
+    "y": 0.64,
+    "r": 0.07,
+    "at": 0.5,
+    "col": "#5be37a"
+   },
+   {
+    "t": "label",
+    "x": 0.53,
+    "y": 0.66,
+    "lx": 0.3,
+    "ly": 0.82,
+    "text": {
+     "es": "TORNILLO LATERAL",
+     "en": "SIDE BOLT"
+    },
+    "at": 0.9,
+    "col": "#5be37a"
+   }
+  ],
+  "screen": [
+   {
+    "t": "chip",
+    "text": {
+     "es": "POSITIVO (+) PRIMERO AL CONECTAR",
+     "en": "POSITIVE FIRST"
+    },
+    "at": 0.4
+   }
+  ]
+ },
+ "06.png": {
+  "clip": "06",
+  "fps": 24,
+  "cam": {
+   "from": [
+    0.5,
+    0.55,
+    1.0
+   ],
+   "to": [
+    0.5,
+    0.56,
+    1.05
+   ]
+  }
+ }
 }

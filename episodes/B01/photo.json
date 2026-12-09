@@ -211,20 +211,41 @@
   },
   {
    "img": "05.png",
-   "clip": "05",
-   "fps": 24,
    "cam": {
     "from": [
      0.5,
-     0.55,
+     0.6,
      1.0
     ],
     "to": [
      0.5,
-     0.56,
-     1.05
+     0.62,
+     1.2
     ]
    },
+   "fx": [
+    {
+     "t": "ring",
+     "x": 0.54,
+     "y": 0.64,
+     "r": 0.07,
+     "at": 0.5,
+     "col": "#5be37a"
+    },
+    {
+     "t": "label",
+     "x": 0.53,
+     "y": 0.66,
+     "lx": 0.3,
+     "ly": 0.82,
+     "text": {
+      "es": "TORNILLO LATERAL",
+      "en": "SIDE BOLT"
+     },
+     "at": 0.9,
+     "col": "#5be37a"
+    }
+   ],
    "screen": [
     {
      "t": "chip",
@@ -235,7 +256,6 @@
      "at": 0.4
     }
    ],
-   "fx": [],
    "es": {
     "audio": "audio/ES_07.mp3",
     "caption": "Enjuaga, *seca bien*, y conecta *el positivo primero*."
