@@ -1,0 +1,122 @@
+{
+ "scenes": [
+  {
+   "code": "fridgeBill",
+   "door": {
+    "es": "PUERTA",
+    "en": "DOOR"
+   },
+   "fridge": {
+    "es": "NEVERA",
+    "en": "FRIDGE"
+   },
+   "bill": {
+    "es": "BILLETE",
+    "en": "BILL"
+   },
+   "half": {
+    "es": "MITAD AFUERA",
+    "en": "HALF STICKING OUT"
+   },
+   "fx": [],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_02.mp3",
+    "caption": "Haz la *prueba del billete*: cierra la puerta sobre él, con la mitad *afuera*."
+   },
+   "en": {
+    "audio": "audio/EN_02.mp3",
+    "caption": "Try the *dollar bill test*: close the door on it, with half *sticking out*."
+   }
+  },
+  {
+   "code": "fridgePull",
+   "ok": {
+    "es": "SELLA BIEN",
+    "en": "SEALS TIGHT"
+   },
+   "bad": {
+    "es": "NO SELLA",
+    "en": "LEAKING"
+   },
+   "fx": [],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_03.mp3",
+    "caption": "Jálalo. Si sale *fácil*, el empaque *no está sellando*."
+   },
+   "en": {
+    "audio": "audio/EN_03.mp3",
+    "caption": "Pull it. If it slides out *easily*, the gasket *isn't sealing*."
+   }
+  },
+  {
+   "code": "warmAir",
+   "warm": {
+    "es": "AIRE CALIENTE",
+    "en": "WARM AIR"
+   },
+   "cold": {
+    "es": "FRÍO",
+    "en": "COLD"
+   },
+   "motor": {
+    "es": "MOTOR SIN DESCANSO",
+    "en": "MOTOR NEVER RESTS"
+   },
+   "bill": {
+    "es": "FACTURA",
+    "en": "BILL"
+   },
+   "fx": [],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_05.mp3",
+    "caption": "Entra *aire caliente*, el motor *no descansa*… y lo pagas en la *factura de la luz*."
+   },
+   "en": {
+    "audio": "audio/EN_05.mp3",
+    "caption": "*Warm air* gets in, the motor *never rests*… and you pay for it on your *power bill*."
+   }
+  },
+  {
+   "code": "testPoints",
+   "top": {
+    "es": "ARRIBA",
+    "en": "TOP"
+   },
+   "bottom": {
+    "es": "ABAJO",
+    "en": "BOTTOM"
+   },
+   "left": {
+    "es": "LADO",
+    "en": "SIDE"
+   },
+   "right": {
+    "es": "LADO",
+    "en": "SIDE"
+   },
+   "fx": [],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_06.mp3",
+    "caption": "Pruébalo en *varios puntos*: arriba, abajo y a los *lados*."
+   },
+   "en": {
+    "audio": "audio/EN_06.mp3",
+    "caption": "Test *several spots*: top, bottom and both *sides*."
+   }
+  }
+ ],
+ "outro": {
+  "es": [
+   "¿TE SIRVIÓ?",
+   "Síguenos para más trucos de taller"
+  ],
+  "en": [
+   "WAS THIS HELPFUL?",
+   "Follow for more bench tips"
+  ]
+ }
+}

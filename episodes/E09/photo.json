@@ -1,0 +1,98 @@
+{
+ "scenes": [
+  {
+   "code": "sliderWedge",
+   "wedge": {
+    "es": "CUÑA",
+    "en": "WEDGE"
+   },
+   "closed": {
+    "es": "DIENTES TRABADOS",
+    "en": "TEETH LOCKED"
+   },
+   "fx": [],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_03.mp3",
+    "caption": "Por dentro, el cursor es una *cuña* que va *juntando* los dientes."
+   },
+   "en": {
+    "audio": "audio/EN_03.mp3",
+    "caption": "Inside, the slider is a *wedge* that *presses* the teeth together."
+   }
+  },
+  {
+   "code": "sliderGap",
+   "plates": {
+    "es": "PLACAS ABIERTAS",
+    "en": "PLATES SPREAD"
+   },
+   "split": {
+    "es": "SE ABRE DETRÁS",
+    "en": "SPLITS BEHIND"
+   },
+   "fx": [],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_04.mp3",
+    "caption": "Con el uso, sus placas se *abren* un poquito… y ya *no aprieta*."
+   },
+   "en": {
+    "audio": "audio/EN_04.mp3",
+    "caption": "With use, its plates *spread* a tiny bit… and it *stops gripping*."
+   }
+  },
+  {
+   "code": "squeezeSides",
+   "side1": {
+    "es": "LADO 1",
+    "en": "SIDE 1"
+   },
+   "side2": {
+    "es": "LADO 2",
+    "en": "SIDE 2"
+   },
+   "soft": {
+    "es": "SUAVE · PAREJO",
+    "en": "GENTLE · EVEN"
+   },
+   "fx": [],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_06.mp3",
+    "caption": "Primero un *lado*, luego el *otro*, *parejo*."
+   },
+   "en": {
+    "audio": "audio/EN_06.mp3",
+    "caption": "First one *side*, then the *other*, *evenly*."
+   }
+  },
+  {
+   "code": "zipperLocked",
+   "ok": {
+    "es": "YA NO SE ABRE",
+    "en": "NO MORE SPLITTING"
+   },
+   "fx": [],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_08.mp3",
+    "caption": "Pruébala. Si todavía se abre, dale *otro apretón* mínimo."
+   },
+   "en": {
+    "audio": "audio/EN_08.mp3",
+    "caption": "Test it. If it still splits, give it *one more* tiny squeeze."
+   }
+  }
+ ],
+ "outro": {
+  "es": [
+   "¿TE SIRVIÓ?",
+   "Síguenos para más trucos de taller"
+  ],
+  "en": [
+   "WAS THIS HELPFUL?",
+   "Follow for more bench tips"
+  ]
+ }
+}

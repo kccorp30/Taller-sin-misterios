@@ -516,3 +516,133 @@ CODE.plugSeated = (t, d, sc) => {
   if (fill > 0) { roundRect(412, 1362, 236 * fill, 86, 10); ctx.fill(); } ctx.restore();
   bpText(Math.round(fill * 100) + ' %', 540, 1530, 46, '#5be37a');
 };
+
+// ===================== EP08 · nevera y empaque (prueba del billete) =====================
+// Vista desde arriba: puerta arriba, gabinete abajo, empaque entre los dos, billete atrapado.
+function fridgeTop(doorY, gasketOK, billX, billA = 1, cold = 1) {
+  const L = 260, R = 920, face = 1060;
+  // gabinete (interior frío)
+  ctx.save(); const g = ctx.createLinearGradient(0, face, 0, 1500); g.addColorStop(0, `rgba(120,190,255,${.35 * cold})`); g.addColorStop(1, 'rgba(120,190,255,.05)');
+  ctx.fillStyle = '#e9edf1'; ctx.fillRect(L, face, R - L, 440); ctx.fillStyle = '#16202b'; ctx.fillRect(L + 40, face + 40, R - L - 80, 400); ctx.fillStyle = g; ctx.fillRect(L + 40, face + 40, R - L - 80, 400);
+  ctx.strokeStyle = 'rgba(160,215,255,.8)'; ctx.lineWidth = 4; ctx.strokeRect(L, face, R - L, 440); ctx.restore();
+  // billete
+  if (billA > 0) { ctx.save(); ctx.globalAlpha = billA; ctx.fillStyle = '#5bbf72'; roundRect(billX, face - 7, 420, 14, 4); ctx.fill(); ctx.fillStyle = '#2f7d45'; ctx.fillRect(billX + 30, face - 3, 60, 6); ctx.restore(); }
+  // puerta + empaque
+  ctx.save(); ctx.fillStyle = '#e9edf1'; roundRect(L, doorY, R - L, 110, 12); ctx.fill(); ctx.strokeStyle = 'rgba(160,215,255,.8)'; ctx.lineWidth = 4; ctx.stroke();
+  const gh = gasketOK ? 42 : 24; ctx.fillStyle = gasketOK ? '#8a929b' : '#6b6f75';
+  for (let x = L + 30; x <= R - 30; x += 60) { ctx.beginPath(); ctx.ellipse(x, doorY + 110 + gh / 2, 34, gh / 2, 0, 0, 7); ctx.fill(); }
+  ctx.restore();
+}
+CODE.fridgeBill = (t, d, sc) => {
+  const k = ease(clamp((t - .6) / 1)), doorY = lerp(700, 908, k);
+  fridgeTop(doorY, true, lerp(-500, 60, ease(clamp(t / .6))));
+  bpText(sc.door || 'PUERTA', 590, doorY - 50, 36, '#cfe6ff', 'center', clamp(t / .4));
+  bpText(sc.fridge || 'NEVERA', 590, 1290, 40, '#cfe6ff');
+  if (t > 1.7) { const a = clamp((t - 1.7) / .3); bpLine([[160, 1100], [160, 1180]], '#F5B342', 4, a); bpText(sc.bill || 'BILLETE', 160, 1215, 34, '#F5B342', 'center', a);
+    bpText(sc.half || 'MITAD AFUERA', 540, 1620, 40, '#F5B342', 'center', clamp((t - 2.1) / .3)); }
+};
+CODE.fridgePull = (t, d, sc) => {
+  const half = d * .45, bad = t > half, u = bad ? t - half : t;
+  let bx = 60;
+  if (!bad) bx = 60 - Math.max(0, Math.sin(u * 6)) * 10 * clamp((u - .5) / .3);
+  else bx = 60 - ease(clamp((u - .5) / .9)) * 700;
+  fridgeTop(908 - (bad ? 0 : 0), !bad, bx);
+  if (bad) { ctx.save(); ctx.strokeStyle = '#ff6a5a'; ctx.setLineDash([10, 8]); ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(260, 1050); ctx.lineTo(920, 1050); ctx.stroke(); ctx.restore(); }
+  // flecha de jalón
+  const ax = 130 + (bad ? -40 * clamp((u - .5) / .9) : 0); ctx.save(); ctx.strokeStyle = '#F5B342'; ctx.fillStyle = '#F5B342'; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(ax + 120, 960); ctx.lineTo(ax, 960); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(ax - 25, 960); ctx.lineTo(ax + 5, 940); ctx.lineTo(ax + 5, 980); ctx.fill(); ctx.restore();
+  if (!bad) { checkFx(800, 760, clamp((u - .8) / .3)); bpText(sc.ok || 'SELLA BIEN', 540, 760, 46, '#5be37a', 'center', clamp((u - .8) / .3)); }
+  else { xStamp(800, 760, 1, clamp((u - 1.1) / .3)); bpText(sc.bad || 'NO SELLA', 540, 760, 46, '#ff8a7a', 'center', clamp((u - 1.1) / .3)); }
+};
+CODE.warmAir = (t, d, sc) => {
+  // nevera de frente con rendija arriba a la derecha
+  ctx.save(); ctx.fillStyle = '#e9edf1'; roundRect(300, 640, 480, 900, 24); ctx.fill(); ctx.strokeStyle = 'rgba(160,215,255,.8)'; ctx.lineWidth = 4; ctx.stroke();
+  ctx.fillStyle = '#b8c0c8'; ctx.fillRect(330, 900, 420, 6); ctx.fillRect(720, 700, 14, 150); ctx.restore();
+  // aire caliente entrando (rojo) y frío saliendo (azul)
+  for (let j = 0; j < 6; j++) { const u = (t * .6 + j / 6) % 1;
+    glow(lerp(1000, 790, u), 700 + Math.sin(u * 9 + j) * 25 + j * 18, 22, [255, 110, 80], .75 * Math.sin(u * Math.PI));
+    glow(lerp(790, 1010, u), 820 + Math.sin(u * 7 + j) * 25 + j * 12, 20, [140, 200, 255], .7 * Math.sin(u * Math.PI)); }
+  bpText(sc.warm || 'AIRE CALIENTE', 930, 610, 32, '#ff8a7a', 'center', clamp(t / .4));
+  bpText(sc.cold || 'FRÍO', 930, 960, 32, '#a0d7ff', 'center', clamp(t / .4));
+  // motor con ventilador girando
+  const mA = clamp((t - .8) / .4); ctx.save(); ctx.globalAlpha = mA; ctx.translate(540, 1420); ctx.fillStyle = '#3a4350'; roundRect(-140, -70, 280, 140, 18); ctx.fill();
+  ctx.rotate(t * 14); ctx.fillStyle = '#cfe6ff'; for (let b = 0; b < 4; b++) { ctx.rotate(Math.PI / 2); ctx.beginPath(); ctx.ellipse(0, -28, 12, 28, 0, 0, 7); ctx.fill(); } ctx.restore();
+  bpText(sc.motor || 'MOTOR SIN DESCANSO', 540, 1600, 36, '#F5B342', 'center', mA);
+  // factura que sube
+  const fA = clamp((t - d * .55) / .4); if (fA > 0) { ctx.save(); ctx.globalAlpha = fA; ctx.fillStyle = '#f4f1e8'; roundRect(130, 1150, 130, 170, 10); ctx.fill();
+    const h = 20 + 100 * ease(clamp((t - d * .55) / 1.2)); ctx.fillStyle = '#ff6a5a'; ctx.fillRect(160, 1300 - h, 70, h); ctx.restore();
+    bpText(sc.bill || 'FACTURA', 195, 1360, 30, '#ff8a7a', 'center', fA); }
+};
+CODE.testPoints = (t, d, sc) => {
+  ctx.save(); ctx.fillStyle = '#e9edf1'; roundRect(330, 640, 420, 940, 24); ctx.fill(); ctx.strokeStyle = 'rgba(160,215,255,.8)'; ctx.lineWidth = 4; ctx.stroke(); ctx.fillStyle = '#b8c0c8'; ctx.fillRect(700, 760, 14, 160); ctx.restore();
+  const P = [[540, 640, 0, sc.top || 'ARRIBA'], [540, 1580, 0, sc.bottom || 'ABAJO'], [330, 1110, 1, sc.left || 'IZQ.'], [750, 1110, 1, sc.right || 'DER.']];
+  P.forEach(([x, y, vert, lab], i) => { const a = clamp((t - .3 - i * (d - 1) / 4) / .3); if (a <= 0) return; const fail = i === 3;
+    ctx.save(); ctx.globalAlpha = a; ctx.translate(x, y); if (vert) ctx.rotate(Math.PI / 2); ctx.fillStyle = '#5bbf72'; roundRect(-70, -60, 140, 60, 6); ctx.fill(); ctx.restore();
+    const ox = vert ? (x < 540 ? -150 : 150) : 0, oy = vert ? 0 : (y < 1000 ? -110 : 110);
+    (fail ? xStamp : (xx, yy, s, aa) => checkFx(xx, yy, aa))(x + ox, y + oy, .8, a);
+    bpText(lab, x + ox, y + oy + (vert ? 80 : (y < 1000 ? -70 : 70)), 32, fail ? '#ff8a7a' : '#cfe6ff', 'center', a); });
+};
+
+// ===================== EP09 · cremallera que se abre sola =====================
+// Cremallera vertical vista de frente; el cursor está en sy. sep(y) = separación de los dientes.
+function bpTag(txt, x, y, size, col, a = 1) { if (a <= 0) return; ctx.save(); ctx.globalAlpha *= a; ctx.font = `700 ${size}px Inter, Arial, sans-serif`;
+  const w = ctx.measureText(txt).width + size; ctx.fillStyle = 'rgba(8,16,28,.88)'; roundRect(x - w / 2, y - size * .85, w, size * 1.7, size * .5); ctx.fill(); ctx.restore(); bpText(txt, x, y, size, col, 'center', a); }
+function zipperTeeth(sy, sep, y0 = 600, y1 = 1700) {
+  ctx.save();
+  for (let i = 0, y = y0; y < y1; i++, y += 26) { const s = sep(y), left = i % 2 === 0, cx = 540 + (left ? -s : s);
+    ctx.fillStyle = '#2c4a73'; ctx.fillRect(left ? cx - 120 : cx + 10, y - 13, 110, 26); // tela
+    const gr = ctx.createLinearGradient(cx - 30, 0, cx + 30, 0); gr.addColorStop(0, '#8d949c'); gr.addColorStop(.5, '#e6eaee'); gr.addColorStop(1, '#8d949c');
+    ctx.fillStyle = gr; roundRect(left ? cx - 22 : cx - 30, y - 10, 52, 20, 6); ctx.fill(); }
+  ctx.restore();
+}
+function sliderShape(sy, spread = 0, a = 1) {
+  ctx.save(); ctx.globalAlpha *= a; ctx.translate(540, sy); const w1 = 120 + spread, w2 = 80 + spread;
+  const g = ctx.createLinearGradient(-w1, 0, w1, 0); g.addColorStop(0, '#9aa2aa'); g.addColorStop(.5, '#f1f4f7'); g.addColorStop(1, '#9aa2aa');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(-w1, -90); ctx.lineTo(w1, -90); ctx.lineTo(w2, 90); ctx.lineTo(-w2, 90); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = 'rgba(160,215,255,.9)'; ctx.lineWidth = 4; ctx.stroke();
+  ctx.fillStyle = '#c3c9cf'; roundRect(-26, 60, 52, 170, 14); ctx.fill(); ctx.strokeStyle = '#6e767e'; ctx.lineWidth = 3; ctx.stroke(); ctx.fillStyle = '#16202b'; roundRect(-12, 170, 24, 40, 8); ctx.fill();
+  ctx.restore();
+}
+CODE.sliderWedge = (t, d, sc) => {
+  const sy = lerp(1500, 900, ease(clamp(t / (d - .4))));
+  zipperTeeth(sy, y => y < sy - 60 ? Math.min(110, 18 + (sy - 60 - y) * .35) : 18);
+  sliderShape(sy);
+  // cuña: flechas que empujan los dientes al centro
+  const a = clamp((t - .6) / .3); ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = '#F5B342'; ctx.lineWidth = 6;
+  [[-1], [1]].forEach(([s]) => { ctx.beginPath(); ctx.moveTo(540 + s * 230, sy - 40); ctx.lineTo(540 + s * 150, sy + 20); ctx.stroke(); }); ctx.restore();
+  bpTag(sc.wedge || 'CUÑA', 540 + 300, sy, 40, '#F5B342', a);
+  bpTag(sc.closed || 'DIENTES TRABADOS', 540, 1650, 36, '#5be37a', clamp((t - 1) / .3));
+};
+CODE.sliderGap = (t, d, sc) => {
+  const sy = lerp(1450, 950, ease(clamp(t / (d - .4)))), spread = 28 * clamp((t - .3) / .6);
+  zipperTeeth(sy, y => y < sy - 60 ? Math.min(110, 18 + (sy - 60 - y) * .35) : 18 + (spread > 20 ? Math.min(90, (y - sy - 60) * .22) : 0));
+  sliderShape(sy, spread);
+  const a = clamp((t - .6) / .3); ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = '#ff6a5a'; ctx.lineWidth = 6;
+  [-1, 1].forEach(s => { ctx.beginPath(); ctx.moveTo(540 + s * 150, sy - 120); ctx.lineTo(540 + s * 220, sy - 120); ctx.stroke(); ctx.beginPath(); ctx.moveTo(540 + s * 220, sy - 135); ctx.lineTo(540 + s * 240, sy - 120); ctx.lineTo(540 + s * 220, sy - 105); ctx.stroke(); }); ctx.restore();
+  bpTag(sc.plates || 'PLACAS ABIERTAS', 540, sy - 180, 38, '#ff8a7a', a);
+  xStamp(860, 1500, 1, clamp((t - 1.4) / .3));
+  bpTag(sc.split || 'SE ABRE DETRÁS', 540, 1720, 36, '#ff8a7a', clamp((t - 1.4) / .3));
+};
+CODE.squeezeSides = (t, d, sc) => {
+  // cursor visto de lado (dos placas unidas al frente) + mordazas del alicate
+  const step = t < d / 2 ? 0 : 1, u = (t % (d / 2)) / (d / 2), press = Math.sin(clamp((u - .15) / .6) * Math.PI);
+  [[330, 0], [750, 1]].forEach(([cx, i]) => {
+    const active = i === step, done = i < step, gap = done ? 50 : (active ? 70 - 20 * clamp((u - .15) / .35) : 70);
+    ctx.save(); ctx.translate(cx, 1050); ctx.fillStyle = '#d9dee3';
+    roundRect(-130, -gap / 2 - 36, 260, 36, 10); ctx.fill(); roundRect(-130, gap / 2, 260, 36, 10); ctx.fill(); ctx.fillRect(100, -gap / 2 - 36, 30, gap + 72);
+    ctx.fillStyle = '#16202b'; ctx.fillRect(-130, -gap / 2, 230, gap); ctx.restore();
+    if (active) { const off = 60 - 30 * press; ctx.save(); ctx.fillStyle = '#c0392b';
+      roundRect(cx - 90, 1050 - 50 - off - 120, 180, 120, 14); ctx.fill(); roundRect(cx - 90, 1050 + 50 + off, 180, 120, 14); ctx.fill(); ctx.restore(); }
+    bpText((i + 1) + '', cx, 800, 70, active || done ? '#F5B342' : 'rgba(207,230,255,.4)');
+    bpText(i ? (sc.side2 || 'LADO 2') : (sc.side1 || 'LADO 1'), cx, 1330, 38, '#cfe6ff');
+    if (done) checkFx(cx + 150, 800, 1);
+  });
+  bpText(sc.soft || 'SUAVE · PAREJO', 540, 1520, 44, '#F5B342', 'center', clamp(t / .4));
+};
+CODE.zipperLocked = (t, d, sc) => {
+  const sy = lerp(1550, 760, ease(clamp(t / (d * .7))));
+  zipperTeeth(sy, y => y < sy - 60 ? Math.min(110, 18 + (sy - 60 - y) * .35) : 18);
+  sliderShape(sy);
+  const a = clamp((t - d * .7) / .3); checkFx(860, 1300, a);
+  bpTag(sc.ok || 'YA NO SE ABRE', 540, 1720, 44, '#5be37a', a);
+};
