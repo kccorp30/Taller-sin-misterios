@@ -1,0 +1,15 @@
+{
+ "01.png": {"clip":"01","fps":24,"cam":{"from":[0.5,0.55,1.0],"to":[0.5,0.56,1.05]},"screen":[{"t":"flash","at":0.0}]},
+ "02.png": {"cam":{"from":[0.5,0.6,1.0],"to":[0.5,0.62,1.2]},
+   "fx":[{"t":"label","x":0.48,"y":0.65,"lx":0.3,"ly":0.82,"text":{"es":"FLUX","en":"FLUX"},"at":0.6}]},
+ "03.png": {"clip":"03","fps":24,"cam":{"from":[0.5,0.55,1.0],"to":[0.5,0.56,1.05]},
+   "screen":[{"t":"chip","text":{"es":"ARRASTRE","en":"DRAG SOLDERING"},"at":0.5}]},
+ "04.png": {"cam":{"from":[0.5,0.55,1.0],"to":[0.47,0.52,1.2]},
+   "fx":[{"t":"ring","x":0.5,"y":0.51,"r":0.08,"at":0.4,"col":"#ff6a5a"},
+         {"t":"label","x":0.48,"y":0.5,"lx":0.22,"ly":0.66,"text":{"es":"PUENTE","en":"BRIDGE"},"at":0.7,"col":"#ff8a7a"},
+         {"t":"label","x":0.6,"y":0.68,"lx":0.6,"ly":0.85,"text":{"es":"MALLA DESOLDADORA","en":"SOLDER WICK"},"at":1.6,"col":"#5be37a"}]},
+ "05.png": {"cam":{"from":[0.5,0.6,1.0],"to":[0.55,0.6,1.2]},
+   "fx":[{"t":"label","x":0.25,"y":0.3,"lx":0.3,"ly":0.82,"text":{"es":"ALCOHOL ISOPROPÍLICO","en":"ISOPROPYL ALCOHOL"},"at":0.6}]},
+ "06.png": {"clip":"06","fps":24,"cam":{"from":[0.5,0.55,1.0],"to":[0.5,0.56,1.05]},
+   "fx":[{"t":"check","x":0.8,"y":0.35,"at":2.0}]}
+}

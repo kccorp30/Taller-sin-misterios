@@ -1,6 +1,76 @@
 {
  "scenes": [
   {
+   "img": "01.png",
+   "clip": "01",
+   "fps": 24,
+   "cam": {
+    "from": [
+     0.5,
+     0.55,
+     1.0
+    ],
+    "to": [
+     0.5,
+     0.56,
+     1.05
+    ]
+   },
+   "screen": [
+    {
+     "t": "flash",
+     "at": 0.0
+    }
+   ],
+   "fx": [],
+   "es": {
+    "audio": "audio/ES_01.mp3",
+    "caption": "¿Soldar un chip con *pines diminutos*… sin microscopio? Es más *fácil* de lo que crees."
+   },
+   "en": {
+    "audio": "audio/EN_01.mp3",
+    "caption": "Soldering a chip with *tiny pins*… without a microscope? It's *easier* than you think."
+   }
+  },
+  {
+   "img": "02.png",
+   "cam": {
+    "from": [
+     0.5,
+     0.6,
+     1.0
+    ],
+    "to": [
+     0.5,
+     0.62,
+     1.2
+    ]
+   },
+   "fx": [
+    {
+     "t": "label",
+     "x": 0.48,
+     "y": 0.65,
+     "lx": 0.3,
+     "ly": 0.82,
+     "text": {
+      "es": "FLUX",
+      "en": "FLUX"
+     },
+     "at": 0.6
+    }
+   ],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_02.mp3",
+    "caption": "El secreto no es la *punta fina*. Es el *flux*."
+   },
+   "en": {
+    "audio": "audio/EN_02.mp3",
+    "caption": "The secret isn't a *fine tip*. It's *flux*."
+   }
+  },
+  {
    "code": "tackCorner",
    "corner": {
     "es": "1 ESQUINA",
@@ -36,6 +106,42 @@
    "en": {
     "audio": "audio/EN_04.mp3",
     "caption": "Now cover the pins with *plenty of flux*."
+   }
+  },
+  {
+   "img": "03.png",
+   "clip": "03",
+   "fps": 24,
+   "cam": {
+    "from": [
+     0.5,
+     0.55,
+     1.0
+    ],
+    "to": [
+     0.5,
+     0.56,
+     1.05
+    ]
+   },
+   "screen": [
+    {
+     "t": "chip",
+     "text": {
+      "es": "ARRASTRE",
+      "en": "DRAG SOLDERING"
+     },
+     "at": 0.5
+    }
+   ],
+   "fx": [],
+   "es": {
+    "audio": "audio/ES_05.mp3",
+    "caption": "Pon una gota de estaño en la punta y *arrástrala* despacio por la fila."
+   },
+   "en": {
+    "audio": "audio/EN_05.mp3",
+    "caption": "Put a bead of solder on the tip and *drag it* slowly along the row."
    }
   },
   {
@@ -82,6 +188,138 @@
    "en": {
     "audio": "audio/EN_07.mp3",
     "caption": "So each pin takes *just what it needs*, and the rest rides along with the tip."
+   }
+  },
+  {
+   "img": "04.png",
+   "cam": {
+    "from": [
+     0.5,
+     0.55,
+     1.0
+    ],
+    "to": [
+     0.47,
+     0.52,
+     1.2
+    ]
+   },
+   "fx": [
+    {
+     "t": "ring",
+     "x": 0.5,
+     "y": 0.51,
+     "r": 0.08,
+     "at": 0.4,
+     "col": "#ff6a5a"
+    },
+    {
+     "t": "label",
+     "x": 0.48,
+     "y": 0.5,
+     "lx": 0.22,
+     "ly": 0.66,
+     "text": {
+      "es": "PUENTE",
+      "en": "BRIDGE"
+     },
+     "at": 0.7,
+     "col": "#ff8a7a"
+    },
+    {
+     "t": "label",
+     "x": 0.6,
+     "y": 0.68,
+     "lx": 0.6,
+     "ly": 0.85,
+     "text": {
+      "es": "MALLA DESOLDADORA",
+      "en": "SOLDER WICK"
+     },
+     "at": 1.6,
+     "col": "#5be37a"
+    }
+   ],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_08.mp3",
+    "caption": "¿Quedó un *puente*? Más flux y vuelve a pasar… o usa *malla desoldadora*."
+   },
+   "en": {
+    "audio": "audio/EN_08.mp3",
+    "caption": "Got a *bridge*? More flux and pass again… or use *solder wick*."
+   }
+  },
+  {
+   "img": "05.png",
+   "cam": {
+    "from": [
+     0.5,
+     0.6,
+     1.0
+    ],
+    "to": [
+     0.55,
+     0.6,
+     1.2
+    ]
+   },
+   "fx": [
+    {
+     "t": "label",
+     "x": 0.25,
+     "y": 0.3,
+     "lx": 0.3,
+     "ly": 0.82,
+     "text": {
+      "es": "ALCOHOL ISOPROPÍLICO",
+      "en": "ISOPROPYL ALCOHOL"
+     },
+     "at": 0.6
+    }
+   ],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_09.mp3",
+    "caption": "Limpia el flux con *alcohol isopropílico*… y revisa con *lupa*."
+   },
+   "en": {
+    "audio": "audio/EN_09.mp3",
+    "caption": "Clean off the flux with *isopropyl alcohol*… and inspect with a *magnifier*."
+   }
+  },
+  {
+   "img": "06.png",
+   "clip": "06",
+   "fps": 24,
+   "cam": {
+    "from": [
+     0.5,
+     0.55,
+     1.0
+    ],
+    "to": [
+     0.5,
+     0.56,
+     1.05
+    ]
+   },
+   "fx": [
+    {
+     "t": "check",
+     "x": 0.8,
+     "y": 0.35,
+     "at": 2.0
+    }
+   ],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_10.mp3",
+    "caption": "Listo: *48 pines* en *un minuto*. Lo difícil, *fácil*."
+   },
+   "en": {
+    "audio": "audio/EN_10.mp3",
+    "caption": "Done: *48 pins* in *one minute*. Hard made *easy*."
    }
   }
  ],
