@@ -33,6 +33,7 @@ for sc in spec["scenes"]:
         for f, n in zip(fr, s["frames"]): imgs[n] = b64(f, "image/jpeg")
     elif sc.get("img"): imgs[sc["img"]] = b64(os.path.join(epdir, "img", sc["img"]), "image/png")
 cfg = dict(brand=BRAND[lang][0], brand2=BRAND[lang][1], outro=spec["outro"][lang], scenes=scenes, dur=t + OUTRO)
+if spec.get("tTitle"): cfg["tTitle"] = spec["tTitle"][lang]
 if spec.get("brand"): cfg.update(brand=spec["brand"][0], brand2=spec["brand"][1], noLogo=True, kcc=spec.get("outro_style")=="kcc", contact=spec.get("contact",""))
 with sync_playwright() as p:
     b = p.chromium.launch(args=["--disable-gpu"]); pg = b.new_page(viewport={"width":1080,"height":1920})

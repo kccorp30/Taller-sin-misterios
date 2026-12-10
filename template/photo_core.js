@@ -39,6 +39,7 @@ function drawScene(i, lt, alpha, shake) {
     (sc.fx || []).forEach(f => FX[f.t] && FX[f.t](f, lt, d, iw, ih, s));
   });
   sc._map = withCam.last;
+  if (sc.overlay && window.CODE && CODE[sc.overlay]) { ctx.save(); CODE[sc.overlay](lt, d, sc); ctx.restore(); }
   ctx.restore();
 }
 

@@ -1,0 +1,311 @@
+{
+ "scenes": [
+  {
+   "img": "01.png",
+   "cam": {
+    "from": [
+     0.5,
+     0.55,
+     1
+    ],
+    "to": [
+     0.5,
+     0.5,
+     1.2
+    ]
+   },
+   "screen": [
+    {
+     "t": "flash",
+     "at": 0
+    }
+   ],
+   "fx": [
+    {
+     "t": "label",
+     "x": 0.5,
+     "y": 0.5,
+     "lx": 0.3,
+     "ly": 0.72,
+     "text": {
+      "es": "¡CALIENTE!",
+      "en": "TOO HOT!"
+     },
+     "at": 0.8,
+     "col": "#ff8a7a"
+    }
+   ],
+   "es": {
+    "audio": "audio/ES_01.mp3",
+    "caption": "¿Tu celular *no carga* en el cargador inalámbrico… o se *calienta muchísimo*?"
+   },
+   "en": {
+    "audio": "audio/EN_01.mp3",
+    "caption": "Your phone *won't charge* on the wireless pad… or it gets *really hot*?"
+   }
+  },
+  {
+   "img": "02.png",
+   "clip": "02",
+   "fps": 24,
+   "cam": {
+    "from": [
+     0.5,
+     0.5,
+     1
+    ],
+    "to": [
+     0.5,
+     0.5,
+     1.02
+    ]
+   },
+   "overlay": "teslaTitle",
+   "fx": [],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_02.mp3",
+    "caption": "La respuesta la encontró un hombre hace *más de cien años*… fabricando *rayos*."
+   },
+   "en": {
+    "audio": "audio/EN_02.mp3",
+    "caption": "The answer was found by a man *over a hundred years ago*… while making *lightning*."
+   }
+  },
+  {
+   "img": "03.png",
+   "clip": "03",
+   "fps": 24,
+   "cam": {
+    "from": [
+     0.5,
+     0.5,
+     1
+    ],
+    "to": [
+     0.5,
+     0.5,
+     1.02
+    ]
+   },
+   "screen": [
+    {
+     "t": "chip",
+     "text": {
+      "es": "SIN CABLES · 1891",
+      "en": "NO WIRES · 1891"
+     },
+     "at": 0.6
+    }
+   ],
+   "fx": [],
+   "es": {
+    "audio": "audio/ES_03.mp3",
+    "caption": "*Nikola Tesla* encendía bombillos *sin ningún cable*, usando campos magnéticos."
+   },
+   "en": {
+    "audio": "audio/EN_03.mp3",
+    "caption": "*Nikola Tesla* lit up lamps *without a single wire*, using magnetic fields."
+   }
+  },
+  {
+   "code": "coilField",
+   "tx": {
+    "es": "BOBINA DEL CARGADOR",
+    "en": "CHARGER COIL"
+   },
+   "rx": {
+    "es": "BOBINA DEL CELULAR",
+    "en": "PHONE COIL"
+   },
+   "fx": [],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_04.mp3",
+    "caption": "Tu cargador hace lo mismo: una *bobina* crea un campo… y *otra bobina* dentro de tu celular lo recibe."
+   },
+   "en": {
+    "audio": "audio/EN_04.mp3",
+    "caption": "Your charger does the same: one *coil* creates a field… and *another coil* inside your phone picks it up."
+   }
+  },
+  {
+   "code": "coilAlign",
+   "mm": {
+    "es": "ALCANCE: POCOS MILÍMETROS",
+    "en": "RANGE: A FEW MILLIMETERS"
+   },
+   "bad": {
+    "es": "DESCENTRADO",
+    "en": "OFF-CENTER"
+   },
+   "ok": {
+    "es": "CENTRADO = CARGA",
+    "en": "CENTERED = CHARGING"
+   },
+   "fx": [],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_05.mp3",
+    "caption": "Pero ese campo solo alcanza *unos milímetros*… y las bobinas tienen que quedar *centradas*."
+   },
+   "en": {
+    "audio": "audio/EN_05.mp3",
+    "caption": "But that field only reaches *a few millimeters*… and the coils have to *line up*."
+   }
+  },
+  {
+   "img": "04.png",
+   "cam": {
+    "from": [
+     0.5,
+     0.5,
+     1
+    ],
+    "to": [
+     0.54,
+     0.47,
+     1.25
+    ]
+   },
+   "fx": [
+    {
+     "t": "ring",
+     "x": 0.54,
+     "y": 0.47,
+     "r": 0.12,
+     "at": 0.5,
+     "col": "#ff8a7a"
+    },
+    {
+     "t": "label",
+     "x": 0.54,
+     "y": 0.52,
+     "lx": 0.32,
+     "ly": 0.74,
+     "text": {
+      "es": "PLACA DE METAL",
+      "en": "METAL PLATE"
+     },
+     "at": 0.9,
+     "col": "#ff8a7a"
+    }
+   ],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_06.mp3",
+    "caption": "Si tu forro tiene una *placa de metal*, el campo *calienta el metal*… en vez de cargar."
+   },
+   "en": {
+    "audio": "audio/EN_06.mp3",
+    "caption": "If your case has a *metal plate*, the field *heats the metal*… instead of charging."
+   }
+  },
+  {
+   "img": "05.png",
+   "cam": {
+    "from": [
+     0.5,
+     0.6,
+     1
+    ],
+    "to": [
+     0.5,
+     0.6,
+     1.15
+    ]
+   },
+   "screen": [
+    {
+     "t": "chip",
+     "text": {
+      "es": "CENTRADO · SIN FORRO GRUESO",
+      "en": "CENTERED · NO THICK CASE"
+     },
+     "at": 0.5
+    }
+   ],
+   "fx": [],
+   "es": {
+    "audio": "audio/ES_07.mp3",
+    "caption": "La solución: *centra el celular*, quita *forros gruesos o con metal*… y no lo cargues *debajo de la almohada*."
+   },
+   "en": {
+    "audio": "audio/EN_07.mp3",
+    "caption": "The fix: *center your phone*, remove *thick or metal cases*… and never charge it *under your pillow*."
+   }
+  },
+  {
+   "img": "06.png",
+   "cam": {
+    "from": [
+     0.5,
+     0.6,
+     1
+    ],
+    "to": [
+     0.5,
+     0.45,
+     1.15
+    ]
+   },
+   "fx": [],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_08.mp3",
+    "caption": "Tesla soñaba con *energía sin cables* para todo el mundo… y estuvo *muy cerca*."
+   },
+   "en": {
+    "audio": "audio/EN_08.mp3",
+    "caption": "Tesla dreamed of *wireless power* for the whole world… and he came *very close*."
+   }
+  },
+  {
+   "code": "nextEp",
+   "next": {
+    "es": "PRÓXIMO EPISODIO",
+    "en": "NEXT EPISODE"
+   },
+   "ac": {
+    "es": "ALTERNA",
+    "en": "AC"
+   },
+   "dc": {
+    "es": "CONTINUA",
+    "en": "DC"
+   },
+   "fx": [],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_09.mp3",
+    "caption": "Próximo episodio: ¿por qué tu enchufe y tu celular usan *corrientes distintas*?"
+   },
+   "en": {
+    "audio": "audio/EN_09.mp3",
+    "caption": "Next episode: why do your outlet and your phone use *different kinds of current*?"
+   }
+  }
+ ],
+ "tTitle": {
+  "es": [
+   "TESLA",
+   "EN TU CASA",
+   "EPISODIO 1 · EL CARGADOR SIN CABLES"
+  ],
+  "en": [
+   "TESLA",
+   "IN YOUR HOME",
+   "EPISODE 1 · THE WIRELESS CHARGER"
+  ]
+ },
+ "outro": {
+  "es": [
+   "¿QUÉ INVENTO EXPLICAMOS?",
+   "Déjalo en comentarios"
+  ],
+  "en": [
+   "WHICH INVENTION NEXT?",
+   "Tell us in the comments"
+  ]
+ }
+}

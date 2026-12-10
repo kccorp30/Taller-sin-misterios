@@ -783,3 +783,76 @@ CODE.battVolt = (t, d, sc) => {
   if (good) { checkFx(800, 716, clamp((t - 1.2) / .3)); bpTag(sc.full || 'CARGADA', 540, 1560, 40, '#5be37a', clamp((t - 1.2) / .3)); }
   else { xStamp(800, 716, 1, clamp((t - d * .5 - 1.2) / .3)); bpTag(sc.low || 'MENOS DE 12,4 V → CÁRGALA', 540, 1560, 38, '#ff8a7a', clamp((t - d * .5 - 1) / .3)); }
 };
+
+// ===== TESLA EN TU CASA =====
+function teslaGrain(t) { ctx.save(); for (let i = 0; i < 160; i++) { const r = rnd(Math.floor(t * 24) * 997 + i); ctx.fillStyle = `rgba(255,255,255,${.05 * rnd(i * 13 + Math.floor(t * 24))})`; ctx.fillRect(r * W, rnd(i * 7 + Math.floor(t * 24) * 3) * H, 2, 2); } ctx.restore(); }
+function coil3D(cx, cy, R, turns, col, a = 1, tilt = .32) { // bobina plana vista en perspectiva
+  ctx.save(); ctx.globalAlpha *= a;
+  for (let i = turns; i >= 1; i--) { const r = R * i / turns;
+    ctx.strokeStyle = col; ctx.lineWidth = 7; ctx.beginPath(); ctx.ellipse(cx, cy, r, r * tilt, 0, 0, 7); ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,230,190,.35)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(cx, cy - 2, r, r * tilt, 0, Math.PI, 2 * Math.PI); ctx.stroke(); }
+  ctx.restore();
+}
+function fieldLines(cx, y0, y1, R, t, k = 1, col = [90, 200, 255]) {
+  for (let j = 0; j < 5; j++) { const r = R * (.3 + j * .17), ph = (t * 1.6 + j * .2) % 1;
+    ctx.save(); ctx.globalAlpha = k * (.25 + .5 * Math.sin(ph * Math.PI)); ctx.strokeStyle = `rgb(${col})`; ctx.lineWidth = 4;
+    ctx.shadowColor = `rgb(${col})`; ctx.shadowBlur = 20;
+    [-1, 1].forEach(s => { ctx.beginPath(); ctx.moveTo(cx + s * r * .2, y0); ctx.bezierCurveTo(cx + s * r * 1.4, y0, cx + s * r * 1.4, y1, cx + s * r * .2, y1); ctx.stroke(); });
+    ctx.restore(); }
+}
+CODE.teslaTitle = (t, d) => { // título sobre el clip del laboratorio
+  const a = clamp((t - .3) / .6) * (1 - clamp((t - d + .5) / .5));
+  ctx.save(); ctx.fillStyle = `rgba(0,0,0,${.45 * a})`; ctx.fillRect(0, 1180, W, 420);
+  ctx.globalAlpha = a; ctx.textAlign = 'center'; ctx.shadowColor = '#9a7bff'; ctx.shadowBlur = 40;
+  ctx.font = '900 104px Inter, Arial, sans-serif'; ctx.fillStyle = '#f4efff';
+  const sc = 1 + .06 * (1 - ease(clamp(t / 1.5)));
+  ctx.translate(540, 1360); ctx.scale(sc, sc); ctx.fillText(CFG.tTitle[0], 0, 0); ctx.fillText(CFG.tTitle[1], 0, 110);
+  ctx.shadowBlur = 0; ctx.font = '600 38px Inter, Arial, sans-serif'; ctx.fillStyle = '#c9b8ff'; ctx.fillText(CFG.tTitle[2], 0, 190);
+  ctx.restore(); teslaGrain(t);
+};
+CODE.coilField = (t, d, sc) => {
+  const cx = 540, top = 900, bot = 1260, k = ease(clamp(t / .8));
+  coil3D(cx, bot, 260, 7, '#c97a3a', k);
+  ctx.save(); ctx.globalAlpha = .9 * clamp((t - 1) / .5); coil3D(cx, top, 200, 6, '#d9a05a', 1); ctx.restore();
+  const on = clamp((t - .6) / .6); fieldLines(cx, bot - 30, top + 30, 300, t, on);
+  glow(cx, bot, 120, [255, 150, 60], .35 * on);
+  if (t > 2) glow(cx, top, 90, [90, 200, 255], .5 * clamp((t - 2) / .5) * (.7 + .3 * Math.sin(t * 8)));
+  bpTag(sc.tx || 'BOBINA DEL CARGADOR', cx, 1440, 38, '#F5B342', clamp((t - .4) / .3));
+  bpTag(sc.rx || 'BOBINA DEL CELULAR', cx, 720, 38, '#5ac8ff', clamp((t - 1.4) / .3));
+  teslaGrain(t);
+};
+CODE.coilAlign = (t, d, sc) => {
+  const cx = 540, bot = 1250, half = d / 2, good = t > half;
+  const off = good ? lerp(230, 0, ease(clamp((t - half) / 1))) : 230;
+  coil3D(cx, bot, 240, 6, '#c97a3a');
+  coil3D(cx + off, 1000, 190, 5, '#d9a05a');
+  const k = good ? clamp((t - half - .8) / .5) : .15 + .1 * Math.sin(t * 10);
+  fieldLines(cx + off / 2, bot - 30, 1030, 260, t, k);
+  bpTag(sc.mm || 'ALCANCE: POCOS MILÍMETROS', 540, 700, 36, '#cfe6ff', clamp(t / .4));
+  if (!good) { xStamp(860, 880, 1, clamp((t - .8) / .3)); bpTag(sc.bad || 'DESCENTRADO', 540, 1450, 42, '#ff8a7a', clamp((t - .8) / .3)); }
+  else { checkFx(860, 880, clamp((t - half - 1) / .3)); bpTag(sc.ok || 'CENTRADO = CARGA', 540, 1450, 42, '#5be37a', clamp((t - half - 1) / .3)); }
+  teslaGrain(t);
+};
+CODE.metalHeat = (t, d, sc) => {
+  const cx = 540, bot = 1250, h = ease(clamp((t - .8) / (d - 1.5)));
+  coil3D(cx, bot, 240, 6, '#c97a3a'); fieldLines(cx, bot - 30, 1010, 260, t, .8);
+  ctx.save(); ctx.fillStyle = `rgb(${lerp(150, 255, h)},${lerp(155, 90, h)},${lerp(165, 40, h)})`; ctx.shadowColor = '#ff5a2a'; ctx.shadowBlur = 60 * h;
+  ctx.beginPath(); ctx.ellipse(cx, 1000, 170, 52, 0, 0, 7); ctx.fill(); ctx.restore();
+  for (let i = 0; i < 7; i++) { const u = (t * .5 + i / 7) % 1; ctx.save(); ctx.globalAlpha = h * .5 * Math.sin(u * Math.PI); ctx.strokeStyle = '#ddd'; ctx.lineWidth = 6;
+    ctx.beginPath(); const x = cx - 120 + i * 40; ctx.moveTo(x, 960 - u * 260); ctx.quadraticCurveTo(x + 30 * Math.sin(u * 9), 930 - u * 300, x, 900 - u * 340); ctx.stroke(); ctx.restore(); }
+  bpTag(sc.plate || 'PLACA DE METAL', cx, 1440, 40, '#cfd6de', clamp(t / .4));
+  bpTag(sc.hot || 'SE CALIENTA · NO CARGA', cx, 700, 40, '#ff8a7a', clamp((t - 1.5) / .3));
+  teslaGrain(t);
+};
+CODE.nextEp = (t, d, sc) => {
+  ctx.save(); ctx.fillStyle = '#05040a'; ctx.fillRect(0, 0, W, H);
+  // corriente alterna vs continua
+  const a = clamp((t - .3) / .5); ctx.globalAlpha = a; ctx.lineWidth = 8; ctx.shadowBlur = 25;
+  ctx.strokeStyle = ctx.shadowColor = '#9a7bff'; ctx.beginPath();
+  for (let x = 120; x <= 960; x += 6) { const y = 900 + 90 * Math.sin((x - 120) / 70 - t * 4); x == 120 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); } ctx.stroke();
+  ctx.strokeStyle = ctx.shadowColor = '#5ac8ff'; ctx.beginPath(); ctx.moveTo(120, 1120); ctx.lineTo(960, 1120); ctx.stroke();
+  ctx.shadowBlur = 0; ctx.textAlign = 'center'; ctx.fillStyle = '#c9b8ff'; ctx.font = '700 40px Inter, Arial, sans-serif';
+  ctx.fillText(sc.next || 'PRÓXIMO EPISODIO', 540, 640);
+  ctx.fillStyle = '#fff'; ctx.font = '900 64px Inter, Arial, sans-serif'; ctx.fillText(sc.ac || 'ALTERNA', 540, 800); ctx.fillText(sc.dc || 'CONTINUA', 540, 1230);
+  ctx.restore(); teslaGrain(t);
+};
