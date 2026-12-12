@@ -60,6 +60,16 @@ for k,(a,d) in enumerate(parts):
     inputs += ["-i", a]; filt.append(f"[{k}:a]aresample=44100,aformat=channel_layouts=stereo,apad,atrim=0:{d:.3f}[a{k}]")
 n = len(parts); filt.append("".join(f"[a{k}]" for k in range(n)) + f"concat=n={n}:v=0:a=1,apad,atrim=0:{cfg['dur']:.3f}[aout]")
 wav = os.path.join(out,"voz.wav"); subprocess.check_call(["ffmpeg","-v","error","-y",*inputs,"-filter_complex",";".join(filt),"-map","[aout]",wav])
+if spec.get("sfx"):   # efectos de sonido debajo de la voz: [{"file","scene","at","vol"}]
+    ins, fl = ["-i", wav], []
+    for k, fx in enumerate(spec["sfx"], 1):
+        st = scenes[fx["scene"]]["s"] + fx.get("at", 0)
+        ins += ["-i", os.path.join(epdir, fx["file"])]
+        fl.append(f"[{k}:a]aresample=44100,aformat=channel_layouts=stereo,volume={fx.get('vol',0.5)},adelay={int(st*1000)}|{int(st*1000)}[s{k}]")
+    n2 = len(spec["sfx"]) + 1
+    fl.append("[0:a]" + "".join(f"[s{k}]" for k in range(1, n2)) + f"amix=inputs={n2}:duration=first:normalize=0[m]")
+    wav2 = os.path.join(out, "mix.wav")
+    subprocess.check_call(["ffmpeg","-v","error","-y",*ins,"-filter_complex",";".join(fl),"-map","[m]",wav2]); wav = wav2
 final = os.path.join(epdir,"out",f"{ep}_{lang.upper()}.mp4")
 subprocess.check_call(["ffmpeg","-v","error","-y","-f","concat","-safe","0","-i",lst,"-i",wav,"-map","0:v","-map","1:a","-c:v","copy","-c:a","aac","-b:a","192k","-movflags","+faststart",final])
 print("LISTO:", final)

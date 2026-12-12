@@ -1,0 +1,269 @@
+{
+ "scenes": [
+  {
+   "img": "01.png",
+   "clip": "01",
+   "fps": 24,
+   "cam": {
+    "from": [
+     0.5,
+     0.5,
+     1
+    ],
+    "to": [
+     0.5,
+     0.5,
+     1.02
+    ]
+   },
+   "screen": [
+    {
+     "t": "flash",
+     "at": 0
+    },
+    {
+     "t": "chip",
+     "text": {
+      "es": "MALLA PARA DESOLDAR",
+      "en": "DESOLDERING BRAID"
+     },
+     "at": 0.2
+    }
+   ],
+   "fx": [],
+   "es": {
+    "audio": "audio/ES_01.mp3",
+    "caption": "¡Así se quita el estaño como un *profesional*!"
+   },
+   "en": {
+    "audio": "audio/EN_01.mp3",
+    "caption": "This is how *pros* remove solder!"
+   }
+  },
+  {
+   "img": "02.png",
+   "clip": "02",
+   "fps": 24,
+   "cam": {
+    "from": [
+     0.5,
+     0.5,
+     1
+    ],
+    "to": [
+     0.5,
+     0.5,
+     1.02
+    ]
+   },
+   "fx": [],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_02.mp3",
+    "caption": "Esto es *malla para desoldar*: hilos de cobre trenzados."
+   },
+   "en": {
+    "audio": "audio/EN_02.mp3",
+    "caption": "This is *desoldering braid*: woven copper strands."
+   }
+  },
+  {
+   "img": "03.png",
+   "clip": "03",
+   "fps": 24,
+   "cam": {
+    "from": [
+     0.5,
+     0.5,
+     1
+    ],
+    "to": [
+     0.5,
+     0.5,
+     1.02
+    ]
+   },
+   "fx": [],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_03.mp3",
+    "caption": "Ponle un poquito de *flux* a la punta."
+   },
+   "en": {
+    "audio": "audio/EN_03.mp3",
+    "caption": "Add a little *flux* to the tip."
+   }
+  },
+  {
+   "img": "04.png",
+   "clip": "04",
+   "fps": 24,
+   "cam": {
+    "from": [
+     0.5,
+     0.5,
+     1
+    ],
+    "to": [
+     0.5,
+     0.5,
+     1.02
+    ]
+   },
+   "fx": [],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_04.mp3",
+    "caption": "Apóyala sobre el estaño, y *calienta encima* con el cautín."
+   },
+   "en": {
+    "audio": "audio/EN_04.mp3",
+    "caption": "Lay it on the solder, and *heat it from above* with your iron."
+   }
+  },
+  {
+   "img": "01.png",
+   "clip": "01b",
+   "fps": 24,
+   "cam": {
+    "from": [
+     0.5,
+     0.5,
+     1.05
+    ],
+    "to": [
+     0.5,
+     0.5,
+     1.15
+    ]
+   },
+   "fx": [],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_05.mp3",
+    "caption": "El estaño se derrite… y la malla lo *chupa como una esponja*."
+   },
+   "en": {
+    "audio": "audio/EN_05.mp3",
+    "caption": "The solder melts… and the braid *soaks it up like a sponge*."
+   }
+  },
+  {
+   "img": "05.png",
+   "clip": "05",
+   "fps": 24,
+   "cam": {
+    "from": [
+     0.5,
+     0.5,
+     1
+    ],
+    "to": [
+     0.5,
+     0.5,
+     1.02
+    ]
+   },
+   "fx": [],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_06.mp3",
+    "caption": "Corta la *punta usada*, y repite si hace falta."
+   },
+   "en": {
+    "audio": "audio/EN_06.mp3",
+    "caption": "Snip off the *used tip*, and repeat if needed."
+   }
+  },
+  {
+   "img": "06.png",
+   "clip": "06",
+   "fps": 24,
+   "cam": {
+    "from": [
+     0.5,
+     0.5,
+     1
+    ],
+    "to": [
+     0.5,
+     0.5,
+     1.02
+    ]
+   },
+   "screen": [
+    {
+     "t": "chip",
+     "text": {
+      "es": "✓ SIN PUENTES",
+      "en": "✓ NO BRIDGES"
+     },
+     "at": 0.4
+    }
+   ],
+   "fx": [],
+   "es": {
+    "audio": "audio/ES_07.mp3",
+    "caption": "Pads *limpios*, listos para soldar otra vez."
+   },
+   "en": {
+    "audio": "audio/EN_07.mp3",
+    "caption": "*Clean pads*, ready to solder again."
+   }
+  }
+ ],
+ "sfx": [
+  {
+   "file": "sfx/sizzle.mp3",
+   "scene": 0,
+   "at": 0,
+   "vol": 0.55
+  },
+  {
+   "file": "sfx/spool.mp3",
+   "scene": 1,
+   "at": 0.1,
+   "vol": 0.45
+  },
+  {
+   "file": "sfx/flux.mp3",
+   "scene": 2,
+   "at": 0.3,
+   "vol": 0.5
+  },
+  {
+   "file": "sfx/sizzle.mp3",
+   "scene": 3,
+   "at": 1.2,
+   "vol": 0.4
+  },
+  {
+   "file": "sfx/sizzle.mp3",
+   "scene": 4,
+   "at": 0,
+   "vol": 0.5
+  },
+  {
+   "file": "sfx/snip.mp3",
+   "scene": 5,
+   "at": 0.6,
+   "vol": 0.7
+  },
+  {
+   "file": "sfx/chime.mp3",
+   "scene": 6,
+   "at": 0.3,
+   "vol": 0.45
+  }
+ ],
+ "outro": {
+  "es": [
+   "¿TE SIRVIÓ?",
+   "Síguenos para más trucos de taller"
+  ],
+  "en": [
+   "WAS THIS HELPFUL?",
+   "Follow for more bench tips"
+  ]
+ }
+}
