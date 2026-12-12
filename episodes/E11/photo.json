@@ -1,0 +1,278 @@
+{
+ "scenes": [
+  {
+   "img": "01.png",
+   "clip": "01",
+   "fps": 24,
+   "cam": {
+    "from": [
+     0.5,
+     0.5,
+     1
+    ],
+    "to": [
+     0.5,
+     0.5,
+     1.02
+    ]
+   },
+   "screen": [
+    {
+     "t": "flash",
+     "at": 0
+    }
+   ],
+   "fx": [],
+   "es": {
+    "audio": "audio/ES_01.mp3",
+    "caption": "¡Aprende a reparar *pistas rotas* como un *profesional*!"
+   },
+   "en": {
+    "audio": "audio/EN_01.mp3",
+    "caption": "Learn to repair *broken traces* like a *pro*!"
+   }
+  },
+  {
+   "code": "traceRepair",
+   "mode": "flow",
+   "a": {
+    "es": "PISTA DE COBRE",
+    "en": "COPPER TRACE"
+   },
+   "b": {
+    "es": "LLEVA LA CORRIENTE",
+    "en": "CARRIES THE CURRENT"
+   },
+   "fx": [],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_02.mp3",
+    "caption": "Una *pista* es el cable de cobre que lleva la *corriente* en la placa."
+   },
+   "en": {
+    "audio": "audio/EN_02.mp3",
+    "caption": "A *trace* is the copper wire that carries the *current* across the board."
+   }
+  },
+  {
+   "code": "traceRepair",
+   "mode": "broken",
+   "a": {
+    "es": "PISTA CORTADA",
+    "en": "BROKEN TRACE"
+   },
+   "b": {
+    "es": "LA CORRIENTE NO PASA",
+    "en": "NO CURRENT"
+   },
+   "fx": [],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_03.mp3",
+    "caption": "Con una lupa la ves: el cobre está *cortado*, y la corriente *ya no pasa*."
+   },
+   "en": {
+    "audio": "audio/EN_03.mp3",
+    "caption": "Under a magnifier you can see it: the copper is *cut*, and the current *can't get through*."
+   }
+  },
+  {
+   "img": "02.png",
+   "cam": {
+    "from": [
+     0.5,
+     0.55,
+     1
+    ],
+    "to": [
+     0.5,
+     0.56,
+     1.2
+    ]
+   },
+   "fx": [
+    {
+     "t": "label",
+     "x": 0.5,
+     "y": 0.56,
+     "lx": 0.3,
+     "ly": 0.76,
+     "text": {
+      "es": "COBRE BRILLANTE",
+      "en": "SHINY COPPER"
+     },
+     "at": 1.2,
+     "col": "#F5B342"
+    }
+   ],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_04.mp3",
+    "caption": "Primero, raspa con una cuchilla el *barniz verde* en los dos extremos, hasta ver el *cobre brillante*."
+   },
+   "en": {
+    "audio": "audio/EN_04.mp3",
+    "caption": "First, scrape the *green coating* off both ends with a blade, until you see *shiny copper*."
+   }
+  },
+  {
+   "img": "03.png",
+   "cam": {
+    "from": [
+     0.5,
+     0.5,
+     1
+    ],
+    "to": [
+     0.45,
+     0.48,
+     1.2
+    ]
+   },
+   "fx": [],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_05.mp3",
+    "caption": "Ponle un poquito de *estaño* a cada extremo."
+   },
+   "en": {
+    "audio": "audio/EN_05.mp3",
+    "caption": "Add a tiny bit of *solder* to each end."
+   }
+  },
+  {
+   "img": "04.png",
+   "cam": {
+    "from": [
+     0.5,
+     0.55,
+     1
+    ],
+    "to": [
+     0.5,
+     0.56,
+     1.2
+    ]
+   },
+   "fx": [
+    {
+     "t": "label",
+     "x": 0.5,
+     "y": 0.55,
+     "lx": 0.3,
+     "ly": 0.72,
+     "text": {
+      "es": "HILO DE COBRE",
+      "en": "COPPER STRAND"
+     },
+     "at": 1,
+     "col": "#F5B342"
+    }
+   ],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_06.mp3",
+    "caption": "Ahora, un *hilo de cobre* finito: puede ser un *pelito de un cable viejo*."
+   },
+   "en": {
+    "audio": "audio/EN_06.mp3",
+    "caption": "Now grab a *thin copper wire*: a single strand from an *old cable* works."
+   }
+  },
+  {
+   "img": "05.png",
+   "clip": "05",
+   "fps": 24,
+   "cam": {
+    "from": [
+     0.5,
+     0.5,
+     1
+    ],
+    "to": [
+     0.5,
+     0.5,
+     1.02
+    ]
+   },
+   "fx": [],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_07.mp3",
+    "caption": "Lo apoyas sobre los dos extremos y lo *sueldas*: primero un lado, y luego el otro."
+   },
+   "en": {
+    "audio": "audio/EN_07.mp3",
+    "caption": "Lay it across both ends and *solder it*: one side first, then the other."
+   }
+  },
+  {
+   "img": "06.png",
+   "clip": "06",
+   "fps": 24,
+   "cam": {
+    "from": [
+     0.5,
+     0.5,
+     1
+    ],
+    "to": [
+     0.5,
+     0.5,
+     1.02
+    ]
+   },
+   "screen": [
+    {
+     "t": "chip",
+     "text": {
+      "es": "¡PIIIP! = HAY CONTINUIDAD",
+      "en": "BEEP! = CONTINUITY"
+     },
+     "at": 0.8
+    }
+   ],
+   "fx": [],
+   "es": {
+    "audio": "audio/ES_08.mp3",
+    "caption": "Con el multímetro en *continuidad*: si *pita*, la corriente vuelve a pasar."
+   },
+   "en": {
+    "audio": "audio/EN_08.mp3",
+    "caption": "Set your multimeter to *continuity*: if it *beeps*, the current flows again."
+   }
+  },
+  {
+   "code": "traceRepair",
+   "mode": "fixed",
+   "a": {
+    "es": "PUENTE + ESMALTE",
+    "en": "BRIDGE + NAIL POLISH"
+   },
+   "b": {
+    "es": "LA PLACA REVIVE",
+    "en": "BOARD IS BACK"
+   },
+   "fx": [],
+   "screen": [],
+   "es": {
+    "audio": "audio/ES_09.mp3",
+    "caption": "Cúbrelo con *esmalte de uñas transparente*… y listo: la placa *revive*."
+   },
+   "en": {
+    "audio": "audio/EN_09.mp3",
+    "caption": "Cover it with *clear nail polish*… and that's it: the board is *back to life*."
+   }
+  }
+ ],
+ "outro": {
+  "es": [
+   "¿TE SIRVIÓ?",
+   "Síguenos para más trucos de taller"
+  ],
+  "en": [
+   "WAS THIS HELPFUL?",
+   "Follow for more bench tips"
+  ]
+ }
+}

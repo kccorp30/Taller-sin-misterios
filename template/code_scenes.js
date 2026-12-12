@@ -856,3 +856,35 @@ CODE.nextEp = (t, d, sc) => {
   ctx.fillStyle = '#fff'; ctx.font = '900 64px Inter, Arial, sans-serif'; ctx.fillText(sc.ac || 'ALTERNA', 540, 800); ctx.fillText(sc.dc || 'CONTINUA', 540, 1230);
   ctx.restore(); teslaGrain(t);
 };
+
+// ===== EP11 PISTA ROTA =====
+CODE.traceRepair = (t, d, sc) => {
+  const mode = sc.mode || 'flow', y = 1060, x0 = 140, x1 = 940, gx = 540;
+  // placa
+  ctx.save(); ctx.fillStyle = '#0f3d24'; roundRect(80, 760, 920, 600, 40); ctx.fill();
+  ctx.strokeStyle = 'rgba(120,220,150,.35)'; ctx.lineWidth = 3; ctx.stroke(); ctx.restore();
+  // pads
+  [[x0, y], [x1, y]].forEach(([x, yy]) => { ctx.save(); ctx.fillStyle = '#d9a441'; ctx.beginPath(); ctx.arc(x, yy, 34, 0, 7); ctx.fill(); ctx.fillStyle = '#0f3d24'; ctx.beginPath(); ctx.arc(x, yy, 12, 0, 7); ctx.fill(); ctx.restore(); });
+  const gap = mode === 'broken' ? 18 : (mode === 'flow' ? 0 : 18);
+  ctx.save(); ctx.strokeStyle = '#d98a3a'; ctx.lineWidth = 26; ctx.lineCap = 'butt';
+  ctx.beginPath(); ctx.moveTo(x0 + 30, y); ctx.lineTo(gx - gap, y); ctx.moveTo(gx + gap, y); ctx.lineTo(x1 - 30, y); ctx.stroke(); ctx.restore();
+  if (mode === 'fixed') { // puente de hilo + estaño + esmalte
+    const k = ease(clamp(t / .8));
+    ctx.save(); ctx.fillStyle = '#d8dde3'; [gx - 70, gx + 70].forEach(x => { ctx.beginPath(); ctx.ellipse(x, y, 34 * k, 22 * k, 0, 0, 7); ctx.fill(); }); ctx.restore();
+    ctx.save(); ctx.strokeStyle = '#e07a3a'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(gx - 70, y - 4); ctx.lineTo(gx - 70 + 140 * k, y - 4); ctx.stroke(); ctx.restore();
+    const c = clamp((t - 1.6) / 1); if (c > 0) { ctx.save(); ctx.globalAlpha = .35 * c; ctx.fillStyle = '#bfefff'; ctx.beginPath(); ctx.ellipse(gx, y, 160, 60, 0, 0, 7); ctx.fill(); ctx.restore(); }
+  }
+  // corriente
+  const ok = mode !== 'broken';
+  for (let i = 0; i < 9; i++) { let u = (t * .55 + i / 9) % 1; let x = lerp(x0, x1, u);
+    if (!ok && x > gx - 30) { x = gx - 30; }
+    const a = !ok && x >= gx - 30 ? .4 + .4 * Math.sin(t * 14 + i) : .9;
+    glow(x, y, 34, [255, 220, 90], a); }
+  if (!ok) { glow(gx, y, 90, [255, 80, 60], .35 + .25 * Math.sin(t * 10)); xStamp(gx, y - 170, 1, clamp((t - .8) / .3)); }
+  else if (mode === 'fixed') checkFx(gx, y - 170, clamp((t - 1) / .3));
+  const L = { flow: [sc.a || 'PISTA DE COBRE', '#F5B342', sc.b || 'LLEVA LA CORRIENTE', '#cfe6ff'],
+              broken: [sc.a || 'PISTA CORTADA', '#ff8a7a', sc.b || 'LA CORRIENTE NO PASA', '#ff8a7a'],
+              fixed: [sc.a || 'PUENTE + ESMALTE', '#5ac8ff', sc.b || 'LA PLACA REVIVE', '#5be37a'] }[mode];
+  bpTag(L[0], 540, 680, 44, L[1], clamp(t / .4));
+  bpTag(L[2], 540, 1480, 38, L[3], clamp((t - .9) / .3));
+};
