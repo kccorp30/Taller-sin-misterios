@@ -16,17 +16,17 @@ EN=["This is how *pros* remove solder!",
 "*Clean pads*, ready to solder again."]
 L=lambda es,en:{"es":es,"en":en}
 c=lambda n,**k: dict(img=f"{n}.png",clip=n,fps=24,cam={"from":[.5,.5,1],"to":[.5,.5,1.02]},**k)
-S=[c("01",screen=[{"t":"flash","at":0},{"t":"chip","text":L("MALLA PARA DESOLDAR","DESOLDERING BRAID"),"at":.2}]),
+S=[dict(img="04.png",clip="Hs",fps=24,cam={"from":[.5,.55,1.18],"to":[.5,.55,1.0]},screen=[{"t":"flash","at":0},{"t":"chip","text":L("MALLA PARA DESOLDAR","DESOLDERING BRAID"),"at":.2}]),
    c("02"), c("03"), c("04"),
-   dict(img="01.png",clip="01b",fps=24,cam={"from":[.5,.5,1.05],"to":[.5,.5,1.15]}),
-   c("05"), c("06",screen=[{"t":"chip","text":L("✓ SIN PUENTES","✓ NO BRIDGES"),"at":.4}])]
+   dict(img="04.png",clip="H5",fps=24,cam={"from":[.5,.55,1.0],"to":[.5,.55,1.1]}),
+   dict(img="05.png",clip="C",fps=24,cam={"from":[.5,.5,1],"to":[.5,.5,1.02]}), c("06",screen=[{"t":"chip","text":L("✓ SIN PUENTES","✓ NO BRIDGES"),"at":.4}])]
 out=[]
 for i,s in enumerate(S,1):
   s.setdefault("fx",[]); s.setdefault("screen",[])
   s["es"]={"audio":f"audio/ES_{i:02d}.mp3","caption":ES[i-1]}; s["en"]={"audio":f"audio/EN_{i:02d}.mp3","caption":EN[i-1]}
   out.append(s)
 sfx=[{"file":"sfx/sizzle.mp3","scene":0,"at":0,"vol":.55},{"file":"sfx/spool.mp3","scene":1,"at":.1,"vol":.45},
-     {"file":"sfx/flux.mp3","scene":2,"at":.3,"vol":.5},{"file":"sfx/sizzle.mp3","scene":3,"at":1.2,"vol":.4},
-     {"file":"sfx/sizzle.mp3","scene":4,"at":0,"vol":.5},{"file":"sfx/snip.mp3","scene":5,"at":.6,"vol":.7},
+     {"file":"sfx/flux.mp3","scene":2,"at":.3,"vol":.5},{"file":"sfx/sizzle.mp3","scene":3,"at":.3,"vol":.45},
+     {"file":"sfx/sizzle.mp3","scene":4,"at":0,"vol":.5},{"file":"sfx/snip.mp3","scene":5,"at":1.2,"vol":.75},
      {"file":"sfx/chime.mp3","scene":6,"at":.3,"vol":.45}]
 json.dump({"scenes":out,"sfx":sfx,"outro":{"es":["¿TE SIRVIÓ?","Síguenos para más trucos de taller"],"en":["WAS THIS HELPFUL?","Follow for more bench tips"]}},open(os.path.join(D,"photo.json"),"w"),ensure_ascii=False,indent=1)
